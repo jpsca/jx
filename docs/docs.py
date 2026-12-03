@@ -51,6 +51,7 @@ pages = [
             "tools/vscode.md",
         ]
     },
+    "upgrading.md",
     "from-jinjax.md",
 ]
 
