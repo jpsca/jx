@@ -13,6 +13,7 @@ from writeadoc import Docs
 pages = [
     "quickstart.md",
     "catalog.md",
+    "compiling.md",
     "components.md",
     "attrs.md",
     "assets.md",
