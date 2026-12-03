@@ -201,7 +201,8 @@ def suggest(catalog: Catalog, error: CheckError, components: dict[str, Path]) ->
                 if looked.is_relative_to(folder):
                     path = looked.relative_to(folder).as_posix()
                     break
-        return suggest_component(path, components)
+        # a component doesn't import itself
+        return suggest_component(path, [name for name in components if name != error.file])
 
     m = RX_NOT_IMPORTED.match(error.message)
     if m and error.abs_path and error.file in components:
