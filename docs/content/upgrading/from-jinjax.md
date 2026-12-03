@@ -2,6 +2,8 @@
 title: Migrating from JinjaX to Jx
 ---
 
+**Note: [There is a migration tool](#migration-guide).**
+
 ## Why Jx?
 
 Jx takes everything that made JinjaX great and makes it better by embracing explicitness, simplicity, and familiar patterns. The result is code that's easier to write, easier to understand, and easier to maintain.
@@ -330,6 +332,7 @@ Now if you reorganize the user components, only this file's imports need updatin
 
 
 ## ⚡ Migration Guide
+{#migration-guide}
 
 ### Migrating Components
 

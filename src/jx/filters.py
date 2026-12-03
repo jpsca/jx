@@ -22,9 +22,11 @@ FILTER_NAMES = (
     "batch",
     "capitalize",
     "default",
+    "d",
     "dictsort",
     "enumerate",
     "escape",
+    "e",
     "first",
     "forceescape",
     "float",
@@ -32,7 +34,6 @@ FILTER_NAMES = (
     "indent",
     "int",
     "join",
-    "join_ae",
     "last",
     "len",
     "list",
@@ -44,7 +45,6 @@ FILTER_NAMES = (
     "round",
     "range",
     "replace",
-    "replace_ae",
     "reverse",
     "safe",
     "slice",
@@ -174,7 +174,9 @@ def do_attr(value: t.Any, name: t.Any, default: t.Any = None) -> t.Any:
         The value, or a list of values if `value` is a list.
     """
     get = _make_attrgetter(name, default=default)
-    if isinstance(value, (str, bytes, abc.Mapping)) or not isinstance(value, abc.Iterable):
+    if isinstance(value, (str, bytes, abc.Mapping)) or not isinstance(
+        value, abc.Iterable
+    ):
         return get(value)
     return [get(item) for item in value]
 
@@ -256,6 +258,8 @@ def do_default(
     {{ '' | default('the string was empty', true) }}
     ```
 
+    Aliased as `d` in the filters dictionary.
+
     Arguments:
         value:
             The value to check for being undefined or falsy.
@@ -268,6 +272,9 @@ def do_default(
     if value is UNDEFINED or (boolean and not value):
         return default_value
     return value
+
+
+do_d = do_default
 
 
 def do_dictsort(
@@ -340,7 +347,7 @@ def do_enumerate(
     return enumerate(value, start)
 
 
-do_escape = escape
+do_escape = do_e = escape
 
 
 def do_first(seq: abc.Iterable[t.Any]) -> t.Any:
@@ -882,6 +889,7 @@ def do_reverse(value: abc.Reversible) -> abc.Iterable:
 def do_safe(value: t.Any) -> Markup:
     """
     Mark a value as safe HTML, preventing it from being escaped.
+    Aliased as `s` in the filters dictionary.
 
     Arguments:
         value:
@@ -1436,6 +1444,4 @@ def bound_to(valid_filters: dict) -> dict:
 
 
 FILTERS = {name: globals()[f"do_{name}"] for name in FILTER_NAMES}
-FILTERS["e"] = do_escape
-FILTERS["s"] = do_safe
 FILTERS_AE = {**FILTERS, "join": do_join_ae, "replace": do_replace_ae}

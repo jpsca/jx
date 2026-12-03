@@ -45,9 +45,9 @@ title: Home
 ::: tab | view.jx
 
 ```html+jinja
-{#import "layout.jx" as Layout #}
-{#import "product.jx" as Product #}
-{#import "pagination.jx" as Pagination #}
+{#import "layout.jx" #}
+{#import "product.jx" #}
+{#import "pagination.jx" #}
 {#def products #}
 
 <Layout title="My title">
@@ -63,7 +63,7 @@ title: Home
 ::: tab | product.jx
 
 ```html+jinja
-{#import "card.jx" as Card #}
+{#import "card.jx" #}
 {#def product #}
 
 <Card class="product"

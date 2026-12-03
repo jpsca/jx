@@ -11,18 +11,21 @@ from writeadoc import Docs
 
 
 pages = [
+    "intro.md",
     "quickstart.md",
     "catalog.md",
-    "compiling.md",
     "components.md",
-    "syntax.md",
     "attrs.md",
     "assets.md",
+    "syntax.md",
+    "compiling.md",
     {
         "title": "API",
         "pages": [
             "api/catalog.md",
             "api/attrs.md",
+            "api/filters.md",
+            "api/globals.md",
         ],
     },
     {
@@ -33,13 +36,11 @@ pages = [
         ],
     },
     {
-        "title": "Working with",
+        "title": "Working with…",
         "pages": [
-            ""
             "working/flask.md",
             "working/django.md",
             "working/fastapi.md",
-            "working/htmx.md",
         ]
     },
     {
@@ -50,8 +51,13 @@ pages = [
             "tools/vscode.md",
         ]
     },
-    "upgrading.md",
-    "from-jinjax.md",
+    {
+        "title": "Upgrading from…",
+        "pages": [
+            "upgrading/from-jx0.md",
+            "upgrading/from-jinjax.md",
+        ]
+    }
 ]
 
 # docs_es = Docs(

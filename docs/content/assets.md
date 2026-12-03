@@ -225,28 +225,7 @@ How these resolve depends on your HTML base path and server configuration.
 
 ## Organizing Assets
 
-### Option 1: Keep assets next to components
-
-```
-components/
-  card/
-    card.jx
-    card.css
-    card.js
-  button/
-    button.jx
-    button.css
-    button.js
-```
-
-```html+jinja title="components/card/card.jx"
-{#css /static/components/card/card.css #}
-{#js /static/components/card/card.js #}
-```
-
-### Option 2: Put component assets in a static folder
-
-Keep components and assets separate:
+The simplest way is to keep components and assets separated but named the same.
 
 ```
 components/
@@ -288,22 +267,6 @@ Or relative ones and use your web framework to resolve them:
 {% endfor %}
 ```
 
-### Option 3: Build tool integration
-
-Use Vite, Webpack, or another bundler:
-
-```html+jinja title="components/card.jx"
-{#css /dist/card.css #}
-{#js /dist/card.js #}
-```
-
-Your build tool will generate the files with hashes for cache-busting:
-
-```html
-<link rel="stylesheet" href="/dist/card.abc123.css">
-<script type="module" src="/dist/card.def456.js"></script>
-```
-
 ## Best Practices
 
 ### 1. Declare Third-Party Dependencies
@@ -329,13 +292,12 @@ Each component should have focused styles and scripts:
 
 ### 3. Use CSS Scoping
 
-
 ```css
 /* ✅ Good - scoped to component */
-.Card {
+.card {
   padding: 1rem;
 }
-.Card__title {
+.card__title {
   font-size: 1.5rem;
 }
 
@@ -345,16 +307,44 @@ h3 {
 }
 ```
 
+:::note CSS nesting
+:open: false
+
 Modern browsers support [CSS nesting](https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_nesting):
 
 ```css
-.Card {
+.card {
   padding: 1rem;
 
   & h3 {
     font-size: 1.5rem;
   }
 }
+```
+:::
+
+A good idea is to also use [layers](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@layer). Styles declared inside a `@layer` have lower specifity than those declared outside, so you can overwrite the default styles by adding your classes. e.g.:
+
+```css {title="button.css"}
+@layer components {
+  .card {
+    padding: 1rem;
+  }
+  .card__title {
+    font-size: 1.5rem;
+  }
+}
+```
+
+```css {title="common.css"}
+.p-3 {
+  padding: 3rem;
+}
+```
+
+```html+jinja
+{# The "p-3" class will overwrite the default padding #}
+<Button class="p-3">Start</Button>
 ```
 
 ## No Middleware Required

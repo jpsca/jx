@@ -214,5 +214,8 @@ known-local-folder = ["src/jx"]
 # Use two line after imports.
 lines-after-imports = 2
 
+[tool.uv.sources]
+writeadoc = { path = "../writeadoc" }
+
 # [tool.uv.sources]
 # writeadoc = { path = "../writeadoc", editable = true }

@@ -202,12 +202,13 @@ cython_debug/
 .cursorignore
 .cursorindexingignore
 
-# Marimo
-marimo/_static/
-marimo/_lsp/
-__marimo__/
-
 docs/diagram.txt
 
 # the compiler (src/jx/_native/build.py)
 src/jx/_native/jxc
+
+# Build artifacts
+*.vsix
+node_modules
+vscode/out/
+.vscode-test
