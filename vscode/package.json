@@ -1,0 +1,90 @@
+{
+  "name": "jinja-jx",
+  "displayName": "Jx",
+  "description": "Syntax highlighting, snippets, go-to-definition and diagnostics for Jx, the Python library of server-side components",
+  "version": "1.0.0",
+  "publisher": "jpscaletti",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/jpsca/jx",
+    "directory": "vscode"
+  },
+  "icon": "icon.png",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Programming Languages",
+    "Snippets"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "languages": [
+      {
+        "id": "jx",
+        "aliases": [
+          "Jx",
+          "jx"
+        ],
+        "extensions": [
+          ".jx"
+        ],
+        "configuration": "./language-configuration.json"
+      }
+    ],
+    "grammars": [
+      {
+        "language": "jx",
+        "scopeName": "text.html.jx",
+        "path": "./syntaxes/jx.tmLanguage.json"
+      }
+    ],
+    "snippets": [
+      {
+        "language": "jx",
+        "path": "./snippets/jx.code-snippets"
+      }
+    ],
+    "configuration": {
+      "title": "Jx",
+      "properties": {
+        "jx.check.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Enable diagnostics via jx check"
+        },
+        "jx.pythonPath": {
+          "type": "string",
+          "default": "",
+          "description": "Path to Python interpreter (leave empty to auto-detect from the Python extension or PATH)"
+        },
+        "jx.catalogPath": {
+          "type": "string",
+          "default": "",
+          "scope": "resource",
+          "description": "Import path to the Catalog instance (e.g. 'myapp.setup:catalog' or 'path/to/file.py:catalog'). Leave empty to auto-detect."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "lint": "eslint src/",
+    "test": "tsc -p ./ && node ./out/test/runTest.js",
+    "pkg": "vsce package"
+  },
+  "devDependencies": {
+    "@types/mocha": "^10.0.10",
+    "@types/node": "^20.11.0",
+    "@types/vscode": "^1.85.0",
+    "@vscode/test-electron": "^2.5.2",
+    "@vscode/vsce": "^3.7.1",
+    "eslint": "^9.39.2",
+    "mocha": "^12.0.3",
+    "typescript": "^5.3.0",
+    "typescript-eslint": "^8.55.0",
+    "vscode-oniguruma": "^2.0.1",
+    "vscode-textmate": "^9.3.2"
+  }
+}

@@ -1,0 +1,5 @@
+{# import "./button.jx" as Button #}
+
+<div>
+  <Button label="Click me" />
+</div>
