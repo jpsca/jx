@@ -132,7 +132,7 @@ Components wrap content naturally using the `{{ content }}` variable or the slot
 
 ### ✅ Type-Safe
 
-Required arguments are enforced; if you forget to pass a required prop, you get an error at load time, not render time.
+Required arguments are enforced; if you forget to pass a required prop, you get an error when the component is compiled, before anything is rendered.
 
 ### ✅ Testable
 
