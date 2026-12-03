@@ -166,6 +166,9 @@ type
     (* set by the caller: the globals whose calls are cached (nil: none),
        and the module's counter, which numbers their call sites *)
     Pure: TStringList;
+    (* the names of the filters the catalog has (`--filters`): using another
+       one is an error. nil when the list was not given: any name goes. *)
+    Filters: TStringList;
     Counter: PInteger;
     constructor Create(const AFile, AFileSrc, ASrc: string; ABase: Integer;
       AScope: TScope);
@@ -917,6 +920,8 @@ begin
     Result.Value := Result.Value + '.' + FTokVal;
     Next;
   end;
+  if (Filters <> nil) and (Filters.IndexOf(Result.Value) < 0) then
+    Fail(Result.Pos, 'No filter named `' + Result.Value + '`');
   Result.Add(Subject);
   Result.HasArgs := ParseCallArgs(Result);
 end;
@@ -1275,8 +1280,8 @@ var
   begin
     if FTokKind <> xkName then
       Fail(FTokPos, 'Expected a variable name');
-    if InList(FTokVal, ['in', 'if', 'and', 'or', 'not', 'is']) then
-      Fail(FTokPos, '`' + FTokVal + '` cannot be a variable name');
+    if IsPyKeyword(FTokVal) then
+      Fail(FTokPos, '`' + FTokVal + '` cannot be a variable name: it is a word reserved by Python');
     SetLength(Names, N + 1);
     Names[N] := FTokVal;
     Inc(N);
@@ -1377,6 +1382,8 @@ begin
   if FTokKind <> xkName then
     Fail(FTokPos, 'Expected a variable name after `set`');
   Name := FTokVal;
+  if IsPyKeyword(Name) then
+    Fail(FTokPos, '`' + Name + '` cannot be a variable name: it is a word reserved by Python');
   Next;
   if IsOp(',') or IsOp('.') or IsOp('[') then
     Fail(FTokPos, 'Only `{% set name = value %}` is supported');

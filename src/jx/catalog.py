@@ -37,6 +37,7 @@ from markupsafe import Markup
 
 from . import environment
 from .debug import rewrite_traceback
+from .filters import FILTERS
 from .helpers import dom_id
 from .runtime import NoMemory, merge_attrs
 
@@ -534,6 +535,11 @@ class Catalog:
                 self.tags = names
                 self._cache.clear()
 
+    @property
+    def filter_names(self) -> list[str]:
+        """The names of every filter a component can use, sorted."""
+        return sorted({*FILTERS, *self._filters})
+
     def _set_env(self, filters: "dict[str, abc.Callable]") -> None:
         if self.autoescape:
             trusted = sorted(set(TRUSTED_FILTERS) & filters.keys())
@@ -572,6 +578,7 @@ class Catalog:
             f"--autoescape={','.join(self.autoescape)}",
             f"--tags={','.join(self.tags)}",
             f"--pure={','.join(self.pure)}",
+            f"--filters={','.join(self.filter_names)}",
         ]
         if self.output is not None:
             args.append(f"--output={self.output}")
@@ -670,6 +677,7 @@ class Catalog:
                     f"--autoescape={','.join(self.autoescape)}",
                     f"--tags={','.join(self.tags)}",
                     f"--pure={','.join(self.pure)}",
+                    f"--filters={','.join(self.filter_names)}",
                     f"--output={out}",
                     f"--only={jx}",
                     str(src),

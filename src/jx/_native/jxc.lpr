@@ -1,6 +1,6 @@
 (* jxc: compile .jx components to Python functions.
 
-  Usage: jxc [--autoescape=EXT,...] [--tags=NAME,...] [--pure=NAME,...] [--output=DIR] [--only=FILE] FOLDER [FOLDER ...]
+  Usage: jxc [--autoescape=EXT,...] [--tags=NAME,...] [--pure=NAME,...] [--filters=NAME,...] [--output=DIR] [--only=FILE] FOLDER [FOLDER ...]
 
   Every `name.jx` under the folders becomes `name.py` next to it; dots in the
   name become `_` (`sitemap.xml.jx` -> `sitemap_xml.py`). Absolute imports
@@ -19,6 +19,10 @@
   arguments while the app runs (`url_for`): a call with constant arguments
   is made once, and one with arguments of the types str, int or None once
   per value, and remembered by the module.
+
+  `--filters` lists every filter the catalog has, its own and the builtin
+  ones: using a filter that is not in the list is an error. Without it, any
+  filter name compiles, and a wrong one fails when the component renders.
 
   `--output` writes the modules to DIR instead of next to each .jx: those of
   a folder go to DIR/<the folder's name> (`-2`, `-3`... if two have the
@@ -42,7 +46,7 @@ procedure Usage(const Msg: string = '');
 begin
   if Msg <> '' then
     WriteLn(StdErr, 'jxc: ', Msg);
-  WriteLn(StdErr, 'usage: jxc [--autoescape=EXT,...] [--tags=NAME,...] [--pure=NAME,...] [--output=DIR] FOLDER [FOLDER ...]');
+  WriteLn(StdErr, 'usage: jxc [--autoescape=EXT,...] [--tags=NAME,...] [--pure=NAME,...] [--filters=NAME,...] [--output=DIR] FOLDER [FOLDER ...]');
   WriteLn(StdErr, '       jxc --parse=NAME [--tags=NAME,...] < SOURCE');
   WriteLn(StdErr, '       jxc --version');
   WriteLn(StdErr, '  Compiles every .jx file under the folders to a sibling .py file.');
@@ -50,6 +54,7 @@ begin
   WriteLn(StdErr, '  escaped. Default: html,jx,xml. Empty (`--autoescape=`) turns it off.');
   WriteLn(StdErr, '  --tags: custom block tags, `{% name ... %}...{% endname %}`.');
   WriteLn(StdErr, '  --pure: globals whose calls are made once per arguments, and remembered.');
+  WriteLn(StdErr, '  --filters: every filter of the catalog; using another one is an error.');
   WriteLn(StdErr, '  --output: write the modules to DIR/<folder name>/ instead of next to each .jx.');
   WriteLn(StdErr, '  --only: compile FILE alone; the folders are still searched for its imports.');
   WriteLn(StdErr, '  --parse: write the imports, the component tags and the error of the');
@@ -239,7 +244,7 @@ begin
 end;
 
 var
-  Roots, Autoescape, Tags, Pure: TStringArray;
+  Roots, Autoescape, Tags, Pure, Filters: TStringArray;
   NRoots: Integer;
   Files: TStringList;
   Outputs: TStringList;    (* output paths already claimed... *)
@@ -247,7 +252,7 @@ var
   Compiler: TCompiler;
   i, j, k, Failed, Written: Integer;
   Arg, OutPath, Code, Version, Output, Only, ParseName: string;
-  ParseMode: Boolean;
+  ParseMode, HasFilters: Boolean;
   Comp: TComponent;
 begin
   if ParamCount < 1 then
@@ -255,6 +260,8 @@ begin
   Autoescape := ParseExtensions('html,jx,xml');
   SetLength(Tags, 0);
   SetLength(Pure, 0);
+  SetLength(Filters, 0);
+  HasFilters := False;
   Output := '';
   Only := '';
   ParseName := '';
@@ -290,6 +297,12 @@ begin
     if StartsWith(Arg, '--tags=') then
     begin
       Tags := ParseTags(Copy(Arg, Length('--tags=') + 1, MaxInt));
+      Continue;
+    end;
+    if StartsWith(Arg, '--filters=') then
+    begin
+      Filters := Split(Copy(Arg, Length('--filters=') + 1, MaxInt), ',');
+      HasFilters := True;
       Continue;
     end;
     if StartsWith(Arg, '--pure=') then
@@ -333,6 +346,8 @@ begin
   Failed := 0;
   Written := 0;
   Compiler := TCompiler.Create(Roots, Autoescape, Tags, Pure, Output);
+  if HasFilters then
+    Compiler.SetFilters(Filters);
   Files := TStringList.Create;
   Outputs := TStringList.Create;
   OutputSrcs := TStringList.Create;

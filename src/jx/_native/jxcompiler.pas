@@ -22,6 +22,7 @@ type
     FAutoescape: TStringList; (* extensions compiled with autoescape, sorted *)
     FTags: TStringList;       (* custom tag names, sorted *)
     FPure: TStringList;       (* globals whose calls are cached, sorted *)
+    FFilters: TStringList;    (* the filters of the catalog, sorted; nil: not given *)
     FOutput: string;          (* where the modules go; '' for next to each .jx *)
     FOutNames: TStringArray;  (* with FOutput: the subfolder of each root *)
     function IsAutoescaped(const Path: string): Boolean;
@@ -30,6 +31,8 @@ type
   public
     constructor Create(const ARoots, AAutoescape, ATags, APure: TStringArray;
       const AOutput: string = '');
+    (* The filters of the catalog: after this, using another one is an error. *)
+    procedure SetFilters(const Names: TStringArray);
     (* Where the module of a .jx found in the root RootIdx goes. *)
     function ModulePath(const JxPath: string; RootIdx: Integer): string;
     destructor Destroy; override;
@@ -168,6 +171,7 @@ begin
   FAutoescape.Free;
   FTags.Free;
   FPure.Free;
+  FFilters.Free;
   inherited;
 end;
 
@@ -288,6 +292,7 @@ begin
   C.UsesAttrs := Pos('attrs', Src) > 0;
   C.Autoescape := IsAutoescaped(Abs);
   C.Pure := FPure;
+  C.Filters := FFilters;
   C.RelPath := Abs;
   if StartsWith(C.RelPath, FRoots[RootIdx]) then
     Delete(C.RelPath, 1, Length(FRoots[RootIdx]));
@@ -314,6 +319,19 @@ begin
     raise;
   end;
   Result := C;
+end;
+
+procedure TCompiler.SetFilters(const Names: TStringArray);
+var
+  i: Integer;
+begin
+  FFilters.Free;
+  FFilters := TStringList.Create;
+  FFilters.Sorted := True;
+  FFilters.Duplicates := dupIgnore;
+  FFilters.CaseSensitive := True;
+  for i := 0 to High(Names) do
+    FFilters.Add(Names[i]);
 end;
 
 function TCompiler.ModulePath(const JxPath: string; RootIdx: Integer): string;

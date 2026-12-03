@@ -15,6 +15,7 @@ from jx import (
     ComponentNotFoundError,
 )
 from jx.catalog import module_path
+from jx.filters import FILTERS
 
 from .helpers import BIN, collapse, run_jxc
 
@@ -401,8 +402,54 @@ def test_compiler_args_are_the_folders_in_order(tmp_path):
     catalog = Catalog(b)
     catalog.add_folder(a)
     assert catalog.compiler_args() == [
-        "--autoescape=html,jx,xml", "--tags=", "--pure=", str(b.resolve()), str(a.resolve()),
+        "--autoescape=html,jx,xml",
+        "--tags=",
+        "--pure=",
+        f"--filters={','.join(catalog.filter_names)}",
+        str(b.resolve()),
+        str(a.resolve()),
     ]
+
+
+def test_filter_names_are_the_builtin_and_the_custom_ones(tmp_path):
+    catalog = Catalog(tmp_path, filters={"price": str})
+    assert catalog.filter_names == sorted([*FILTERS, "price"])
+    catalog.add_filters({"amount": str})
+    assert "amount" in catalog.filter_names
+    assert f"--filters={','.join(catalog.filter_names)}" in catalog.compiler_args()
+
+
+def test_unknown_filter_is_a_compile_error(tmp_path):
+    write(tmp_path, {"a.jx": "{#def items #}\n{{ items | lenght }}"})
+    with pytest.raises(CompileError, match=r"a\.jx:2:12: No filter named `lenght`"):
+        Catalog(tmp_path).render("a.jx", items=[])
+
+
+def test_unknown_filter_in_a_filter_block_is_a_compile_error(tmp_path):
+    write(tmp_path, {"a.jx": "{% filter uper %}a{% endfilter %}"})
+    with pytest.raises(CompileError, match="No filter named `uper`"):
+        Catalog(tmp_path).render("a.jx")
+
+
+def test_unknown_filter_in_a_string_is_a_compile_error(tmp_path):
+    with pytest.raises(CompileError, match="No filter named `nope`"):
+        Catalog(tmp_path).render_string("{{ 1 | nope }}")
+
+
+def test_custom_filters_compile(tmp_path):
+    write(tmp_path, {"a.jx": "{{ 3 | price }} {{ 3 | my.price }} {{ 'a' | upper }}"})
+    catalog = Catalog(tmp_path, filters={"price": lambda v: f"${v}"})
+    catalog.add_filters({"my.price": lambda v: f"€{v}"})
+    assert catalog.render("a.jx") == "$3 €3 A"
+
+
+def test_filter_added_after_a_failed_compile(tmp_path):
+    write(tmp_path, {"a.jx": "{{ 3 | price }}"})
+    catalog = Catalog(tmp_path)
+    with pytest.raises(CompileError, match="No filter named `price`"):
+        catalog.render("a.jx")
+    catalog.add_filters({"price": lambda v: f"${v}"})
+    assert catalog.render("a.jx") == "$3"
 
 
 def test_module_from_another_version_is_stale(tmp_path):
@@ -542,3 +589,21 @@ def test_error_in_a_traced_component_points_to_the_template(tmp_path):
     templates = [(os.path.basename(f.filename), f.lineno) for f in frames if f.filename.endswith(".jx")]
     assert templates[-1] == ("broken.jx", 3)
     assert ("page.jx", 1) in templates
+
+
+@pytest.mark.parametrize(
+    "source, col",
+    [
+        ("{% for return in items %}{% endfor %}", 8),
+        ("{% for a, class in items %}{% endfor %}", 11),
+        ("{% for (a, lambda) in items %}{% endfor %}", 12),
+        ("{% set None = 1 %}", 8),
+        ("{% set yield = 1 %}", 8),
+    ],
+)
+def test_python_keyword_as_variable_name_is_a_compile_error(tmp_path, source, col):
+    write(tmp_path, {"a.jx": source})
+    with pytest.raises(CompileError) as excinfo:
+        Catalog(tmp_path).render("a.jx", items=[])
+    assert f"a.jx:1:{col}: `" in str(excinfo.value)
+    assert "cannot be a variable name: it is a word reserved by Python" in str(excinfo.value)
