@@ -139,10 +139,10 @@ Returns a list of `(prefix, relative_path)` tuples — handy when you want to lo
 
 Beyond anything you pass in, every component has access to:
 
-- **`_get_random_id(prefix="id")`** — returns a unique-per-call string suitable for HTML IDs. Each call produces a different value, e.g. `popover-a1b2c3d4...`. Use it for components that need internal IDs (popover targets, `<label for>`, `<input>`) without forcing callers to pass one in.
+- **`dom_id(*parts, random=False)`** — returns a string suitable for HTML IDs, made from its parts joined with underscores. A string or an integer is used as is; an object gives its class name and key (`post_45`, or `new_post` without a key; the key is `to_key()` if defined, else the first of `_pk`, `pk`, `id` that is not `None`); a class gives its name. The same arguments always give the same id. With `random=True` a random 12-character suffix is added, e.g. `input_email_3f2a9c1b04d7`: use it for components that need internal IDs (popover targets, `<label for>`, `<input>`) without forcing callers to pass one in. Also importable: `from jx import dom_id`.
 
 ```html+jinja
-{% set input_id = id or _get_random_id(name) %}
+{% set input_id = id or dom_id("input", name, random=True) %}
 {% if label %}<label for="{{ input_id }}">{{ label }}</label>{% endif %}
 <input id="{{ input_id }}" name="{{ name }}" {{ attrs.render() }} />
 ```

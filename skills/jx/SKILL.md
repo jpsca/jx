@@ -89,5 +89,5 @@ The compact summary above is enough for many tasks. Pull a reference file when t
 - **Underscores in attribute names become dashes** at render time: `data_user_id` → `data-user-id`, `aria_label` → `aria-label`, `hx_get` → `hx-get`. Useful for `data-*`, `aria-*`, htmx, Alpine, etc.
 - **Boolean attrs**: `True` renders the attribute name alone (`disabled`); `False` removes it entirely.
 - **Auto-reload off in production.** `Catalog(auto_reload=False)` skips the file-mtime check on every render.
-- **`_get_random_id(prefix)`** is a built-in global — useful for components that need stable-but-unique IDs (popovers, label-for, etc.) without forcing the caller to pass one.
+- **`dom_id(*parts, random=False)`** is a built-in global — builds an HTML id from strings and objects (`dom_id(post, "edit")` → `post_45_edit`). With `random=True` it ends with a random suffix, for components that need a unique id (popovers, label-for, etc.) without forcing the caller to pass one.
 - **Components are fragments.** Don't emit `<!DOCTYPE>` / `<html>` / `<body>` from a leaf component — that belongs to a single `layout.jx`.

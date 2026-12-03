@@ -29,7 +29,6 @@ import tempfile
 import threading
 import types
 import typing as t
-import uuid
 import weakref
 from collections import abc
 from pathlib import Path
@@ -38,6 +37,7 @@ from markupsafe import Markup
 
 from . import environment
 from .debug import rewrite_traceback
+from .helpers import dom_id
 from .runtime import NoMemory, merge_attrs
 
 
@@ -47,7 +47,6 @@ __all__ = [
     "ComponentNotFoundError",
     "ComponentNotCompiledError",
     "CompileError",
-    "get_random_id",
 ]
 
 # Layout of the generated modules; must match `ModuleFormat` in
@@ -198,11 +197,6 @@ def check_compiler(compiler: str) -> None:
             f"{m.group(2)}; this runtime needs format {MODULE_FORMAT}"
         )
     _checked_compilers[compiler] = None
-
-
-def get_random_id(prefix: str = "id") -> str:
-    """A unique string for HTML element ids. Same as Jx's `_get_random_id`."""
-    return f"{prefix}-{uuid.uuid4().hex}"
 
 
 def output_names(folders: "abc.Sequence[Path]") -> list[str]:
@@ -436,7 +430,7 @@ class Catalog:
             self.compiler = str(compiler)
         self.autoescape = normalize_autoescape(autoescape)
         self.globals: dict[str, t.Any] = {
-            "_get_random_id": get_random_id,
+            "dom_id": dom_id,
             **template_globals,
         }
         self._filters: dict[str, abc.Callable] = {}
