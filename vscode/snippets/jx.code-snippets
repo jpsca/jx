@@ -1,0 +1,58 @@
+{
+  "Jx Import": {
+    "prefix": "jximport",
+    "body": "{#import \"$1\" #}",
+    "description": "Import a Jx component"
+  },
+  "Jx Import As": {
+    "prefix": "jximportas",
+    "body": "{#import \"$1\" as $2 #}",
+    "description": "Import a Jx component with a name of your choice"
+  },
+  "Jx Def": {
+    "prefix": "jxdef",
+    "body": "{#def $1 #}",
+    "description": "Declare the arguments of the component"
+  },
+  "Jx CSS": {
+    "prefix": "jxcss",
+    "body": "{#css $1 #}",
+    "description": "Declare a CSS dependency"
+  },
+  "Jx JS": {
+    "prefix": "jxjs",
+    "body": "{#js $1 #}",
+    "description": "Declare a JS dependency"
+  },
+  "Jx Slot": {
+    "prefix": "jxslot",
+    "body": [
+      "{% slot ${1:name} %}",
+      "  $0",
+      "{% endslot %}"
+    ],
+    "description": "Define a slot"
+  },
+  "Jx Fill": {
+    "prefix": "jxfill",
+    "body": [
+      "{% fill ${1:name} %}",
+      "  $0",
+      "{% endfill %}"
+    ],
+    "description": "Fill a slot"
+  },
+  "Jx Component": {
+    "prefix": "jxcomp",
+    "body": [
+      "{#import \"$1\" #}",
+      "",
+      "{#def ${4:title} #}",
+      "{#css ${2:styles.css} #}",
+      "{#js ${3:script.js} #}",
+      "",
+      "$0"
+    ],
+    "description": "Full Jx component scaffold"
+  }
+}
