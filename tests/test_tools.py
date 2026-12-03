@@ -97,6 +97,8 @@ def test_relpath_to_tag():
     assert relpath_to_tag("ui/close-btn.jx") == "CloseBtn"
     assert relpath_to_tag("form_input.jx") == "FormInput"
     assert relpath_to_tag("sitemap.xml.jx") == "Sitemap"
+    # no valid name: it is not a component to suggest
+    assert relpath_to_tag("404.jx") == ""
 
 
 def test_suggest_component():
@@ -114,6 +116,8 @@ def test_suggest_tag():
     assert suggest_tag("CloseBtn", {"Button"}, components) == "ui/close-btn.jx"
     assert suggest_tag("Crad", set(), components) == "card.jx"
     assert suggest_tag("XYZ123", {"Button"}, components) is None
+    # a file that gives no name is not suggested for any tag
+    assert suggest_tag("X", set(), {"404.jx", "_.jx"}) is None
 
 
 def test_format_error():

@@ -88,12 +88,16 @@ def char_col(lines: list[bytes], line: int, col: int) -> int:
 
 def relpath_to_tag(relpath: str) -> str:
     """
-    The name a component is usually imported with.
+    The name a component is imported with when its `{# import #}` gives
+    none, or `""` if the name of its file doesn't make a valid one.
 
     `"button.jx"` -> `"Button"`, `"ui/close-btn.jx"` -> `"CloseBtn"`
+
+    Must match `ImportName` in `_native/jxutil.pas`.
     """
-    name = Path(relpath).name.split(".")[0]
-    return "".join(part.capitalize() for part in re.split(r"[-_]", name))
+    name = relpath.rsplit("/", 1)[-1].split(".")[0]
+    tag = "".join(part[:1].upper() + part[1:] for part in re.split(r"[-_]+", name))
+    return tag if re.fullmatch(r"[A-Z][A-Za-z0-9]*", tag) else ""
 
 
 def suggest_component(path: str, components: abc.Iterable[str]) -> str | None:
@@ -114,6 +118,7 @@ def suggest_tag(
     if matches:
         return matches[0]
     by_tag = {relpath_to_tag(relpath): relpath for relpath in components}
+    by_tag.pop("", None)
     matches = get_close_matches(tag, list(by_tag), n=1, cutoff=0.6)
     return by_tag[matches[0]] if matches else None
 
@@ -319,8 +324,9 @@ def parse_source(name: str, source: str, tags: abc.Iterable[str] = ()) -> dict:
 
     Returns `{"name", "imports", "tags", "errors"}`. The offsets count
     characters from 0, and an end is the one after the last character; the
-    lines count from 1 and the columns from 0. A tag is the opening one.
-    There are no tags when there is an error.
+    lines count from 1 and the columns from 0. An import without `as` has
+    the name its file gives it, and `None` as `name_start` and `name_end`.
+    A tag is the opening one. There are no tags when there is an error.
     """
     data = source.encode("utf-8")
     result = subprocess.run(
@@ -341,16 +347,18 @@ def parse_source(name: str, source: str, tags: abc.Iterable[str] = ()) -> dict:
     for text in result.stdout.decode("utf-8", "replace").splitlines():
         kind, *fields = text.split("\t")
         if kind == "import":
-            start, path_start, path_end, name_start, name_end = map(char, fields)
+            start, path_start, path_end = map(char, fields[:3])
+            # a name that is not written has no place in the source
+            written = fields[3] != "-1"
             imports.append(
                 {
-                    "name": source[name_start:name_end],
+                    "name": fields[5],
                     "path": source[path_start:path_end],
                     "start": start,
                     "path_start": path_start,
                     "path_end": path_end,
-                    "name_start": name_start,
-                    "name_end": name_end,
+                    "name_start": char(fields[3]) if written else None,
+                    "name_end": char(fields[4]) if written else None,
                 }
             )
         elif kind == "tag":
