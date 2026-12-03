@@ -554,3 +554,13 @@ def test_unknown_filter_without_a_suggestion(tmp_path):
     errors, _ = check_all(Catalog(tmp_path))
     assert errors[0].message == "No filter named `xyz123`"
     assert errors[0].suggestion is None
+
+
+def test_unknown_import_never_suggests_the_file_itself(tmp_path):
+    write(tmp_path, {
+        "dialogs/dialog.jx": "d",
+        "modal.jx": '{#import "dialog.jx" #}\n<Dialog />',
+    })
+    errors, _ = check_all(Catalog(tmp_path))
+    assert errors[0].file == "modal.jx"
+    assert errors[0].suggestion == "dialogs/dialog.jx"

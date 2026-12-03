@@ -3,30 +3,34 @@ title: Command line
 description: Command-line tools for validating and inspecting Jx components
 ---
 
-Jx includes a command-line tool for validating your components. This helps catch errors early, and can be especially useful in CI pipelines.
+Jx includes a command, `jx`, to check your components. It finds mistakes without rendering anything, which makes it useful in your tests and in CI.
 
-Point the checker at your catalog instance using its Python import path. The format is `module.path:attribute` — the module is imported and the attribute is used as the `Catalog` instance.
+Tell it where your catalog is, with the path to import it. The format is `module.path:attribute`: the module is imported and the attribute is the `Catalog`.
 
 ```sh
-$ jx check myapp.setup:catalog
+jx check myapp.setup:catalog
 ```
 
-You can also use `path/to/file.py:attribute` — the file is imported and the attribute is used as the `Catalog` instance.
+You can also use `path/to/file.py:attribute`:
 
 ```sh
-$ jx check docs/docs.py:catalog
+jx check myapp/setup.py:catalog
 ```
 
 
 ## What It Checks
 
-The `check` command goes beyond the validation the catalog does when loading components:
+`jx check` compiles every component of the catalog and lists all the mistakes it finds:
 
-1. **Cross-component validation** — verifies that import paths (e.g. `{#import "buton.jx" ...}`) actually resolve to components in the catalog. The catalog only verifies imports exist at render time.
-2. **Unimported tag detection** — finds PascalCase tags like `<Button />` that aren't imported but exist in the catalog ("used but not imported").
-3. **Suggestions** — "did you mean 'button.jx'?" / "did you mean 'Button'?" for typos.
-4. **Collects all errors** — check reports every issue across every component.
-5. **Structured JSON output** — for IDE integration (the VS Code extension uses this).
+1. **Syntax** - a tag or a block that was never closed, a statement that doesn't exist.
+2. **Imports** - an import of a file that doesn't exist.
+3. **Components that were not imported** - a tag like `<Button />` without its import.
+4. **Arguments** - a component used without an argument it requires, or with a value of the wrong type written in the tag.
+5. **Filters** - a filter that doesn't exist.
+
+For the mistakes that are often a typo, it suggests what you may have meant.
+
+Nothing is written next to your components.
 
 
 ## Output Formats
@@ -34,54 +38,58 @@ The `check` command goes beyond the validation the catalog does when loading com
 ### Text (default)
 
 ```sh
-$ jx check myapp.setup:catalog
+jx check myapp.setup:catalog
 ```
 
-```sh
+```
 ✓ button.jx - OK
 ✓ card.jx - OK
-✗ page.jx:12 - Component 'Buton' used but not imported (did you mean 'Button'?)
-✗ modal.jx - Unknown import 'dialog.jx' (did you mean 'dialogs/dialog.jx'?)
+✓ dialogs/dialog.jx - OK
+✗ modal.jx:1 - Cannot find `dialog.jx` in any of the folders (did you mean 'dialogs/dialog.jx'?)
+✗ page.jx:4 - Component `Buton` is not imported; add `{# import "..." as Buton #}` (did you mean 'Button'?)
+✗ page.jx:5 - `<Button>` needs the argument `text` (button.jx)
+✗ page.jx:6 - No filter named `lenght` (did you mean 'len'?)
 
-4 components checked, 2 errors
+5 components checked, 4 errors
 ```
+
+The command ends with the exit code `1` if there are errors, and `0` if there are none.
 
 ### JSON
 
 ```sh
-$ jx check --format json myapp.setup:catalog
+jx check --format json myapp.setup:catalog
 ```
 
 ```json
 {
-  "checked": 4,
+  "checked": 5,
   "errors": [
     {
       "file": "page.jx",
       "abs_path": "/path/to/components/page.jx",
-      "line": 12,
-      "message": "Component 'Buton' used but not imported",
+      "line": 4,
+      "col": 0,
+      "message": "Component `Buton` is not imported; add `{# import \"...\" as Buton #}`",
       "suggestion": "Button"
     },
     {
-      "file": "modal.jx",
-      "abs_path": "/path/to/components/modal.jx",
-      "line": 2,
-      "message": "Unknown import 'dialog.jx'",
-      "suggestion": "dialogs/dialog.jx"
+      "file": "page.jx",
+      "abs_path": "/path/to/components/page.jx",
+      "line": 6,
+      "col": 11,
+      "message": "No filter named `lenght`",
+      "suggestion": "len"
     }
   ]
 }
 ```
 
-Every error carries the line it happens on, and a syntax error also carries a
-0-based `col`, so an editor can underline the exact spot.
+Each error has the line and the column where it is, so an editor can underline the exact spot. The lines start at 1 and the columns at 0. `suggestion` is `null` when there is none.
 
-JSON output is useful for integrating with editors, linters, or custom tooling.
+## Using It From Python
 
-## Programmatic Use
-
-You can also use the checker from Python code:
+You can also check a catalog from your own code, for example in a test:
 
 ```python
 from jx import Catalog
@@ -89,74 +97,84 @@ from jx.tools import check, check_all
 
 catalog = Catalog("components/")
 
-# Get structured errors
+# Get the errors
 errors, checked = check_all(catalog)
 for error in errors:
     print(f"{error.file}:{error.line} - {error.message}")
 
-# Or run the full check with formatted output (returns exit code)
+# Or print them as the command does. It returns the exit code
 exit_code = check(catalog, format="text")
+```
+
+```python {title="tests/test_components.py"}
+from jx.tools import check_all
+from myapp.setup import catalog
+
+
+def test_components_have_no_mistakes():
+    errors, _ = check_all(catalog)
+    assert errors == []
 ```
 
 
 ## Inspecting a Catalog
 
-`jx info` reports how a catalog is set up — where its component folders are,
-what prefixes they have, and which file extension it uses:
+`jx info` tells you how a catalog is set up: the folders it looks in, and the components it has.
 
 ```sh
-$ jx info myapp.setup:catalog
+jx info myapp.setup:catalog
 ```
 
-```sh
-file_ext: .jx
-components: 12
+```
+components: 5
+tags: cache
 folders:
   /srv/myapp/components
-  /srv/myapp/ui (prefix: @ui/) [assets: /srv/myapp/ui/static]
 ```
 
 ```sh
-$ jx info --format json myapp.setup:catalog
+jx info --format json myapp.setup:catalog
 ```
 
 ```json
 {
-  "file_ext": ".jx",
   "folders": [
-    {"path": "/srv/myapp/components", "prefix": "", "assets": null},
-    {"path": "/srv/myapp/ui", "prefix": "ui", "assets": "/srv/myapp/ui/static"}
+    {"path": "/srv/myapp/components"}
   ],
-  "components": ["@ui/modal.jx", "button.jx", "page.jx"]
+  "output": null,
+  "autoescape": ["html", "jx", "xml"],
+  "tags": ["cache"],
+  "components": ["button.jx", "card.jx", "dialogs/dialog.jx", "modal.jx", "page.jx"]
 }
 ```
 
-This exists so a tool does not have to read your Python source to work out
-where components live. However the folders were registered — a literal string,
-a `Path`, `settings.BASE_DIR / "components"`, `add_package` — the catalog that
-actually loaded them is the one answering.
+It exists so a tool, like an editor extension, doesn't have to read your Python code to find where the components are. However the folders were added, the catalog itself is the one answering.
 
 
 ## Inspecting a Component
 
-`jx parse` reports a single component's structure: the imports in its header
-and the component tags it uses, each with the offsets they occupy in the file.
+`jx parse` tells you the structure of one component: what it imports and the component tags it uses, with their position in the file.
 
 ```sh
-$ jx parse components/page.jx --format text
+jx parse components/page.jx --format text
 ```
 
-```sh
+```
 import button.jx as Button
-4: <Button>
+4: <Buton>
+5: <Button>
 ```
 
-No catalog is involved, so this works on any file, including one that belongs
-to no project. Pass `--stdin` to parse an editor buffer that has not been
-saved, using the path only as a name:
+It doesn't need a catalog, so it works on any file. Use `--stdin` to parse the text of an editor that was not saved yet. The path is only used as its name:
 
 ```sh
-$ jx parse components/page.jx --stdin < buffer.txt
+jx parse components/page.jx --stdin < buffer.txt
+```
+
+If the component uses [custom tags](/docs/catalog/#custom-tags), list them with `--tags`:
+
+```sh
+jx parse components/page.jx --tags cache,frame
 ```
 
 The default format is JSON:
@@ -168,20 +186,21 @@ The default format is JSON:
     {
       "name": "Button", "path": "button.jx", "start": 0,
       "path_start": 10, "path_end": 19,
-      "name_start": 24, "name_end": 30
+      "name_start": null, "name_end": null
     }
   ],
-  "tags": [{"name": "Button", "start": 78, "end": 99, "line": 4}],
+  "tags": [
+    {"name": "Buton", "start": 40, "end": 58, "line": 4},
+    {"name": "Button", "start": 59, "end": 69, "line": 5}
+  ],
   "errors": []
 }
 ```
 
-Two things are worth noting:
+Three things are worth knowing:
 
-- The tags come from the parser, so a `<Button />` written inside a comment or
-  a `{% raw %}` block is not reported — it is not a tag.
-- A file whose body does not parse still reports the imports in its header,
-  along with the error. A broken file is exactly when a tool still wants to
-  know what it was importing.
+- `name_start` and `name_end` are where the name after `as` is. They are `null` when the import has no `as`, like `{#import "button.jx" #}`.
+- A `<Button />` written inside a comment or a `{% raw %}` block is not reported: it is not a tag.
+- A file with a mistake still reports the imports of its header, along with the error.
 
 The exit code is `1` when the file has an error, in either format.
