@@ -78,9 +78,9 @@ If you are coming from JinjaX, `jx migrate` turns your components into Jx compon
 
 ## Visual Studio Code Extension
 
-If you are using Visual Studio Code, install the [Jinja-Jx extension](https://github.com/jpsca/jx-vscode).
+If you are using Visual Studio Code, install the [Jx extension](https://github.com/jpsca/jx-vscode).
 
-![Jinja-Jx extension](https://raw.githubusercontent.com/jpsca/jx-vscode/main/demo.png)
+![Jx extension](https://raw.githubusercontent.com/jpsca/jx-vscode/main/demo.png)
 
 This extension offers:
 
