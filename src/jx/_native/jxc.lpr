@@ -25,19 +25,25 @@
   same name), in the same layout.
 
   `--only` compiles that file alone, one of the folders' .jx; the folders
-  are still where its imports are looked for. *)
+  are still where its imports are looked for.
+
+  `--parse=NAME` compiles nothing: it reads the source of one component from
+  the standard input and writes its imports, its component tags and its
+  error, if it has one, to the standard output (see jxinspect.pas). NAME is
+  only how the file is called. `--tags` is the only other option it uses. *)
 program jxc;
 
 {$mode objfpc}{$H+}
 
 uses
-  SysUtils, Classes, jxerrors, jxutil, jxparser, jxcompiler, jxcomponent;
+  SysUtils, Classes, jxerrors, jxutil, jxparser, jxcompiler, jxcomponent, jxinspect;
 
 procedure Usage(const Msg: string = '');
 begin
   if Msg <> '' then
     WriteLn(StdErr, 'jxc: ', Msg);
   WriteLn(StdErr, 'usage: jxc [--autoescape=EXT,...] [--tags=NAME,...] [--pure=NAME,...] [--output=DIR] FOLDER [FOLDER ...]');
+  WriteLn(StdErr, '       jxc --parse=NAME [--tags=NAME,...] < SOURCE');
   WriteLn(StdErr, '       jxc --version');
   WriteLn(StdErr, '  Compiles every .jx file under the folders to a sibling .py file.');
   WriteLn(StdErr, '  --autoescape: extensions (before .jx; `jx` if none) whose {{ }} are');
@@ -46,6 +52,8 @@ begin
   WriteLn(StdErr, '  --pure: globals whose calls are made once per arguments, and remembered.');
   WriteLn(StdErr, '  --output: write the modules to DIR/<folder name>/ instead of next to each .jx.');
   WriteLn(StdErr, '  --only: compile FILE alone; the folders are still searched for its imports.');
+  WriteLn(StdErr, '  --parse: write the imports, the component tags and the error of the');
+  WriteLn(StdErr, '  source read from the standard input, and compile nothing.');
   Halt(2);
 end;
 
@@ -96,7 +104,40 @@ begin
   end;
 end;
 
-(* `html, .JX,xml` -> [html, jx, xml]; an invalid extension is a usage error *)
+function ReadStdin: string;
+var
+  Buf: array[0..65535] of Byte;
+  N, Len: LongInt;
+begin
+  Result := '';
+  Len := 0;
+  repeat
+    N := FileRead(StdInputHandle, Buf, SizeOf(Buf));
+    if N > 0 then
+    begin
+      SetLength(Result, Len + N);
+      Move(Buf[0], Result[Len + 1], N);
+      Inc(Len, N);
+    end;
+  until N <= 0;
+end;
+
+(* `jxc --parse=NAME`: the structure of the source in the standard input *)
+procedure RunParse(const Name: string; const Tags: TStringArray);
+var
+  Names: TStringList;
+  i: Integer;
+begin
+  Names := TStringList.Create;
+  try
+    for i := 0 to High(Tags) do
+      Names.Add(Tags[i]);
+    Inspect(Name, ReadStdin, Names);
+  finally
+    Names.Free;
+  end;
+end;
+
 (* Write the deferred errors of a file, each once: a component used twice
    is generated, and checked, twice. *)
 procedure WriteDeferred;
@@ -117,6 +158,7 @@ begin
   end;
 end;
 
+(* `html, .JX,xml` -> [html, jx, xml]; an invalid extension is a usage error *)
 function ParseExtensions(const List: string): TStringArray;
 var
   Parts: TStringArray;
@@ -204,7 +246,8 @@ var
   OutputSrcs: TStringList; (* ...and the .jx file that claimed each *)
   Compiler: TCompiler;
   i, j, k, Failed, Written: Integer;
-  Arg, OutPath, Code, Version, Output, Only: string;
+  Arg, OutPath, Code, Version, Output, Only, ParseName: string;
+  ParseMode: Boolean;
   Comp: TComponent;
 begin
   if ParamCount < 1 then
@@ -214,6 +257,8 @@ begin
   SetLength(Pure, 0);
   Output := '';
   Only := '';
+  ParseName := '';
+  ParseMode := False;
   SetLength(Roots, ParamCount);
   NRoots := 0;
   for i := 1 to ParamCount do
@@ -234,6 +279,12 @@ begin
     if StartsWith(Arg, '--only=') then
     begin
       Only := ExpandFileName(Copy(Arg, Length('--only=') + 1, MaxInt));
+      Continue;
+    end;
+    if StartsWith(Arg, '--parse=') then
+    begin
+      ParseName := Copy(Arg, Length('--parse=') + 1, MaxInt);
+      ParseMode := True;
       Continue;
     end;
     if StartsWith(Arg, '--tags=') then
@@ -269,6 +320,13 @@ begin
     Inc(NRoots);
   end;
   SetLength(Roots, NRoots);
+  if ParseMode then
+  begin
+    if ParseName = '' then
+      Usage('--parse needs a name');
+    RunParse(ParseName, Tags);
+    Exit;
+  end;
   if NRoots = 0 then
     Usage('no folders given');
 
