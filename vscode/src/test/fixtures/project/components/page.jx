@@ -1,0 +1,5 @@
+{#import "ui/card.jx" #}
+
+{% cache "page" %}
+  <Card title="Hi">😀</Card>
+{% endcache %}

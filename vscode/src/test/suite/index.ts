@@ -15,6 +15,11 @@ export async function run(): Promise<void> {
     await vscode.workspace
       .getConfiguration("jx")
       .update("pythonPath", python, vscode.ConfigurationTarget.Global);
+  } else {
+    console.warn(
+      "\nNo Python with jx was found: the tests that use the real jx are " +
+        "skipped. Set JX_PYTHON to the interpreter that has it.\n"
+    );
   }
 
   const testsRoot = path.resolve(__dirname, ".");

@@ -15,8 +15,8 @@ async function main() {
       extensionTestsPath,
       launchArgs: [testWorkspace, "--disable-extensions"],
     });
-  } catch {
-    console.error("Failed to run tests");
+  } catch (error) {
+    console.error("Failed to run tests:", error);
     process.exit(1);
   }
 }

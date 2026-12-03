@@ -147,4 +147,68 @@ suite("Grammar", () => {
     assert.ok(helloValue);
     assert.ok(hasScope(helloValue, "string.quoted"));
   });
+
+  function scopesOf(line: string, text: string): string[] {
+    const token = tokenize(line).find((t) => t.text === text);
+    assert.ok(token, `Should find the token ${text} in ${line}`);
+    return token.scopes;
+  }
+
+  test("an import, with and without a name", () => {
+    const short = '{#import "ui/card.jx" #}';
+    assert.ok(scopesOf(short, "import").includes("keyword.control.import.jx"));
+    assert.ok(
+      scopesOf(short, '"ui/card.jx"').includes("string.quoted.double.jx")
+    );
+
+    const named = '{#import "ui/card.jx" as Panel #}';
+    assert.ok(scopesOf(named, "as").includes("keyword.control.as.jx"));
+    assert.ok(
+      scopesOf(named, "Panel").includes("entity.name.type.component.jx")
+    );
+  });
+
+  test("the statements of Jx are keywords", () => {
+    for (const word of ["if", "for", "set", "do", "raw", "macro", "filter"]) {
+      const line = `{% ${word} x %}`;
+      assert.ok(
+        scopesOf(line, word).includes("keyword.control.jinja"),
+        `${word} should be a keyword`
+      );
+    }
+    assert.ok(
+      scopesOf("{% slot header %}", "slot").includes("keyword.control.jinja")
+    );
+    assert.ok(
+      scopesOf("{% endfill %}", "endfill").includes("keyword.control.jinja")
+    );
+  });
+
+  test("the statements Jx does not have are not keywords", () => {
+    for (const word of ["include", "extends", "block", "call", "with"]) {
+      const line = `{% ${word} x %}`;
+      assert.ok(
+        !scopesOf(line, word).includes("keyword.control.jinja"),
+        `${word} should not be a keyword`
+      );
+    }
+  });
+
+  test("a filter and a component tag", () => {
+    assert.ok(
+      scopesOf("{{ items | len }}", "len").includes(
+        "support.function.filter.jinja"
+      )
+    );
+    assert.ok(
+      scopesOf("<UserCard />", "UserCard").includes(
+        "entity.name.tag.component.jx"
+      )
+    );
+    assert.ok(
+      scopesOf("</UserCard>", "UserCard").includes(
+        "entity.name.tag.component.jx"
+      )
+    );
+  });
 });
