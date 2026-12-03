@@ -4,6 +4,7 @@ The `jx` command.
     jx check myapp.setup:catalog     validate every component of a catalog
     jx info myapp.setup:catalog      how a catalog is set up
     jx parse components/page.jx      the imports and the tags of one file
+    jx migrate                       turn the components of JinjaX into Jx's
 """
 
 import argparse
@@ -13,6 +14,7 @@ import json
 import sys
 from pathlib import Path
 
+from . import migrate
 from .tools import check, info, parse_source
 
 
@@ -152,6 +154,20 @@ def main() -> None:
         "--format", choices=["text", "json"], default="json", help="Output format (default: json)"
     )
 
+    migrate_parser = subparsers.add_parser(
+        "migrate", help="Migrate the components of a JinjaX project to Jx"
+    )
+    migrate_parser.add_argument(
+        "--dry-run",
+        action="store_true",
+        help="Show what would change without modifying any file",
+    )
+    migrate_parser.add_argument(
+        "--no-backup",
+        action="store_true",
+        help="Don't copy the files to `./jx-backups/` before changing them",
+    )
+
     args = parser.parse_args()
 
     if args.command == "check":
@@ -162,6 +178,8 @@ def main() -> None:
         sys.exit(
             run_parse(args.file, use_stdin=args.stdin, format=args.format, tags=args.tags)
         )
+    elif args.command == "migrate":
+        migrate.run(dry_run=args.dry_run, backup=not args.no_backup)
     else:
         parser.print_help()
         sys.exit(1)

@@ -204,3 +204,12 @@ Three things are worth knowing:
 - A file with a mistake still reports the imports of its header, along with the error.
 
 The exit code is `1` when the file has an error, in either format.
+
+
+## Migrating From JinjaX
+
+`jx migrate` turns the components of a JinjaX project into Jx components. See [Migrating from JinjaX](/docs/from-jinjax/#migration-guide).
+
+```sh
+jx migrate --dry-run
+```
