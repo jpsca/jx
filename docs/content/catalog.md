@@ -3,9 +3,7 @@ title: Catalog
 description: Configuring and using the Jx Catalog
 ---
 
-The `Catalog` is the central manager for your components. It handles loading, caching, and rendering components from one or more folders.
-
-## Basic Setup
+The `Catalog` finds your components and renders them. Most projects create one when the app starts and use it everywhere.
 
 ```python
 from jx import Catalog
@@ -13,28 +11,9 @@ from jx import Catalog
 catalog = Catalog("components/")
 ```
 
-This creates a catalog that loads components from the `components/` folder.
+## Folders
 
-## Constructor Options
-
-```python
-catalog = Catalog(
-    folder="components/",       # Optional initial folder
-    jinja_env=None,             # Custom Jinja2 environment
-    extensions=None,            # Extra Jinja2 extensions
-    filters=None,               # Custom template filters
-    tests=None,                 # Custom template tests
-    auto_reload=True,           # Auto-detect file changes
-    asset_resolver=None,        # Asset URL resolver callback
-    file_ext=".jx",             # Component file extension
-    bytecode_cache=None,        # Keep compiled components between runs
-    **globals                   # Global template variables
-)
-```
-
-### `folder`
-
-Optional path to a component folder. Shortcut for calling `add_folder()`:
+The catalog looks for components in the folders you give it. The first argument is a shortcut for the most common case, a single folder:
 
 ```python
 # These are equivalent:
@@ -44,178 +23,7 @@ catalog = Catalog()
 catalog.add_folder("components/")
 ```
 
-### `file_ext`
-
-The extension Jx uses to discover component files. Defaults to `.jx`.
-
-Set it to keep a different convention (for example `.jinja` for older projects):
-
-```python
-catalog = Catalog("components/", file_ext=".jinja")
-```
-
-### `auto_reload`
-
-When `True` (default), Jx checks if component files have changed and reloads them automatically. Great for development.
-
-For production, set to `False` to skip file modification checks:
-
-```python
-catalog = Catalog("components/", auto_reload=False)
-```
-
-### `bytecode_cache`
-
-Compiling a component is most of the cost of loading it, and Jx already keeps
-every compiled component in memory for the life of the process. Pass a
-`jinja2.BytecodeCache` to keep them **between** processes as well:
-
-```python
-import jinja2
-
-catalog = Catalog(
-    "components/",
-    auto_reload=False,
-    bytecode_cache=jinja2.FileSystemBytecodeCache(".jx-cache"),
-)
-```
-
-The first run compiles and writes; later runs read what is already there. On
-the 21 components of this documentation site, start-up goes from 31 ms to 4 ms.
-
-This only pays off where a process boundary is crossed:
-
-- a development server that restarts on every change
-- a deploy, or a worker that did not fork from an already warm parent
-- short-lived processes: serverless, CI, a CLI that renders once
-
-In a long-running single process it changes nothing, because the in-memory
-cache already answers every request after the first.
-
-Any `jinja2.BytecodeCache` works, including `MemcachedBytecodeCache`, which
-lets several workers or machines share one cache.
-
-An entry is dropped when the component changes, and also when anything that
-changes generated code changes: the Jinja version, `autoescape`, the extension
-list, or the delimiters. You do not have to clear the cache by hand after an
-upgrade.
-
-Setting `bytecode_cache` on a `jinja_env` you pass in works too. Before this
-option existed it was silently ignored, because Jinja only consults it from a
-template loader and Jx does not use one.
-
-### `globals`
-
-Variables available to all components:
-
-```python
-catalog = Catalog(
-    "components/",
-    site_name="My App",
-    current_year=2026,
-    debug=True,
-)
-```
-
-```html+jinja title="components/footer.jx"
-<footer>
-  © {{ current_year }} {{ site_name }}
-</footer>
-```
-
-### `filters`
-
-Custom Jinja2 filters:
-
-```python
-def format_price(value):
-    return f"${value:,.2f}"
-
-def pluralize(count, singular, plural=None):
-    plural = plural or f"{singular}s"
-    return singular if count == 1 else plural
-
-catalog = Catalog(
-    "components/",
-    filters={
-        "price": format_price,
-        "pluralize": pluralize,
-    }
-)
-```
-
-```html+jinja
-<span>{{ product.price | price }}</span>
-<span>{{ count }} {{ count | pluralize("item") }}</span>
-```
-
-### `tests`
-
-Custom Jinja2 tests:
-
-```python
-def is_admin(user):
-    return user.role == "admin"
-
-catalog = Catalog(
-    "components/",
-    tests={"admin": is_admin}
-)
-```
-
-```html+jinja
-{% if user is admin %}
-  <a href="/admin">Admin Panel</a>
-{% endif %}
-```
-
-### `extensions`
-
-Extra Jinja2 extensions to load:
-
-```python
-catalog = Catalog(
-    "components/",
-    extensions=["jinja2.ext.i18n", "jinja2.ext.loopcontrols"]
-)
-```
-
-Note: The `jinja2.ext.do` extension is always enabled (required for `attrs` manipulation).
-
-### `jinja_env`
-
-Use an existing Jinja2 environment instead of creating a new one:
-
-```python
-from jinja2 import Environment
-
-env = Environment()
-env.globals["my_func"] = my_function
-env.filters["my_filter"] = my_filter
-
-catalog = Catalog("components/", jinja_env=env)
-```
-
-This is useful when integrating with frameworks that provide their own Jinja environment.
-
-### `asset_resolver`
-
-Optional callback for transforming component asset URLs. Receives `(url, prefix)` and returns the resolved URL string. Only invoked for components whose prefix has a registered `assets` folder (see `add_folder`).
-
-```python
-def my_resolver(url, prefix):
-    return f"/static/{prefix}/{url}"
-
-catalog = Catalog("components/", asset_resolver=my_resolver)
-```
-
----
-
-## Adding Folders
-
-### `add_folder(path, prefix="", assets=None)`
-
-Add a folder of components to the catalog:
+You can add as many folders as you need:
 
 ```python
 catalog = Catalog()
@@ -223,72 +31,33 @@ catalog.add_folder("components/")
 catalog.add_folder("layouts/")
 ```
 
-The optional `assets` parameter specifies a folder containing CSS/JS files for components in this folder. When set, the `asset_resolver` callback is used to transform asset URLs at render time (see [Installable Packages](/docs/installable/) for details).
-
-Components are imported by their path relative to the folder:
-
-```html+jinja
-{#import "button.jx" as Button #}
-{#import "forms/input.jx" as Input #}
-```
-
-### Using Prefixes
-
-Prefixes namespace components, useful for third-party libraries:
+A component is known by its path inside its folder, both to render it and to import it:
 
 ```python
-catalog.add_folder("components/")
-catalog.add_folder("vendor/ui-kit/", prefix="ui")
-catalog.add_folder("vendor/icons/", prefix="icons")
+catalog.render("forms/input.jx")
 ```
-
-Import prefixed components with `@prefix/`:
 
 ```html+jinja
-{#import "button.jx" as Button #}
-{#import "@ui/modal.jx" as Modal #}
-{#import "@icons/check.jx" as CheckIcon #}
+{#import "forms/input.jx" #}
 ```
 
-### Multiple Folders, Same Prefix
-
-If you add multiple folders with the same prefix (or no prefix), they're treated as one namespace. If both contain a component with the same path, the **first one added wins**:
-
-```python
-catalog.add_folder("my-components/")      # Has button.jx
-catalog.add_folder("fallback-components/") # Also has button.jx
-
-# "button.jx" resolves to my-components/button.jx
-```
-
----
+If two folders have a component with the same path, the one of the folder added first is used.
 
 ## Rendering
 
 ### `render(relpath, globals=None, **kwargs)`
 
-Render a component by its path:
+Renders a component and returns its HTML:
 
 ```python
-html = catalog.render("page.jx", title="Hello", user=current_user)
+html = catalog.render("user-profile.jx", user=user, posts=posts)
 ```
 
-**Arguments:**
-
-- `relpath` - Path to the component (e.g., `"pages/home.jx"`)
-- `globals` - Dict of variables available to this component and all its imports
-- `**kwargs` - Arguments passed directly to the component
+- `relpath` is the path of the component. You can leave out the `.jx`.
+- `**kwargs` are the arguments of the component.
+- `globals` are extra variables for this render only, available in the component and in every component it uses:
 
 ```python
-# Pass data as keyword arguments
-html = catalog.render(
-    "user-profile.jx",
-    user=user,
-    posts=posts,
-    show_email=True,
-)
-
-# Or use globals for values needed by child components too
 html = catalog.render(
     "page.jx",
     globals={"request": request, "csrf_token": token},
@@ -298,182 +67,59 @@ html = catalog.render(
 
 ### `render_string(source, globals=None, **kwargs)`
 
-Render a component from a string (not a file):
+Renders a component written in a string instead of a file:
 
 ```python
-source = """
-{#def name #}
-<h1>Hello, {{ name }}!</h1>
-"""
-
-html = catalog.render_string(source, name="World")
+html = catalog.render_string(
+    "{#def name #}<h1>Hello, {{ name }}!</h1>",
+    name="World",
+)
 # <h1>Hello, World!</h1>
 ```
 
-Useful for:
+It is useful for tests and small snippets. The string can import components of the catalog by their path, but not with a relative path (`./card.jx`), because it has no folder.
 
-- Testing components
-- Dynamic templates from a database
-- Simple one-off renders
+:::note
+Each different string is compiled the first time it is rendered, which takes a few milliseconds. Don't use it for text that is different on every call.
+:::
 
-Note: String components can use absolute imports but not relative imports (no file path to resolve from).
+## Globals
 
----
-
-## Introspection
-
-### `list_components()`
-
-Returns a list of all registered component paths:
+Globals are variables that every component can use without receiving them as arguments. Pass them when you create the catalog:
 
 ```python
-paths = catalog.list_components()
-# ["button.jx", "card.jx", "forms/input.jx"]
-```
-
-### `get_signature(relpath)`
-
-Returns a component's signature, including its arguments and metadata:
-
-```python
-sig = catalog.get_signature("button.jx")
-```
-
-Returns a dictionary with:
-
-- `required` - dict of required argument names mapped to their type (or `None`)
-- `optional` - dict of optional arguments mapped to `(default_value, type or None)`
-- `slots` - tuple of slot names
-- `css` - tuple of CSS file URLs
-- `js` - tuple of JS file URLs
-
-```python
-sig = catalog.get_signature("modal.jx")
-# {
-#     "required": {"title": str},
-#     "optional": {"size": ("md", str)},
-#     "slots": ("header", "footer"),
-#     "css": ("modal.css",),
-#     "js": ("modal.js",),
-# }
-```
-
-### `collect_assets(output)`
-
-Copies all registered package assets to an output folder. For each prefix that has a registered assets folder (see `add_folder`), files are copied to `<output>/<prefix>/`:
-
-```python
-copied = catalog.collect_assets("static/vendor")
-# [("ui", Path("button.css")), ("ui", Path("button.js")), ...]
-```
-
-Returns a list of `(prefix, relative_path)` tuples for every file copied.
-
----
-
-## Framework Integration
-
-### Flask
-
-```python
-from flask import Flask, url_for
-from jx import Catalog
-
-app = Flask(__name__)
 catalog = Catalog(
     "components/",
-    auto_reload=app.debug,
-    url_for=url_for,  # Make url_for available in components
-)
-
-@app.route("/")
-def home():
-    return catalog.render("pages/home.jx", products=get_products())
-```
-
-### FastAPI
-
-```python
-from fastapi import FastAPI, Request
-from fastapi.responses import HTMLResponse
-from jx import Catalog
-
-app = FastAPI()
-catalog = Catalog("components/", auto_reload=True)
-
-@app.get("/", response_class=HTMLResponse)
-def home(request: Request):
-    return catalog.render(
-        "pages/home.jx",
-        globals={"request": request},
-        products=get_products(),
-    )
-```
-
-### Sharing Jinja Environment
-
-If your framework has its own Jinja environment with filters, globals, etc., pass it to the catalog:
-
-```python
-# Flask example
-from flask import Flask
-
-app = Flask(__name__)
-app.jinja_env.filters["my_filter"] = my_filter
-app.jinja_env.globals["my_global"] = my_global
-
-catalog = Catalog("components/", jinja_env=app.jinja_env)
-```
-
-Now your components have access to everything registered in Flask's environment.
-
----
-
-## Production Settings
-
-For production, disable auto-reload.
-
-```python
-import os
-
-catalog = Catalog(
-    "components/",
-    auto_reload=os.environ.get("DEBUG", "false").lower() == "true",
+    site_name="My App",
+    url_for=url_for,
 )
 ```
 
-Or based on your framework's debug setting:
-
-```python
-# Flask
-catalog = Catalog("components/", auto_reload=app.debug)
-
-# FastAPI
-catalog = Catalog("components/", auto_reload=settings.debug)
+```html+jinja {title="components/footer.jx"}
+<footer>
+  <a href="{{ url_for('home') }}">{{ site_name }}</a>
+</footer>
 ```
 
----
+You can also add or change them later, in `catalog.globals`:
 
-## Built-in Template Globals
+```python
+catalog.globals["current_year"] = 2026
+```
 
-In addition to any globals you pass to the constructor, Jx automatically provides these functions to all components:
+For values that change with each request, like the current user, use the `globals` argument of [`render()`](#rendering).
+
+:::warning
+Using a name that is not an argument or a global is an error. It is not an empty value, as in Jinja.
+:::
+
+Jx adds one global of its own:
 
 ### `_get_random_id(prefix="id")`
 
-Generates a unique string suitable for HTML element IDs. Useful for form elements, popovers, and other components that require unique IDs to function correctly:
+Returns a different string each time, to use as the `id` of an HTML element:
 
-```html+jinja title="components/popover.jx"
-{#def label, content #}
-
-{% set popover_id = _get_random_id("popover") %}
-
-<button popovertarget="{{ popover_id }}">{{ label }}</button>
-<div id="{{ popover_id }}" popover>{{ content }}</div>
-```
-
-Each call returns a different ID like `popover-a1b2c3d4e5f6...`, so you can use it as a default without requiring the caller to pass an explicit ID:
-
-```html+jinja title="components/input.jx"
+```html+jinja {title="components/input.jx"}
 {#def name, label="", id="" #}
 
 {% set input_id = id or _get_random_id(name) %}
@@ -483,3 +129,181 @@ Each call returns a different ID like `popover-a1b2c3d4e5f6...`, so you can use 
 {% endif %}
 <input id="{{ input_id }}" name="{{ name }}" {{ attrs.render() }} />
 ```
+
+## Filters
+
+A filter is a function that changes a value in a component. Add your own with the `filters` option:
+
+```python
+def format_price(value, currency="$"):
+    return f"{currency}{value:,.2f}"
+
+catalog = Catalog(
+    "components/",
+    filters={"price": format_price},
+)
+```
+
+```html+jinja
+<span>{{ product.price | price }}</span>
+<span>{{ product.price | price("€") }}</span>
+```
+
+The value before the `|` is the first argument of the function.
+
+To add filters after creating the catalog, use `catalog.add_filters({...})`.
+
+## Escaping
+
+Jx escapes the values your components render, so text that comes from your users can't add HTML to your pages:
+
+```html+jinja
+{#def comment #}
+<p>{{ comment }}</p>
+```
+
+```python
+catalog.render("comment.jx", comment="<script>alert(1)</script>")
+# <p>&lt;script&gt;alert(1)&lt;/script&gt;</p>
+```
+
+What a component renders, and what `attrs.render()` returns, is already HTML and is not escaped again. For a value of your own that is HTML you trust, use the `safe` filter: `{{ article.body_html | safe }}`.
+
+Escaping depends on the name of the file. It is on for `.jx`, `.html.jx` and `.xml.jx` files, and off for any other, like `.txt.jx` or `.json.jx`, where there is no HTML to protect.
+
+You can change this with the `autoescape` option:
+
+```python
+# Only escape in these
+catalog = Catalog("components/", autoescape=["html", "xml"])
+
+# Never escape
+catalog = Catalog("components/", autoescape=False)
+```
+
+## Custom tags
+
+You can add your own block tags, to do something with a part of a component. For example, a tag to render a fragment only once and reuse the result:
+
+```python
+fragments = {}
+
+def cache(key, *, caller, template):
+    if key not in fragments:
+        fragments[key] = caller()
+    return fragments[key]
+
+catalog = Catalog("components/", tags={"cache": cache})
+```
+
+```html+jinja
+{% cache "sidebar" %}
+  <Sidebar links={{ links }} />
+{% endcache %}
+```
+
+The function of a tag receives:
+
+- What is written after the name of the tag, as its arguments: here, `"sidebar"`.
+- `caller`: a function that renders what is inside the tag. The content is only rendered if you call it.
+- `template`: the path of the component the tag is in.
+
+What the function returns is added to the page as it is, without escaping.
+
+To add tags after creating the catalog, use `catalog.add_tags({...})`.
+
+## Calling a function only once
+
+Some globals always return the same result for the same arguments, like a `url_for` that builds the URL of a route. List their names in `pure`, and Jx will call them once and remember the result, instead of calling them on every render:
+
+```python
+catalog = Catalog(
+    "components/",
+    auto_reload=False,
+    pure=["url_for"],
+    url_for=url_for,
+)
+```
+
+```html+jinja
+<a href="{{ url_for('home') }}">Home</a>
+<a href="{{ url_for('post', id=post.id) }}">{{ post.title }}</a>
+```
+
+A result is remembered for each different set of arguments, when they are text, whole numbers or `None`. A call with anything else is made every time.
+
+:::note
+With `auto_reload` on, nothing is remembered, so this only makes a difference in production.
+:::
+
+:::warning
+Only list functions whose result doesn't depend on the request or the user. A function that reads the current user must not be in `pure`.
+:::
+
+## Seeing what is rendered
+
+`catalog.tracer` is a function that every component is rendered through. It is made for development tools: to measure how long each component takes, or to show which ones a page is made of.
+
+```python
+import time
+
+def tracer(relpath, render, kwargs):
+    start = time.perf_counter()
+    try:
+        return render(**kwargs)
+    finally:
+        print(relpath, time.perf_counter() - start)
+
+catalog.tracer = tracer
+```
+
+It receives the path of the component, the function that renders it and its arguments, and must return what `render(**kwargs)` returns.
+
+Set it to `None`, its default, to stop. Without a tracer, rendering is not slowed down at all.
+
+## Other options
+
+These options control how components are compiled. They are explained in [Compiling components](/docs/compiling/).
+
+| Option | Default | What it does |
+|---|---|---|
+| `auto_reload` | `True` | Check before each render if the components changed. Turn it off in production. |
+| `output` | `None` | A folder for the generated Python files, instead of next to each component. |
+| `compiler` | `None` | `False` to never compile: every component must be compiled ahead. |
+
+## Other methods
+
+### `compile()`
+
+Compiles every component of the catalog. See [Compiling components](/docs/compiling/#in-production).
+
+### `has_component(relpath)`
+
+Returns `True` if the catalog has a component with that path:
+
+```python
+if catalog.has_component("emails/welcome.txt.jx"):
+    ...
+```
+
+## With your web framework
+
+The catalog only needs the things your components use, like `url_for`, as globals:
+
+```python {title="Flask"}
+from flask import Flask, url_for
+from jx import Catalog
+
+app = Flask(__name__)
+catalog = Catalog(
+    "components/",
+    auto_reload=app.debug,
+    url_for=url_for,
+)
+
+@app.route("/")
+def home():
+    return catalog.render("pages/home.jx", products=get_products())
+```
+
+There is a guide for each of [Flask](/docs/working/flask/), [Django](/docs/working/django/) and [FastAPI](/docs/working/fastapi/).
