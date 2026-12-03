@@ -10,30 +10,63 @@ jobs:
   lint:
     name: lint
     runs-on: ubuntu-latest
+    env:
+      UV_PYTHON: "3.14t"
     steps:
-      - uses: actions/checkout@v2
-      - uses: actions/setup-python@v2
-      - name: "Installs dependencies"
+      - uses: actions/checkout@v7
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v7
+
+      # the install compiles jxc (hatch_build.py)
+      - name: Install Free Pascal
         run: |
-          pip install -U uv
-          uv sync --group dev --group test
-          pip install -e .
+          sudo apt-get update
+          sudo apt-get install -y fpc-3.2.2
+
+      - name: "Installs dependencies"
+        run: uv sync --group dev --group test
+
       - run: make lint
+
   tests:
-    name: tests
+    name: tests ${{ matrix.python }}
     strategy:
       matrix:
-        python: ["3.12", "3.13", "3.14"]
+        # with the GIL and without it
+        include:
+          - python: "3.14"
+            free_threaded: "False"
+          - python: "3.14t"
+            free_threaded: "True"
       fail-fast: false
     runs-on: ubuntu-latest
+    env:
+      # `uv run` uses this one, and not another it finds
+      UV_PYTHON: ${{ matrix.python }}
     steps:
-      - uses: actions/checkout@v2
-      - uses: actions/setup-python@v2
-        with:
-          python-version: ${{ matrix.python }}
-      - name: "Installs dependencies"
+      - uses: actions/checkout@v7
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v7
+
+      # the install compiles jxc (hatch_build.py)
+      - name: Install Free Pascal
         run: |
-          pip install -U uv
-          uv sync --group dev --group test
-          pip install -e .
+          sudo apt-get update
+          sudo apt-get install -y fpc-3.2.2
+
+      - name: "Installs dependencies"
+        run: uv sync --group dev --group test
+
+      # `3.14` must not be given a free-threaded Python, nor `3.14t` one
+      # with the GIL: both jobs would test the same
+      - name: "Checks the Python"
+        run: |
+          uv run python -c "
+          import sys, sysconfig
+          print(sys.version)
+          assert bool(sysconfig.get_config_var('Py_GIL_DISABLED')) is ${{ matrix.free_threaded }}
+          "
+
       - run: make test
