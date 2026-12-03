@@ -36,7 +36,7 @@ Once installed, you can use the skill by invoking it in a conversation with Clau
 ... ✨ Magic happens ✨ ...
 ```
 
-Claude detects the skill from your prompt and uses its bundled knowledge of Jx idioms — explicit imports, typed props, `attrs` pass-through, per-component CSS/JS — to write the `.jx` file for you. You don't need to type a slash command or special prefix; just describe what you want.
+Claude detects the skill from your prompt and uses its bundled knowledge of Jx idioms — explicit imports, typed arguments, `attrs` pass-through, per-component CSS/JS — to write the `.jx` file for you. You don't need to type a slash command or special prefix; just describe what you want.
 
 ## What the skill knows
 
@@ -44,7 +44,7 @@ The skill covers two areas:
 
 **Authoring components**: Buttons, cards, modals, dropdowns, forms, tables, layouts, navigation, accordions, toasts, and similar UI primitives. It follows a native-HTML-first, accessibility-first approach.
 
-**Library mechanics**: How to set up a `Catalog`, add folders, integrate with Flask / Django / FastAPI / htmx, etc.
+**Library mechanics**: How to set up a `Catalog`, add folders, integrate with Flask / Django / FastAPI / htmx, check your components with `jx check`, etc.
 
 Example prompts:
 

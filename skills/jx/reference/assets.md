@@ -18,7 +18,7 @@ Multiple files: comma-separated. Each entry can be:
 - **Absolute path** (`/static/styles/global.css`).
 - **Full URL** (`https://cdn.example.com/lib.js`).
 
-Jx does not rewrite the URLs (except via `asset_resolver`, see below) — they're passed through verbatim.
+Jx does not rewrite the URLs — they're rendered exactly as written.
 
 ## Rendering assets
 
@@ -74,7 +74,7 @@ Options:
 
 ## How collection works
 
-Walking starts at the component you pass to `catalog.render(...)` and recurses into every imported child:
+Collection starts at the component you pass to `catalog.render(...)` and goes into every imported child, whether or not it ends up rendered:
 
 1. Root component's CSS, then its JS.
 2. Each `{#import ... #}`'d child, recursively.
@@ -118,33 +118,7 @@ static/
 {#js /dist/card.js #}
 ```
 
-The build tool produces hashed output (`card.abc123.css`); use a manifest lookup or `asset_resolver` to map source paths to hashed paths at render time.
-
-## Installable component packages
-
-When you `add_folder(path, prefix="ui", assets="path/to/static")`, two things happen:
-
-1. The `assets=` folder is registered as the source of CSS/JS files for components in that prefix.
-2. `asset_resolver` (a `Catalog` constructor option) is invoked at render time for every asset URL declared by a component in that prefix.
-
-```python
-def my_resolver(url, prefix):
-    # `url` is what the component declared (e.g. "button.css")
-    # `prefix` is the folder's prefix (e.g. "ui")
-    return f"/static/vendor/{prefix}/{url}"
-
-catalog = Catalog("components/", asset_resolver=my_resolver)
-catalog.add_folder("vendor/ui-lib", prefix="ui", assets="vendor/ui-lib/static")
-```
-
-At deploy time, ship those assets to your CDN/static folder:
-
-```python
-catalog.collect_assets("static/vendor")
-# Copies vendor/ui-lib/static/* into static/vendor/ui/*
-```
-
-Now `<link href="/static/vendor/ui/button.css">` resolves correctly.
+The build tool produces hashed output (`card.abc123.css`); to map source paths to hashed paths, loop over `assets.collect_css()` / `assets.collect_js()` and pass each URL through a global that reads the manifest.
 
 ## Best practices
 

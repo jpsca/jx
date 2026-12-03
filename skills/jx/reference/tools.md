@@ -1,8 +1,10 @@
 # Tools reference
 
+The `jx` command has four subcommands: `check`, `info`, `parse` and `migrate`.
+
 ## `jx check` validator
 
-Beyond what the `Catalog` validates at render time, the `jx` CLI has a static checker that scans every component up-front. Use it locally and in CI.
+Compiles every component of a catalog and lists all the mistakes, without rendering anything and without writing files next to the components. Use it locally and in CI.
 
 ```sh
 jx check myapp.setup:catalog
@@ -11,14 +13,18 @@ jx check docs/docs.py:catalog
 
 The argument is `module.path:attribute` or `path/to/file.py:attribute`. Jx imports the module/file and uses the named attribute as the `Catalog` instance.
 
-### What it catches that the catalog doesn't
+### What it catches
 
-| Check | Description |
+| Check | Example |
 |---|---|
-| Cross-component imports | `{#import "buton.jx" as Button #}` resolves to a real file in the catalog (the catalog only verifies imports lazily, at render time). |
-| Used-but-not-imported tags | `<Button />` without an import — tells you which component you forgot to declare. |
-| Typo suggestions | "did you mean 'button.jx'?" / "did you mean 'Button'?" |
-| Whole-tree run | Reports every issue across every component, not just the first. |
+| Syntax | A tag or block never closed, a statement that doesn't exist (`{% include %}`). |
+| Imports | `{#import "buton.jx" #}` of a file that doesn't exist. |
+| Used-but-not-imported tags | `<Button />` without an import. |
+| Arguments | A component used without a required prop, or with a literal of the wrong type. |
+| Filters | `{{ x \| lenght }}` — a filter that doesn't exist. |
+| Typo suggestions | "did you mean 'dialogs/dialog.jx'?" / "did you mean 'Button'?" / "did you mean 'len'?" |
+
+It reports every issue across every component, not just the first.
 
 ### Output formats
 
@@ -27,11 +33,16 @@ The argument is `module.path:attribute` or `path/to/file.py:attribute`. Jx impor
 ```
 ✓ button.jx - OK
 ✓ card.jx - OK
-✗ page.jx:12 - Component 'Buton' used but not imported (did you mean 'Button'?)
-✗ modal.jx - Unknown import 'dialog.jx' (did you mean 'dialogs/dialog.jx'?)
+✓ dialogs/dialog.jx - OK
+✗ modal.jx:1 - Cannot find `dialog.jx` in any of the folders (did you mean 'dialogs/dialog.jx'?)
+✗ page.jx:4 - Component `Buton` is not imported; add `{# import "..." as Buton #}` (did you mean 'Button'?)
+✗ page.jx:5 - `<Button>` needs the argument `text` (button.jx)
+✗ page.jx:6 - No filter named `lenght` (did you mean 'len'?)
 
-4 components checked, 2 errors
+5 components checked, 4 errors
 ```
+
+Exit code `1` if there are errors, `0` if none.
 
 **JSON** (for editor integrations):
 
@@ -41,18 +52,21 @@ jx check --format json myapp.setup:catalog
 
 ```json
 {
-  "checked": 4,
+  "checked": 5,
   "errors": [
     {
       "file": "page.jx",
       "abs_path": "/path/to/components/page.jx",
-      "line": 12,
-      "message": "Component 'Buton' used but not imported",
+      "line": 4,
+      "col": 0,
+      "message": "Component `Buton` is not imported; add `{# import \"...\" as Buton #}`",
       "suggestion": "Button"
     }
   ]
 }
 ```
+
+Lines start at 1, columns at 0. `suggestion` is `null` when there is none.
 
 ### Programmatic API
 
@@ -70,7 +84,16 @@ for error in errors:
 exit_code = check(catalog, format="text")
 ```
 
-`check_all` returns `(errors, checked_count)`. Useful in CI scripts where you want custom reporting; `check` does the formatting and returns an exit code suitable for `sys.exit()`.
+`check_all` returns `(errors, checked_count)`. A good test for any project:
+
+```python
+from jx.tools import check_all
+from myapp.setup import catalog
+
+def test_components_have_no_mistakes():
+    errors, _ = check_all(catalog)
+    assert errors == []
+```
 
 ### CI usage
 
@@ -81,7 +104,48 @@ exit_code = check(catalog, format="text")
     uv run jx check myapp.setup:catalog
 ```
 
-Non-zero exit on any error; pair with `--format json` if you want to post-process the output.
+## `jx info`
+
+How a catalog is set up: its folders and its components.
+
+```sh
+jx info myapp.setup:catalog
+jx info --format json myapp.setup:catalog
+```
+
+```json
+{
+  "folders": [{"path": "/srv/myapp/components"}],
+  "output": null,
+  "autoescape": ["html", "jx", "xml"],
+  "tags": ["cache"],
+  "components": ["button.jx", "card.jx", "dialogs/dialog.jx"]
+}
+```
+
+Use it to list the components of a project instead of reading its Python code.
+
+## `jx parse`
+
+The structure of one file: its imports and the component tags it uses, with their positions. It needs no catalog.
+
+```sh
+jx parse components/page.jx                 # JSON
+jx parse components/page.jx --format text
+jx parse components/page.jx --stdin < buffer.txt
+jx parse components/page.jx --tags cache,frame   # the custom tags it uses
+```
+
+## `jx migrate` (from JinjaX)
+
+Turns the `.jinja` components of a JinjaX project into `.jx` components. Interactive: it asks for the folders (and the prefix of each), the static folder and its URL prefix.
+
+```sh
+jx migrate --dry-run   # only show what would change
+jx migrate             # copies the files to ./jx-backups/ first; --no-backup skips it
+```
+
+It adds the imports, converts `content("name")` / `_slot` to `{% slot %}` / `{% fill %}`, moves co-located CSS/JS to the static folder, moves the components of a prefixed folder into a subfolder named as the prefix, rewrites `| length`, `| string` and `is defined`, and lists what doesn't compile yet ("Left to fix by hand"). The Python side (creating the `Catalog`, passing globals) is migrated by hand.
 
 ## VSCode extension
 
@@ -91,8 +155,8 @@ Repo: https://github.com/jpsca/jx-vscode
 
 ### Features
 
-- **Syntax highlighting** for Jx pragmas (`{#import #}`, `{#def #}`, `{#css #}`, `{#js #}`), PascalCase component tags, Jinja expressions/statements/comments, and inherited HTML.
-- **Go-to-Definition**: `Ctrl/Cmd+click` on an import path, an alias name, or a component tag (`<Card>` / `</Card>`) jumps to the file. Works with absolute, relative (`./`, `../`), and prefixed (`@ui/...`) imports.
+- **Syntax highlighting** for Jx pragmas (`{#import #}`, `{#def #}`, `{#css #}`, `{#js #}`), PascalCase component tags, expressions/statements/comments, and inherited HTML.
+- **Go-to-Definition**: `Ctrl/Cmd+click` on an import path, an alias name, or a component tag (`<Card>` / `</Card>`) jumps to the file.
 - **Diagnostics**: runs `jx check` on save and on open. Errors show in the **Problems** panel and as red underlines, with "did you mean?" suggestions for typos.
 - **Snippets**:
 
@@ -106,16 +170,7 @@ Repo: https://github.com/jpsca/jx-vscode
 | `jxfill` | `{% fill name %} ... {% endfill %}` |
 | `jxcomp` | Full component scaffold (import, css, js, def) |
 
-- **Formatting**: `Shift+Alt+F` delegates to VS Code's built-in HTML formatter. Your HTML formatting settings (indent, wrap) are respected.
-
-### Auto-detection
-
-The extension scans for `Catalog()` / `.add_folder()` calls in `.py` files to infer:
-
-- Component folder paths (for go-to-definition).
-- Catalog import path (for diagnostics — what to pass to `jx check`).
-
-It re-runs the scan on `.py` create/change/delete. If it can't find a `Catalog()` call, it falls back to `.jx` files inside `views/`, `components/`, `templates/`.
+- **Formatting**: `Shift+Alt+F` delegates to VS Code's built-in HTML formatter.
 
 ### Configuration
 
@@ -126,21 +181,3 @@ All settings are optional.
 | `jx.check.enabled` | `true` | Toggle diagnostics. |
 | `jx.pythonPath` | `""` | Python interpreter. Auto-detects from the Python extension or `PATH` if empty. |
 | `jx.catalogPath` | `""` | `myapp.setup:catalog` — overrides auto-detection. |
-
-## Installable component packages
-
-If you're shipping a Jx component library on PyPI, two pieces matter:
-
-1. **Catalog setup at install site**:
-
-   ```python
-   catalog.add_folder(
-       package_path / "components",
-       prefix="my_lib",
-       assets=package_path / "static",
-   )
-   ```
-
-2. **Asset resolution**: the host application provides an `asset_resolver` callback (Catalog constructor) that turns the URLs declared inside your library into the host's static-file URLs. Then `catalog.collect_assets("static/")` copies your library's `static/` files into the host's static folder.
-
-The `prefix` becomes the import namespace (`{#import "@my_lib/button.jx" as Button #}`) and the asset folder name (`/static/my_lib/button.css`).

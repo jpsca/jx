@@ -4,7 +4,7 @@ Follow these patterns when building components.
 
 ## Buttons
 
-```html
+```html+jinja
 {#def
   label="",
   variant="primary",
@@ -29,9 +29,9 @@ Follow these patterns when building components.
     {{ label if label else content }}
   </a>
 {% else %}
+  {% do attrs.setdefault(type="button") %}
   <button {{ attrs.render(
-    class=base ~ " " ~ variants[variant],
-    type="button"
+    class=base ~ " " ~ variants[variant]
   ) }}>
     {{ label if label else content }}
   </button>
@@ -40,12 +40,13 @@ Follow these patterns when building components.
 
 - Renders as `<a>` when `href` is provided, `<button>` otherwise.
 - `attrs.render()` merges caller classes and passes through `disabled`, `data-*`, etc.
+- `type="button"` is set with `attrs.setdefault()`, so the caller can still pass `type="submit"`.
 
 ---
 
 ## Modals — use `<dialog>`
 
-```html
+```html+jinja
 {#css transitions.css #}
 {#def id, title="" #}
 
@@ -99,7 +100,7 @@ When the dialog contains a form with required fields and you need a cancel butto
 
 ## Dropdowns — use the Popover API
 
-```html
+```html+jinja
 {#def id, label="Menu" #}
 
 <div {{ attrs.render(class="Dropdown relative inline-block") }}>
@@ -125,7 +126,7 @@ For components that need JS control over a floating panel (like a combobox with 
 
 ## Form Inputs
 
-```html
+```html+jinja
 {#def name, label="", type="text", required=false, error="" #}
 
 {% do attrs.setdefault(id=name) %}
@@ -158,7 +159,7 @@ Lean on native HTML validation (`required`, `pattern`, `minlength`, `type="email
 
 ## Data Tables
 
-```html
+```html+jinja
 {#def headers=[], rows=[], striped=true, hoverable=true #}
 
 <div {{ attrs.render(class="overflow-x-auto rounded-lg border border-gray-200") }}>
@@ -174,7 +175,7 @@ Lean on native HTML validation (`required`, `pattern`, `minlength`, `type="email
     {% endif %}
     <tbody class="divide-y divide-gray-100">
       {% for row in rows %}
-        <tr class="{{ 'bg-gray-50/50' if striped and loop.index is odd else '' }} {{ 'hover:bg-gray-50' if hoverable else '' }}">
+        <tr class="{{ 'bg-gray-50/50' if striped and loop.index % 2 == 1 else '' }} {{ 'hover:bg-gray-50' if hoverable else '' }}">
           {% for cell in row %}
             <td class="px-4 py-3 text-gray-600">{{ cell }}</td>
           {% endfor %}
@@ -193,8 +194,8 @@ For more complex tables where cells need custom markup, use content with `{% slo
 
 A responsive sidebar that collapses to a `<dialog>` drawer on mobile. This is a fragment — it produces a flex container, not a full HTML page.
 
-```html
-{#import "./sidebar-nav.jx" as SidebarNav #}
+```html+jinja
+{#import "./sidebar-nav.jx" #}
 {#css transitions.css #}
 {#def title="", nav_items=[], current="" #}
 
