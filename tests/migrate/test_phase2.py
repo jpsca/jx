@@ -17,7 +17,7 @@ class TestPlanAssetCopies:
     def test_preserves_prefix_structure(self, registry, tmp_path):
         static = tmp_path / "static"
         copies = plan_asset_copies(registry, static, "/static/")
-        dest_strs = {str(dest.relative_to(static)) for _, dest in copies}
+        dest_strs = {dest.relative_to(static).as_posix() for _, dest in copies}
         assert "ui/Alert.css" in dest_strs
 
     def test_deduplicates(self, registry, tmp_path):
