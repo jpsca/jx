@@ -49,6 +49,29 @@ def collapse(html: str) -> str:
     return re.sub(r">\s+<", "><", re.sub(r"\s+", " ", html)).strip()
 
 
+def fake_compiler(tmp_path: Path, version_line: str, *lines: str) -> Path:
+    """A program in the place of jxc: `--version` says `version_line`;
+    anything else writes `lines` as its errors and fails."""
+    program = tmp_path / "fake-jxc.py"
+    program.write_text(
+        "import sys\n"
+        "if sys.argv[1:] == ['--version']:\n"
+        f"    sys.stdout.buffer.write({(version_line + chr(10)).encode('utf-8')!r})\n"
+        "    sys.exit(0)\n"
+        f"sys.stderr.buffer.write({''.join(line + chr(10) for line in lines).encode('utf-8')!r})\n"
+        "sys.exit(1)\n",
+        encoding="utf-8",
+    )
+    if os.name == "nt":
+        script = tmp_path / "fake-jxc.cmd"
+        script.write_text(f'@"{sys.executable}" "{program}" %*\n')
+    else:
+        script = tmp_path / "fake-jxc"
+        script.write_text(f'#!/bin/sh\nexec "{sys.executable}" "{program}" "$@"\n')
+        script.chmod(0o755)
+    return script
+
+
 def run_jxc(*folders: Path) -> subprocess.CompletedProcess:
     assert BIN is not None, "build the compiler first: make native"
     return subprocess.run([str(BIN), *map(str, folders)], capture_output=True, text=True)
@@ -77,7 +100,8 @@ class Project:
         for name, source in files.items():
             p = self.mini / name
             p.parent.mkdir(parents=True, exist_ok=True)
-            p.write_text(source, encoding="utf-8")
+            # as bytes: Windows would write `\r\n` for every `\n`
+            p.write_bytes(source.encode("utf-8"))
         return self
 
     def compile(self) -> subprocess.CompletedProcess:

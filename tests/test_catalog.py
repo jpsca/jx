@@ -17,7 +17,7 @@ from jx import (
 from jx.catalog import module_path
 from jx.filters import FILTERS
 
-from .helpers import BIN, collapse, run_jxc
+from .helpers import BIN, collapse, fake_compiler, run_jxc
 
 
 def write(folder, files):
@@ -369,17 +369,6 @@ def test_compile_without_a_binary(tmp_path, monkeypatch):
         Catalog(tmp_path).compile()
     with pytest.raises(FileNotFoundError, match="compiler=False"):
         Catalog(tmp_path, compiler=False).compile()
-
-
-def fake_compiler(tmp_path, version_line: str):
-    if os.name == "nt":
-        script = tmp_path / "fake-jxc.cmd"
-        script.write_text(f"@echo {version_line}\n")
-        return script
-    script = tmp_path / "fake-jxc"
-    script.write_text(f"#!/bin/sh\necho '{version_line}'\n")
-    script.chmod(0o755)
-    return script
 
 
 def test_compiler_with_another_module_format_is_refused(tmp_path):
