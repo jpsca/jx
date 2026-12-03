@@ -78,7 +78,7 @@ jobs:
           assert bool(sysconfig.get_config_var('Py_GIL_DISABLED')) is ${{ matrix.free_threaded }}
           "
 
-      - run: uv run pytest src/jx tests  # TEMP: every failure, back to `make test`
+      - run: make test
 
   # the wheels of every system and CPU are built, installed and run
   wheels:
