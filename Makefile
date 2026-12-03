@@ -1,7 +1,6 @@
 .PHONY: install
 install:
-	uv sync --group dev --group test --group docs
-	uv pip install -e .
+	uv sync --all-groups
 	uv run pre-commit install
 
 # Compiles jxc again after a change to the Pascal sources
@@ -16,11 +15,12 @@ test:
 .PHONY: lint
 lint:
 	uv run ruff check src/jx tests
-	uv run ty check
+	uv run ty check src/jx
 
 .PHONY: lint-fix
 lint-fix:
 	uv run ruff check src/jx tests --fix
+	uv run ty check src/jx --fix
 
 .PHONY: coverage
 coverage:

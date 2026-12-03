@@ -78,10 +78,13 @@ catalog = Catalog("components/", auto_reload=False, compiler=False)
 
 A mistake in a component is found when it is compiled, with the file, the line and the column where it is:
 
-```
-components/page.jx:2:1: `<Card>` needs the argument `title` (card.jx)
-components/page.jx:2:1: `<Card>` needs the argument `url` (card.jx)
-components/menu.jx:1:1: Unclosed block: expected `{% endif %}` before the end of the file
+```bash
+components/page.jx:2:1:
+  `<Card>` needs the argument `title` (card.jx)
+components/page.jx:2:1:
+  `<Card>` needs the argument `url` (card.jx)
+components/menu.jx:1:1:
+  Unclosed block: expected `{% endif %}` before the end of the file
 ```
 
 These are some of the mistakes Jx finds this way:

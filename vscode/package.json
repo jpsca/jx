@@ -1,6 +1,6 @@
 {
   "name": "jx",
-  "displayName": "Jx",
+  "displayName": "Jx Components",
   "description": "Syntax highlighting, snippets, go-to-definition and diagnostics for Jx, the Python library of server-side components",
   "version": "1.0.0",
   "publisher": "jpscaletti",

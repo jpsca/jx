@@ -1,5 +1,5 @@
 ---
-title: Syntax
+title: Templates Syntax
 description: What you can write inside a Jx component
 ---
 

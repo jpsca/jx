@@ -281,7 +281,7 @@ class Component:
     )
 
     def __init__(
-        self, relpath: str, path: Path, module: types.ModuleType, mtime_ns: int
+        self, relpath: str, path: Path, module: types.ModuleType, mtime_ns: int,
     ) -> None:
         self.relpath = relpath
         self.path = path
