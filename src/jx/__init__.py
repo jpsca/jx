@@ -1,25 +1,50 @@
 """
-Jx | Copyright (c) Juan-Pablo Scaletti
+Jx: components compiled to Python functions.
+
+The compiler, jxc, is Free Pascal (`jx/_native/`), built as
+`jx/_native/jxc`; this package is the runtime the modules it generates
+import (`jx.runtime`, `.filters`), and the catalog that compiles and
+loads them.
 """
 
-from .catalog import CData, Catalog  # noqa
-from .nodes import walk  # noqa
-from .parser import parse_ast  # noqa
+from importlib.metadata import PackageNotFoundError, version
 
-# The node classes stay in `jx.nodes`. Several of them have names a template
-# library is bound to use for something else -- `Component` above all, which
-# here is a tag in the tree and not the thing that renders one.
-from .exceptions import (
-    JxException,  # noqa
-    TemplateSyntaxError,  # noqa
-    ComponentNotFoundError,  # noqa
-    MissingRequiredArgument,  # noqa
-    InvalidPropType,  # noqa
-    DuplicateDefDeclaration,  # noqa
-    InvalidArgument,  # noqa
-    InvalidImport,  # noqa
-    PathTraversalError,  # noqa
-    MaxRecursionDepthError,  # noqa
-    FileEncodingError,  # noqa
+from .attrs import Attrs
+from .catalog import (
+    Catalog,
+    CompileError,
+    Component,
+    ComponentNotCompiledError,
+    ComponentNotFoundError,
 )
-from .tools import CheckError  # noqa
+from .loop import Loop
+from .runtime import (
+    InvalidPropType,
+    concat,
+    escape,
+    getattr_,
+    getitem,
+    has_attr,
+)
+
+
+try:
+    __version__ = version("jx")
+except PackageNotFoundError:  # pragma: no cover
+    __version__ = "dev"
+
+__all__ = [
+    "Catalog",
+    "Component",
+    "ComponentNotCompiledError",
+    "ComponentNotFoundError",
+    "CompileError",
+    "Attrs",
+    "InvalidPropType",
+    "Loop",
+    "concat",
+    "escape",
+    "getattr_",
+    "getitem",
+    "has_attr",
+]
