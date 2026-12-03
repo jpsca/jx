@@ -7,7 +7,7 @@ description: Integrating Jx components with FastAPI applications
 
 ## Basic Setup
 
-```python title="app.py"
+```python {title="app.py"}
 from fastapi import FastAPI
 from fastapi.responses import HTMLResponse
 from jx import Catalog
@@ -25,7 +25,7 @@ def home():
 
 Use FastAPI's dependency injection to pass request data to components:
 
-```python title="app.py"
+```python {title="app.py"}
 from fastapi import FastAPI, Request
 from fastapi.responses import HTMLResponse
 from jx import Catalog
@@ -46,7 +46,7 @@ def home(request: Request):
 
 Simplify rendering with a helper function:
 
-```python title="app.py"
+```python {title="app.py"}
 from fastapi import FastAPI, Request
 from fastapi.responses import HTMLResponse
 from jx import Catalog
@@ -80,7 +80,7 @@ def products(request: Request):
 
 For cleaner code, create a dependency that provides the render function:
 
-```python title="dependencies.py"
+```python {title="dependencies.py"}
 from fastapi import Request
 from fastapi.responses import HTMLResponse
 from jx import Catalog
@@ -101,7 +101,7 @@ class Templates:
         return HTMLResponse(html, status_code=status_code)
 ```
 
-```python title="app.py"
+```python {title="app.py"}
 from fastapi import FastAPI, Depends
 from dependencies import Templates
 
@@ -119,11 +119,15 @@ def product_detail(product_id: int, templates: Templates = Depends()):
     return templates.render("pages/product.jx", product=product)
 ```
 
+:::note
+A component can only use the globals it is given. If a component of your layout uses `user`, every render has to pass it: using a name that was not passed is an error, not an empty value. Doing it in one place, like this class, makes sure they are always there.
+:::
+
 ## URL Generation
 
 FastAPI doesn't have a built-in `url_for` like Flask. Use `request.url_for()`:
 
-```python title="dependencies.py"
+```python {title="dependencies.py"}
 class Templates:
     def __init__(self, request: Request):
         self.request = request
@@ -140,7 +144,7 @@ class Templates:
         return HTMLResponse(html, status_code=status_code)
 ```
 
-```html+jinja title="components/nav.jx"
+```html+jinja {title="components/nav.jx"}
 <nav>
   <a href="{{ url_for('home') }}">Home</a>
   <a href="{{ url_for('products') }}">Products</a>
@@ -150,7 +154,7 @@ class Templates:
 
 Make sure your routes have names:
 
-```python title="app.py"
+```python {title="app.py"}
 @app.get("/", name="home")
 def home(templates: Templates = Depends()):
     return templates.render("pages/home.jx")
@@ -165,7 +169,7 @@ def products(templates: Templates = Depends()):
 
 Mount a static files folder and create a helper:
 
-```python title="app.py"
+```python {title="app.py"}
 from fastapi import FastAPI
 from fastapi.staticfiles import StaticFiles
 
@@ -173,7 +177,7 @@ app = FastAPI()
 app.mount("/static", StaticFiles(directory="static"), name="static")
 ```
 
-```python title="dependencies.py"
+```python {title="dependencies.py"}
 class Templates:
     def __init__(self, request: Request):
         self.request = request
@@ -194,7 +198,7 @@ class Templates:
         return HTMLResponse(html, status_code=status_code)
 ```
 
-```html+jinja title="components/layout.jx"
+```html+jinja {title="components/layout.jx"}
 {#def title #}
 
 <!DOCTYPE html>
@@ -219,7 +223,7 @@ class Templates:
 
 FastAPI doesn't have built-in flash messages. Here's a simple session-based implementation:
 
-```python title="flash.py"
+```python {title="flash.py"}
 from starlette.middleware.sessions import SessionMiddleware
 from fastapi import Request
 
@@ -237,7 +241,7 @@ def get_flashed_messages(request: Request):
     return messages
 ```
 
-```python title="app.py"
+```python {title="app.py"}
 from fastapi import FastAPI
 from starlette.middleware.sessions import SessionMiddleware
 
@@ -245,7 +249,7 @@ app = FastAPI()
 app.add_middleware(SessionMiddleware, secret_key="your-secret-key")
 ```
 
-```python title="dependencies.py"
+```python {title="dependencies.py"}
 from flash import get_flashed_messages
 
 
@@ -266,7 +270,7 @@ class Templates:
         return HTMLResponse(html, status_code=status_code)
 ```
 
-```html+jinja title="components/messages.jx"
+```html+jinja {title="components/messages.jx"}
 {#css messages.css #}
 
 {% if messages %}
@@ -280,7 +284,7 @@ class Templates:
 {% endif %}
 ```
 
-```python title="views.py"
+```python {title="views.py"}
 from fastapi import Depends
 from fastapi.responses import RedirectResponse
 from flash import flash
@@ -297,7 +301,7 @@ def create_item(request: Request, templates: Templates = Depends()):
 
 Integrate with your authentication system:
 
-```python title="dependencies.py"
+```python {title="dependencies.py"}
 from fastapi import Request, Depends
 from auth import get_current_user  # Your auth implementation
 
@@ -320,7 +324,7 @@ class Templates:
         return HTMLResponse(html, status_code=status_code)
 ```
 
-```html+jinja title="components/nav.jx"
+```html+jinja {title="components/nav.jx"}
 <nav>
   <a href="{{ url_for('home') }}">Home</a>
 
@@ -337,7 +341,7 @@ class Templates:
 
 FastAPI and htmx are a great combination. Jx makes it easy to return HTML partials:
 
-```python title="app.py"
+```python {title="app.py"}
 from fastapi import FastAPI, Request, Depends
 from dependencies import Templates, catalog
 
@@ -370,9 +374,9 @@ def delete_item(item_id: int):
     return HTMLResponse("")  # Empty response removes the element
 ```
 
-```html+jinja title="components/pages/home.jx"
-{#import "../layout.jx" as Layout #}
-{#import "../partials/item-list.jx" as ItemList #}
+```html+jinja {title="components/pages/home.jx"}
+{#import "../layout.jx" #}
+{#import "../partials/item-list.jx" #}
 {#def items #}
 
 <Layout title="Items">
@@ -389,7 +393,7 @@ def delete_item(item_id: int):
 </Layout>
 ```
 
-```html+jinja title="components/partials/item.jx"
+```html+jinja {title="components/partials/item.jx"}
 {#def item #}
 
 <div id="item-{{ item.id }}" class="item">
@@ -404,7 +408,7 @@ def delete_item(item_id: int):
 
 Create custom error pages:
 
-```python title="app.py"
+```python {title="app.py"}
 from fastapi import FastAPI, Request
 from fastapi.responses import HTMLResponse
 from fastapi.exceptions import HTTPException
@@ -429,9 +433,13 @@ def server_error(request: Request, exc: Exception):
     return HTMLResponse(html, status_code=500)
 ```
 
+:::warning
+These handlers call `catalog.render()` without the globals the `Templates` class adds. If the error pages use your layout, pass them the same globals, or write them as components that need nothing.
+:::
+
 ## Complete Example
 
-```python title="app.py"
+```python {title="app.py"}
 from contextlib import asynccontextmanager
 from fastapi import FastAPI, Request, Depends
 from fastapi.responses import HTMLResponse, RedirectResponse
@@ -514,9 +522,9 @@ def not_found(request: Request, exc):
     return HTMLResponse(html, status_code=404)
 ```
 
-```html+jinja title="components/layout.jx"
-{#import "./nav.jx" as Nav #}
-{#import "./messages.jx" as Messages #}
+```html+jinja {title="components/layout.jx"}
+{#import "./nav.jx" #}
+{#import "./messages.jx" #}
 {#css layout.css #}
 {#def title #}
 
@@ -568,3 +576,30 @@ def dashboard(templates: Templates = Depends()):
 ```
 
 Both approaches work well. Choose based on whether your data fetching is async or sync.
+
+## Production Settings
+
+In production, turn off `auto_reload` and compile the components when the app starts:
+
+```python {title="app.py"}
+import os
+from contextlib import asynccontextmanager
+
+from fastapi import FastAPI
+from jx import Catalog
+
+is_production = os.getenv("ENV") == "production"
+catalog = Catalog("components/", auto_reload=not is_production)
+
+
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+    if is_production:
+        catalog.compile()
+    yield
+
+
+app = FastAPI(lifespan=lifespan)
+```
+
+See [Compiling components](/docs/compiling/) for what this does, and for the generated files to add to your `.gitignore`.
