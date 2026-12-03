@@ -184,6 +184,19 @@ begin
   end;
 end;
 
+(* Makes Dir and the folders it is in. Another process compiling the same
+   components may be making them at the same time, and then making one of
+   them fails: it is tried again. *)
+procedure MakeFolders(const Dir: string);
+var
+  Tries: Integer;
+begin
+  for Tries := 1 to 20 do
+    if ForceDirectories(Dir) or DirectoryExists(Dir) then
+      Exit;
+  raise EInOutError.Create('Cannot make the folder ' + Dir);
+end;
+
 function ReadStdin: string;
 var
   Buf: array[0..65535] of Byte;
@@ -457,7 +470,7 @@ begin
             Inc(Failed);
             Continue;
           end;
-          ForceDirectories(ExtractFilePath(OutPath));
+          MakeFolders(ExtractFilePath(OutPath));
           WriteText(OutPath, Code);
           Inc(Written);
         except
