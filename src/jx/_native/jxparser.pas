@@ -74,6 +74,8 @@ type
     Path: string;
     Alias: string;
     Pos: Integer;
+    PathPos: Integer;  (* 1-based offset of the path, inside its quotes *)
+    AliasPos: Integer; (* 1-based offset of the alias *)
   end;
 
   TDocument = class
@@ -98,6 +100,10 @@ function ParseDocument(const FileName, Src: string; Tags: TStrings = nil): TDocu
 
 (* Why a name cannot be a custom tag, or '' if it can. *)
 function TagNameError(const Name: string): string;
+
+(* Reads the `{# import "path.jx" as Name #}` of a declaration token into D.
+   Returns '' if it is valid; if not, what is wrong, at the offset ErrPos. *)
+function ParseImport(const T: TToken; out D: TImportDecl; out ErrPos: Integer): string;
 
 implementation
 
@@ -255,11 +261,53 @@ begin
   end;
 end;
 
+function ParseImport(const T: TToken; out D: TImportDecl; out ErrPos: Integer): string;
+var
+  S: string;
+  Close, J, N: Integer;
+begin
+  Result := '';
+  D := Default(TImportDecl);
+  ErrPos := T.ValuePos;
+  S := T.Value;
+  if (S = '') or not (S[1] in ['"', '''']) then
+    Exit('Expected `{# import "path.jx" as Name #}`');
+  Close := PosEx(S[1], S, 2);
+  if Close < 3 then
+    Exit('Expected `{# import "path.jx" as Name #}`');
+  D.Path := Copy(S, 2, Close - 2);
+  D.Pos := T.Pos;
+  D.PathPos := T.ValuePos + 1;
+  J := Close + 1;
+  while (J <= Length(S)) and (S[J] in WhitespaceChars) do
+    Inc(J);
+  ErrPos := T.ValuePos + J - 1;
+  if Copy(S, J, 2) <> 'as' then
+    Exit('Expected `as` after the import path');
+  Inc(J, 2);
+  ErrPos := T.ValuePos + J - 1;
+  if (J > Length(S)) or not (S[J] in WhitespaceChars) then
+    Exit('Expected a name after `as`');
+  while (J <= Length(S)) and (S[J] in WhitespaceChars) do
+    Inc(J);
+  ErrPos := T.ValuePos + J - 1;
+  if (J > Length(S)) or not (S[J] in TagNameStartChars) then
+    Exit('Import alias must start with an uppercase letter');
+  N := J;
+  while (J <= Length(S)) and (S[J] in TagNameChars) do
+    Inc(J);
+  D.Alias := Copy(S, N, J - N);
+  D.AliasPos := T.ValuePos + N - 1;
+  ErrPos := T.ValuePos + J - 1;
+  if J <= Length(S) then
+    Exit('Unexpected text after the import alias');
+end;
+
 procedure TParser.ParseHeader(const T: TToken);
 var
   D: TImportDecl;
   S: string;
-  Close, J, N: Integer;
+  J, N: Integer;
   Files: TStringArray;
 begin
   if T.Name = 'def' then
@@ -273,32 +321,9 @@ begin
   end;
   if T.Name = 'import' then
   begin
-    S := T.Value;
-    if (S = '') or not (S[1] in ['"', '''']) then
-      Fail(T.ValuePos, 'Expected `{# import "path.jx" as Name #}`');
-    Close := PosEx(S[1], S, 2);
-    if Close < 3 then
-      Fail(T.ValuePos, 'Expected `{# import "path.jx" as Name #}`');
-    D.Path := Copy(S, 2, Close - 2);
-    D.Pos := T.Pos;
-    J := Close + 1;
-    while (J <= Length(S)) and (S[J] in WhitespaceChars) do
-      Inc(J);
-    if Copy(S, J, 2) <> 'as' then
-      Fail(T.ValuePos + J - 1, 'Expected `as` after the import path');
-    Inc(J, 2);
-    if (J > Length(S)) or not (S[J] in WhitespaceChars) then
-      Fail(T.ValuePos + J - 1, 'Expected a name after `as`');
-    while (J <= Length(S)) and (S[J] in WhitespaceChars) do
-      Inc(J);
-    if (J > Length(S)) or not (S[J] in TagNameStartChars) then
-      Fail(T.ValuePos + J - 1, 'Import alias must start with an uppercase letter');
-    N := J;
-    while (J <= Length(S)) and (S[J] in TagNameChars) do
-      Inc(J);
-    D.Alias := Copy(S, N, J - N);
-    if J <= Length(S) then
-      Fail(T.ValuePos + J - 1, 'Unexpected text after the import alias');
+    S := ParseImport(T, D, J);
+    if S <> '' then
+      Fail(J, S);
     if FDoc.FindImport(D.Alias) >= 0 then
       Fail(T.Pos, 'Duplicate import alias `' + D.Alias + '`');
     SetLength(FDoc.Imports, Length(FDoc.Imports) + 1);

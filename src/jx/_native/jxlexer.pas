@@ -32,6 +32,7 @@ type
     Name: string;      (* statement keyword or tag name *)
     Pos: Integer;      (* 1-based offset of the token *)
     ValuePos: Integer; (* 1-based offset of Value in the source *)
+    EndPos: Integer;   (* tkTagOpen: 1-based offset after its `>` *)
     Attrs: TAttrArray;
     SelfClosing: Boolean;
     (* Jinja whitespace control: `{%-`, `{{-`, `{#-` strip the text before
@@ -43,6 +44,11 @@ type
   TTokenArray = array of TToken;
 
 function Lex(const FileName, Src: string): TTokenArray;
+
+(* As Lex, but an error doesn't raise: the tokens before it are returned,
+   with where and what it is. ErrMsg is '' without one. *)
+function LexPartial(const FileName, Src: string; out ErrLine, ErrCol: Integer;
+  out ErrMsg: string): TTokenArray;
 
 implementation
 
@@ -500,6 +506,7 @@ begin
     T.Attrs[N] := A;
     Inc(N);
   end;
+  T.EndPos := J;
   Emit(T);
   Result := J;
 end;
@@ -632,6 +639,33 @@ begin
   L := TLexer.Create;
   try
     Result := L.Run(FileName, Src);
+  finally
+    L.Free;
+  end;
+end;
+
+function LexPartial(const FileName, Src: string; out ErrLine, ErrCol: Integer;
+  out ErrMsg: string): TTokenArray;
+var
+  L: TLexer;
+begin
+  ErrLine := 0;
+  ErrCol := 0;
+  ErrMsg := '';
+  L := TLexer.Create;
+  try
+    try
+      Result := L.Run(FileName, Src);
+    except
+      on E: ECompileError do
+      begin
+        ErrLine := E.Line;
+        ErrCol := E.Col;
+        ErrMsg := E.Message;
+        SetLength(L.FOut, L.FCount);
+        Result := L.FOut;
+      end;
+    end;
   finally
     L.Free;
   end;
