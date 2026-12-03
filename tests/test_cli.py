@@ -224,3 +224,19 @@ def test_python_m_jx(project):
     )
     assert result.returncode == 0, result.stderr
     assert "1 component checked, 0 errors" in result.stdout
+
+
+def test_python_m_jx_reads_and_writes_utf8(project):
+    """Whatever the encoding of the system is: an editor sends the source
+    as UTF-8 and reads the answer as UTF-8."""
+    source = '{#import "./a.jx" as A #}\nñandú <A title="año" />\n'
+    result = subprocess.run(
+        [sys.executable, "-m", "jx", "parse", "ñandú.jx", "--stdin"],
+        input=source.encode("utf-8"),
+        capture_output=True,
+    )
+    assert result.returncode == 0, result.stderr
+    found = json.loads(result.stdout.decode("utf-8"))
+    assert found["name"] == "ñandú.jx"
+    # counted in characters: `ñandú ` is 6, and 8 in another encoding
+    assert [(tag["name"], tag["start"]) for tag in found["tags"]] == [("A", 32)]

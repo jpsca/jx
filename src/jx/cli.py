@@ -172,8 +172,9 @@ def main() -> None:
     args = parser.parse_args()
 
     # `✓` and the names of the components, whatever the encoding of the
-    # system is: the output is UTF-8, to a terminal, a file or a program
-    for stream in (sys.stdout, sys.stderr):
+    # system is: the output is UTF-8, to a terminal, a file or a program,
+    # and so is the source `parse --stdin` reads
+    for stream in (sys.stdin, sys.stdout, sys.stderr):
         if isinstance(stream, io.TextIOWrapper):
             stream.reconfigure(encoding="utf-8")
 

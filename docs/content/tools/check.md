@@ -171,6 +171,8 @@ It doesn't need a catalog, so it works on any file. Use `--stdin` to parse the t
 jx parse components/page.jx --stdin < buffer.txt
 ```
 
+The text must be UTF-8. What the `jx` command prints is UTF-8 too, on every system.
+
 If the component uses [custom tags](/docs/catalog/#custom-tags), list them with `--tags`:
 
 ```sh
