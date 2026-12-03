@@ -334,13 +334,23 @@ Now if you reorganize the user components, only this file's imports need updatin
 ### Migrating Components
 
 :::tip | Use the migration tool
-The script [jx-migrate](https://github.com/jpsca/jx-migrate) can scan your folder of components, check what changes are needed, and do the migration automatically for you.
+The command `jx migrate` scans your folders of components, shows what changes are needed, and makes them for you.
+
+```sh
+jx migrate --dry-run   # Only show what would change
+jx migrate
+```
+
+It asks where your components and your static files are, and then:
+
+- Renames the `.jinja` files to `.jx`, adds the imports, and updates the slots and the assets.
+- Moves the components of a folder with a prefix into a subfolder with the name of the prefix, because Jx has no prefixes.
+- Rewrites the parts of Jinja that Jx writes in another way, like `| length` or `is defined`.
+- Lists what is left to fix by hand, with the file and the line.
+
+Before changing anything, it copies your files to a `jx-backups` folder. Use `--no-backup` to skip it.
 
 You are still going to do the migration of the Python code manually. [See the instructions below](#migrating-python-code).
-
-The tool doesn't change the parts of Jinja that Jx doesn't have. After it, run [`jx check`](/docs/tools/check/) to find them.
-
-Run `uvx https://raw.githubusercontent.com/jpsca/jx-migrate/main/migrate.py` and follow the instructions.
 :::
 
 If you prefer doing the component migration by hand, follow these steps.
