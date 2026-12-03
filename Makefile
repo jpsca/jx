@@ -4,6 +4,11 @@ install:
 	uv pip install -e .
 	uv run pre-commit install
 
+# Compiles jxc again after a change to the Pascal sources
+.PHONY: native
+native:
+	uv run python src/jx/_native/build.py
+
 .PHONY: test
 test:
 	uv run pytest -x src/jx tests
