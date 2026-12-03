@@ -22,7 +22,7 @@
 <Metadata />
 
 <script type="module" src="/assets/js/turbo.min.js"></script>
-<script type="module" src="/assets/js/script.js?v={{ _get_random_id() }}"></script>
+<script type="module" src="/assets/js/script.js"></script>
 {{ assets.render() -}}
 <script src="/assets/js/lunr.min.js"></script>
 {%- if site.lang != "en" %}
