@@ -1,0 +1,29 @@
+name: Install Free Pascal
+description: Installs Free Pascal 3.2.2, which compiles jxc (hatch_build.py)
+
+runs:
+  using: composite
+  steps:
+    - name: Install Free Pascal (Linux)
+      if: runner.os == 'Linux'
+      shell: bash
+      run: |
+        sudo apt-get update
+        sudo apt-get install -y fpc-3.2.2
+
+    - name: Install Free Pascal (macOS)
+      if: runner.os == 'macOS'
+      shell: bash
+      run: brew install fpc
+
+    # the installer has a 32-bit compiler and the one that builds 64-bit
+    # programs, ppcrossx64: JX_FPC names it, so jxc is built for win_amd64
+    - name: Install Free Pascal (Windows)
+      if: runner.os == 'Windows'
+      shell: bash
+      run: |
+        curl --fail --location --retry 5 --output "$RUNNER_TEMP/fpc-setup.exe" \
+          "https://downloads.sourceforge.net/project/freepascal/Win32/3.2.2/fpc-3.2.2.win32.and.win64.exe"
+        "$RUNNER_TEMP/fpc-setup.exe" //VERYSILENT //SUPPRESSMSGBOXES //NORESTART "//DIR=C:\\fpc"
+        ls "C:/fpc/bin/i386-win32/ppcrossx64.exe"
+        echo "JX_FPC=C:\\fpc\\bin\\i386-win32\\ppcrossx64.exe" >> "$GITHUB_ENV"

@@ -13,6 +13,7 @@ it for the structure of one file.
 """
 
 import json
+import os
 import re
 import subprocess
 import tempfile
@@ -21,7 +22,7 @@ from dataclasses import asdict, dataclass
 from difflib import get_close_matches
 from pathlib import Path
 
-from .catalog import Catalog, check_compiler, find_compiler
+from .catalog import Catalog, check_compiler, find_compiler, run_compiler
 
 
 __all__ = [
@@ -142,18 +143,17 @@ def check_all(catalog: Catalog) -> tuple[list[CheckError], int]:
     compiler = get_compiler(catalog)
     args = [arg for arg in catalog.compiler_args() if not arg.startswith("--output=")]
     with tempfile.TemporaryDirectory(prefix="jx-check-") as output:
-        result = subprocess.run(
-            [compiler, f"--output={output}", *args], capture_output=True, text=True
-        )
+        result = run_compiler([compiler, f"--output={output}", *args])
 
-    by_path = {str(path): relpath for relpath, path in components.items()}
+    # by the path as the compiler writes it; Windows doesn't tell `A` from `a`
+    by_path = {os.path.normcase(path): relpath for relpath, path in components.items()}
     sources: dict[str, list[bytes]] = {}
     errors: list[CheckError] = []
     seen: set[tuple[str, str | None, str | None, str]] = set()
 
     for relpath, path in components.items():
         data = path.read_bytes()
-        sources[str(path)] = data.split(b"\n")
+        sources[os.path.normcase(path)] = data.split(b"\n")
         try:
             data.decode("utf-8")
         except UnicodeDecodeError:
@@ -174,14 +174,15 @@ def check_all(catalog: Catalog) -> tuple[list[CheckError], int]:
         seen.add(key)
         abs_path = found["path"]
         error = CheckError(
-            file=by_path.get(abs_path, abs_path),
+            file=by_path.get(os.path.normcase(abs_path), abs_path),
             line=None,
             message=found["message"],
             abs_path=abs_path,
         )
         if found.get("line"):
             error.line = int(found["line"])
-            error.col = char_col(sources.get(abs_path, []), error.line, int(found["col"]))
+            error.col = char_col(
+                sources.get(os.path.normcase(abs_path), []), error.line, int(found["col"]))
         error.suggestion = suggest(catalog, error, components)
         errors.append(error)
 

@@ -206,6 +206,7 @@ docs/diagram.txt
 
 # the compiler (src/jx/_native/build.py)
 src/jx/_native/jxc
+src/jx/_native/jxc.exe
 
 # Build artifacts
 *.vsix

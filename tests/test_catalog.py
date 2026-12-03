@@ -372,6 +372,10 @@ def test_compile_without_a_binary(tmp_path, monkeypatch):
 
 
 def fake_compiler(tmp_path, version_line: str):
+    if os.name == "nt":
+        script = tmp_path / "fake-jxc.cmd"
+        script.write_text(f"@echo {version_line}\n")
+        return script
     script = tmp_path / "fake-jxc"
     script.write_text(f"#!/bin/sh\necho '{version_line}'\n")
     script.chmod(0o755)
@@ -607,3 +611,11 @@ def test_python_keyword_as_variable_name_is_a_compile_error(tmp_path, source, co
         Catalog(tmp_path).render("a.jx", items=[])
     assert f"a.jx:1:{col}: `" in str(excinfo.value)
     assert "cannot be a variable name: it is a word reserved by Python" in str(excinfo.value)
+
+
+def test_render_from_a_folder_with_a_name_that_is_not_ascii(tmp_path):
+    folder = tmp_path / "vistas-ñandú"
+    write(folder, {"año.jx": '{# import "sí/card.jx" as Card #}<Card />', "sí/card.jx": "<b>ñ</b>"})
+    catalog = Catalog(folder, compiler=BIN)
+    catalog.compile()
+    assert catalog.render("año.jx") == "<b>ñ</b>"

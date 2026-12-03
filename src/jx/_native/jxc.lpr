@@ -40,6 +40,7 @@ program jxc;
 {$mode objfpc}{$H+}
 
 uses
+  {$ifdef windows}Windows,{$endif}
   SysUtils, Classes, jxerrors, jxutil, jxparser, jxcompiler, jxcomponent, jxinspect;
 
 procedure Usage(const Msg: string = '');
@@ -82,6 +83,17 @@ begin
   end;
 end;
 
+(* Renames Tmp to Path, in the place of the file that is there, if any.
+   Windows renames over a file only when asked to. *)
+function ReplaceFile(const Tmp, Path: string): Boolean;
+begin
+  {$ifdef windows}
+  Result := MoveFileEx(PChar(Tmp), PChar(Path), MOVEFILE_REPLACE_EXISTING);
+  {$else}
+  Result := RenameFile(Tmp, Path);
+  {$endif}
+end;
+
 (* Written to a temporary file and renamed over the module, so a process
    loading it, or another compiling the same folder at the same time (the
    workers of a server starting), never reads half a module. *)
@@ -98,10 +110,10 @@ begin
   finally
     F.Free;
   end;
-  if not RenameFile(Tmp, Path) then
+  if not ReplaceFile(Tmp, Path) then
   begin
     DeleteFile(Path);
-    if not RenameFile(Tmp, Path) then
+    if not ReplaceFile(Tmp, Path) then
     begin
       DeleteFile(Tmp);
       raise EInOutError.Create('Cannot write ' + Path);

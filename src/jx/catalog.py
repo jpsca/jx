@@ -156,10 +156,11 @@ class CompileError(RuntimeError):
 
 def bundled_compiler() -> Path | None:
     """
-    The compiler binary (`jx/_native/jxc`), built with the wheel, or in a
-    source checkout by `make native`.
+    The compiler binary (`jx/_native/jxc`; `jxc.exe` on Windows), built
+    with the wheel, or in a source checkout by `make native`.
     """
-    binary = Path(__file__).parent / "_native" / "jxc"
+    name = "jxc.exe" if os.name == "nt" else "jxc"
+    binary = Path(__file__).parent / "_native" / name
     if binary.is_file() and os.access(binary, os.X_OK):
         return binary
     return None
@@ -169,6 +170,14 @@ def find_compiler() -> str | None:
     """The bundled binary, or `None`."""
     binary = bundled_compiler()
     return str(binary) if binary is not None else None
+
+
+def run_compiler(command: "abc.Sequence[str]") -> subprocess.CompletedProcess:
+    """
+    Run the compiler and return what it wrote, as text. It writes UTF-8,
+    whatever the encoding of the system is.
+    """
+    return subprocess.run(command, capture_output=True, encoding="utf-8", errors="replace")
 
 
 _checked_compilers: dict[str, None] = {}
@@ -182,9 +191,7 @@ def check_compiler(compiler: str) -> None:
     if compiler in _checked_compilers:
         return
     try:
-        out = subprocess.run(
-            [compiler, "--version"], capture_output=True, text=True
-        ).stdout
+        out = run_compiler([compiler, "--version"]).stdout
     except OSError as err:
         raise CompileError(f"Cannot run the views compiler at {compiler}: {err}") from err
     m = re.match(r"jxc (\S+) \(module format (\d+)\)", out)
@@ -586,11 +593,7 @@ class Catalog:
 
     def _run_compiler(self, compiler: str) -> subprocess.CompletedProcess:
         check_compiler(compiler)
-        return subprocess.run(
-            [compiler, *self.compiler_args()],
-            capture_output=True,
-            text=True,
-        )
+        return run_compiler([compiler, *self.compiler_args()])
 
     @staticmethod
     def _errors(result: subprocess.CompletedProcess) -> str:
@@ -671,7 +674,7 @@ class Catalog:
             jx = src / f"s{key}.jx"
             jx.write_text(source, encoding="utf-8")
             check_compiler(self.compiler)
-            result = subprocess.run(
+            result = run_compiler(
                 [
                     self.compiler,
                     f"--autoescape={','.join(self.autoescape)}",
@@ -682,9 +685,7 @@ class Catalog:
                     f"--only={jx}",
                     str(src),
                     *(str(f) for f in self.folders),
-                ],
-                capture_output=True,
-                text=True,
+                ]
             )
             if result.returncode != 0:
                 raise CompileError(self._errors(result).replace(str(jx), "<string>"))

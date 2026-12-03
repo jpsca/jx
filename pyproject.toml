@@ -16,6 +16,8 @@ classifiers = [
     "Development Status :: 4 - Beta",
     "Environment :: Web Environment",
     "Intended Audience :: Developers",
+    "Operating System :: MacOS",
+    "Operating System :: Microsoft :: Windows",
     "Operating System :: POSIX :: Linux",
     "Programming Language :: Python :: 3 :: Only",
     "Programming Language :: Python :: 3.14",
@@ -44,7 +46,6 @@ dev = [
     "pre-commit",
     "pytest>=9.0.2",
     "tox-uv",
-    "ty",
 ]
 docs = [
     "writeadoc>=0.19",
@@ -53,6 +54,7 @@ test = [
     "pytest >= 7.2",
     "pytest-cov",
     "ruff > 0.3",
+    "ty",
 ]
 
 [tool.hatch.build.targets.wheel]
@@ -64,6 +66,7 @@ exclude = [
     # built for this machine by `make native`; the wheel gets the one its
     # build compiles (hatch_build.py)
     "src/jx/_native/jxc",
+    "src/jx/_native/jxc.exe",
 ]
 
 # Compiles src/jx/_native/ with Free Pascal (jxc)
@@ -79,6 +82,7 @@ exclude = [
     "*.pyc",
     "*.pyo",
     "src/jx/_native/jxc",
+    "src/jx/_native/jxc.exe",
 ]
 
 
@@ -214,8 +218,6 @@ known-local-folder = ["src/jx"]
 # Use two line after imports.
 lines-after-imports = 2
 
-[tool.uv.sources]
-writeadoc = { path = "../writeadoc" }
 
 # [tool.uv.sources]
 # writeadoc = { path = "../writeadoc", editable = true }

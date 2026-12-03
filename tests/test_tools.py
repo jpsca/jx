@@ -564,3 +564,12 @@ def test_unknown_import_never_suggests_the_file_itself(tmp_path):
     errors, _ = check_all(Catalog(tmp_path))
     assert errors[0].file == "modal.jx"
     assert errors[0].suggestion == "dialogs/dialog.jx"
+
+
+def test_check_all_in_a_folder_with_a_name_that_is_not_ascii(tmp_path):
+    folder = tmp_path / "vistas-ñandú"
+    write(folder, {"año.jx": "<p>{{ 1 + }}</p>", "sí/card.jx": BUTTON})
+    errors, total = check_all(Catalog(folder, compiler=BIN))
+    assert total == 2
+    assert [(e.file, e.line) for e in errors] == [("año.jx", 1)]
+    assert errors[0].abs_path == str(folder.resolve() / "año.jx")

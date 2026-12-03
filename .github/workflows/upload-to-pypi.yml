@@ -8,50 +8,9 @@ on:
   workflow_dispatch:
 
 jobs:
+  # a wheel for each system and CPU, and the sdist
   build:
-    name: build ${{ matrix.runner }}
-    strategy:
-      matrix:
-        # x86_64 and aarch64: hatch_build.py tags each wheel for the CPU it
-        # built on
-        include:
-          # the sdist too, once: its wheel is built from it, which tests it
-          - runner: ubuntu-24.04
-            build: uv build
-          - runner: ubuntu-24.04-arm
-            build: uv build --wheel
-    runs-on: ${{ matrix.runner }}
-    steps:
-      - uses: actions/checkout@v7
-
-      - name: Install uv
-        uses: astral-sh/setup-uv@v7
-
-      - name: Install Free Pascal
-        run: |
-          sudo apt-get update
-          sudo apt-get install -y fpc-3.2.2
-
-      - name: "Builds the package"
-        run: ${{ matrix.build }}
-
-      - name: "Lists the files"
-        run: ls -l dist
-
-      # installed from the wheel, away from the sources: it has jxc, and
-      # jxc runs on this CPU
-      - name: "Checks the wheel"
-        run: |
-          mkdir -p "$RUNNER_TEMP/check"
-          printf '{# def name #}<p>{{ name }}</p>' > "$RUNNER_TEMP/check/hello.jx"
-          cd "$RUNNER_TEMP/check"
-          uv run --no-project --python 3.14 --with "$(ls "$GITHUB_WORKSPACE"/dist/*.whl)" \
-            python -c "from jx import Catalog; assert Catalog('.').render('hello.jx', name='a<b') == '<p>a&lt;b</p>'"
-
-      - uses: actions/upload-artifact@v7
-        with:
-          name: dist-${{ matrix.runner }}
-          path: dist/*
+    uses: ./.github/workflows/wheels.yml
 
   upload:
     needs: build

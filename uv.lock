@@ -197,7 +197,6 @@ dev = [
     { name = "pre-commit" },
     { name = "pytest" },
     { name = "tox-uv" },
-    { name = "ty" },
 ]
 docs = [
     { name = "writeadoc" },
@@ -206,6 +205,7 @@ test = [
     { name = "pytest" },
     { name = "pytest-cov" },
     { name = "ruff" },
+    { name = "ty" },
 ]
 
 [package.metadata]
@@ -217,13 +217,13 @@ dev = [
     { name = "pre-commit" },
     { name = "pytest", specifier = ">=9.0.2" },
     { name = "tox-uv" },
-    { name = "ty" },
 ]
-docs = [{ name = "writeadoc", directory = "../writeadoc" }]
+docs = [{ name = "writeadoc", specifier = ">=0.19" }]
 test = [
     { name = "pytest", specifier = ">=7.2" },
     { name = "pytest-cov" },
     { name = "ruff", specifier = ">0.3" },
+    { name = "ty" },
 ]
 
 [[package]]
@@ -632,11 +632,12 @@ wheels = [
 
 [[package]]
 name = "writeadoc"
-version = "0.29.0"
-source = { directory = "../writeadoc" }
+version = "0.28.0"
+source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "docstring-parser" },
     { name = "hecto" },
+    { name = "jinja2" },
     { name = "jx" },
     { name = "mistune" },
     { name = "pygments" },
@@ -644,26 +645,7 @@ dependencies = [
     { name = "ty" },
     { name = "watchdog" },
 ]
-
-[package.metadata]
-requires-dist = [
-    { name = "docstring-parser", specifier = ">=0.17.0" },
-    { name = "hecto", specifier = ">=2.0.1" },
-    { name = "jx", editable = "." },
-    { name = "mistune", specifier = ">=3.2.0" },
-    { name = "pygments", specifier = ">=2.19.2" },
-    { name = "strictyaml", specifier = ">=1.7.3" },
-    { name = "ty", specifier = ">=0.0.1a15" },
-    { name = "watchdog", specifier = ">=6.0.0" },
+sdist = { url = "https://files.pythonhosted.org/packages/41/74/dfc56ec20ee6398ffe60ed6628905ebb0ac3cb2f0345115e39eaae7504e1/writeadoc-0.28.0.tar.gz", hash = "sha256:e23912ed6333aac07647fba32a97f43147fb5196d7457395ed8962dc8fe5fa4d", size = 415703, upload-time = "2026-08-10T03:20:25.72Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/90/7d/256167e7065f79c1e8a69222b70bbf186db10a8ec2d9dc29f2ec597310d8/writeadoc-0.28.0-py3-none-any.whl", hash = "sha256:9094952aaa5b312f6b25610086ca33fa0508a47b85aabca5cda57b9a822a78d1", size = 414176, upload-time = "2026-08-10T03:20:24.505Z" },
 ]
-
-[package.metadata.requires-dev]
-dev = [
-    { name = "ipdb", specifier = ">=0.13.13" },
-    { name = "pytest-cov", specifier = ">=7.0.0" },
-    { name = "pytest-mock", specifier = ">=3.15.1" },
-    { name = "ruff", specifier = ">=0.12.4" },
-    { name = "tox-uv" },
-    { name = "ty", specifier = ">=0.0.1a15" },
-]
-test = [{ name = "pytest", specifier = ">=8.4.1" }]
