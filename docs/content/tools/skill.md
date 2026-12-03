@@ -44,13 +44,13 @@ The skill covers two areas:
 
 **Authoring components**: Buttons, cards, modals, dropdowns, forms, tables, layouts, navigation, accordions, toasts, and similar UI primitives. It follows a native-HTML-first, accessibility-first approach.
 
-**Library mechanics**: How to set up a `Catalog`, register folders with prefixes, integrate with Flask / Django / FastAPI / htmx, etc.
+**Library mechanics**: How to set up a `Catalog`, add folders, integrate with Flask / Django / FastAPI / htmx, etc.
 
 Example prompts:
 
 - *"Build me a toast notification component with `success`, `error`, and `info` variants and auto-dismiss after 5 seconds."*
 - *"Create a sidebar layout that collapses to a slide-in drawer on mobile."*
-- *"Show me how to share a Flask `jinja_env` with a Jx Catalog."*
+- *"Show me how to use Flask's `url_for` in my components."*
 - *"Why is `<Button {{ attrs.render() }} />` not working when I forward attrs to a child component?"*
 - *"How do I run `jx check` in CI and fail the build on errors?"*
 

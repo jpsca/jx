@@ -42,7 +42,6 @@ pages = [
             "working/htmx.md",
         ]
     },
-    "installable.md",
     {
         "title": "Tools",
         "pages": [

@@ -12,7 +12,7 @@ The extension provides full syntax highlighting for `.jx` files, including:
 
 - Jx pragmas: `{#import ... #}`, `{#def ... #}`, `{#css ... #}`, `{#js ... #}`
 - PascalCase component tags (e.g., `<MyComponent>`, `<Card />`)
-- Jinja2 expressions (`{{ ... }}`), statements (`{% ... %}`), and comments (`{# ... #}`)
+- Expressions (`{{ ... }}`), statements (`{% ... %}`), and comments (`{# ... #}`)
 - Standard HTML (inherited from VS Code's built-in HTML grammar)
 
 ![Jinja-Jx extension](/assets/images/vscode.png)
@@ -22,11 +22,11 @@ The extension provides full syntax highlighting for `.jx` files, including:
 
 <kbd>Ctrl</kbd>+click (or <kbd>Cmd</kbd>+click on macOS) to jump to a component file. This works from three places:
 
-- **The import path** — click on the string in `{#import "card.jx" as Card #}`
-- **The alias name** — click on `Card` in the import declaration
+- **The import path** — click on the string in `{#import "card.jx" #}`
+- **The name** — click on `Card` in `{#import "card.jx" as Card #}`
 - **A component tag** — click on `<Card>` or `</Card>` anywhere in the template
 
-The extension resolves paths using your catalog folders (auto-detected from Python files), relative paths (`./`, `../`), and prefixed paths (`@ui/modal.jx`).
+The extension resolves paths using your catalog folders (auto-detected from Python files) and relative paths (`./`, `../`).
 
 
 ## Diagnostics
@@ -50,7 +50,7 @@ Type a prefix and press <kbd>Tab</kbd> to expand:
 
 Prefix     | Expands to
 ---------- | -----------------------------
-`jximport` | `{#import "..." as ... #}`
+`jximport` | `{#import "..." #}`
 `jxdef`    | `{#def ... #}`
 `jxcss`    | `{#css ... #}`
 `jxjs`     | `{#js ... #}`
@@ -70,10 +70,10 @@ The extension asks jx itself where your components live, rather than trying to
 work it out from your Python source.
 
 It scans the workspace for a `... = Catalog(...)` assignment to find candidate
-catalogs, then runs [`jx info`](check.md#inspecting-a-catalog) on each one and
-uses what the catalog reports: its folders, their prefixes, and its
-`file_ext`. So however the folders were registered — a literal string, a
-`Path`, `settings.BASE_DIR / "components"`, `add_package` — they are found.
+catalogs, then runs [`jx info`](/docs/tools/check/#inspecting-a-catalog) on each one and
+uses what the catalog reports: its folders and its components. So however the
+folders were added — a literal string, a `Path`,
+`settings.BASE_DIR / "components"` — they are found.
 
 If no catalog can be loaded, it falls back to looking for component files
 inside well-known folder names (`views`, `components`, `templates`).
@@ -81,7 +81,7 @@ inside well-known folder names (`views`, `components`, `templates`).
 The scan re-runs when a `.py` file is created, changed, or deleted.
 
 Go-to-definition and the import list come from
-[`jx parse`](check.md#inspecting-a-component), run over the editor's buffer, so
+[`jx parse`](/docs/tools/check/#inspecting-a-component), run over the editor's buffer, so
 unsaved edits are what gets parsed. This is also why a `<Button />` written
 inside a comment or a `{% raw %}` block is correctly *not* treated as a
 component tag.
