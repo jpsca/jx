@@ -21,9 +21,24 @@ from pathlib import Path
 HERE = Path(__file__).parent
 
 
-def build(out: Path = HERE / "jxc", fpc: str | None = None, version: str = "dev") -> Path:
-    """Compile the compiler to `out` and return its path. It is a static
-    executable: it links no library. `jxc --version` says `version`."""
+def binary_name(system: str | None = None) -> str:
+    """The file name of the compiler: `jxc.exe` on Windows. `system` is the
+    one Free Pascal targets (`fpc -iTO`); without it, the one of this
+    machine. Must match `bundled_compiler` in `jx/catalog.py`."""
+    windows = os.name == "nt" if system is None else system.startswith("win")
+    return "jxc.exe" if windows else "jxc"
+
+
+def build(
+    out: Path | None = None,
+    fpc: str | None = None,
+    version: str = "dev",
+    options: "list[str] | tuple[str, ...]" = (),
+) -> Path:
+    """Compile the compiler to `out` and return its path. On Linux it is a
+    static executable: it links no library. `jxc --version` says `version`.
+    `options` are more options for Free Pascal."""
+    out = out or HERE / binary_name()
     fpc = fpc or os.environ.get("JX_FPC") or shutil.which("fpc")
     if not fpc:
         raise RuntimeError("building jxc needs Free Pascal (fpc)")
@@ -32,6 +47,7 @@ def build(out: Path = HERE / "jxc", fpc: str | None = None, version: str = "dev"
             [
                 fpc,
                 f"@{HERE / 'jxc.cfg'}",
+                *options,
                 f"-Fu{HERE}",
                 f"-FU{units}",
                 f"-o{out}",
@@ -55,4 +71,4 @@ if __name__ == "__main__":
         version = installed_version("jx")
     except PackageNotFoundError:
         version = "dev"
-    print(build(out / "jxc", version=version))
+    print(build(out / binary_name(), version=version))

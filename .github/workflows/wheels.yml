@@ -1,0 +1,67 @@
+name: wheels
+
+on:
+  # Called by `test` and by `Upload to PyPI`, which uploads what this builds
+  workflow_call:
+
+jobs:
+  build:
+    name: build ${{ matrix.runner }}
+    strategy:
+      matrix:
+        # hatch_build.py tags each wheel for the system and the CPU it was
+        # built on; `platform` is the tag it must have
+        include:
+          # the sdist too, once: its wheel is built from it, which tests it
+          - runner: ubuntu-24.04
+            build: uv build
+            platform: manylinux_2_17_x86_64
+          - runner: ubuntu-24.04-arm
+            build: uv build --wheel
+            platform: manylinux_2_17_aarch64
+          - runner: macos-15
+            build: uv build --wheel
+            platform: macosx_11_0_arm64
+          - runner: macos-15-intel
+            build: uv build --wheel
+            platform: macosx_10_13_x86_64
+          - runner: windows-2025
+            build: uv build --wheel
+            platform: win_amd64
+      fail-fast: false
+    runs-on: ${{ matrix.runner }}
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v7
+
+      - name: Install Free Pascal
+        uses: ./.github/actions/setup-fpc
+
+      - name: "Builds the package"
+        run: ${{ matrix.build }}
+
+      - name: "Lists the files"
+        run: ls -l dist
+
+      # a newer runner or compiler must not change the tag unnoticed
+      - name: "Checks the tag of the wheel"
+        run: ls dist/jx-*-py3-none-${{ matrix.platform }}.whl
+
+      # installed from the wheel, not from the sources: it has jxc, and
+      # jxc runs on this system and this CPU
+      - name: "Checks the wheel"
+        run: |
+          mkdir -p check
+          printf '{# def name #}<p>{{ name }}</p>' > check/hello.jx
+          uv run --no-project --python 3.14 --with "$(ls dist/*.whl)" \
+            python -c "from jx import Catalog; assert Catalog('check').render('hello.jx', name='a<b') == '<p>a&lt;b</p>'"
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: dist-${{ matrix.runner }}
+          path: dist/*

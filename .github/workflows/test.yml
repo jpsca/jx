@@ -6,6 +6,8 @@ on:
   pull_request:
     branches:
       - main
+  # Allows you to run this workflow manually from the Actions tab
+  workflow_dispatch:
 jobs:
   lint:
     name: lint
@@ -20,9 +22,7 @@ jobs:
 
       # the install compiles jxc (hatch_build.py)
       - name: Install Free Pascal
-        run: |
-          sudo apt-get update
-          sudo apt-get install -y fpc-3.2.2
+        uses: ./.github/actions/setup-fpc
 
       - name: "Installs dependencies"
         run: uv sync --group dev --group test
@@ -30,17 +30,28 @@ jobs:
       - run: make lint
 
   tests:
-    name: tests ${{ matrix.python }}
+    name: tests ${{ matrix.os }} ${{ matrix.python }}
     strategy:
       matrix:
         # with the GIL and without it
         include:
-          - python: "3.14"
+          - os: ubuntu-latest
+            python: "3.14"
             free_threaded: "False"
-          - python: "3.14t"
+          - os: ubuntu-latest
+            python: "3.14t"
+            free_threaded: "True"
+          - os: macos-latest
+            python: "3.14t"
+            free_threaded: "True"
+          - os: windows-latest
+            python: "3.14t"
             free_threaded: "True"
       fail-fast: false
-    runs-on: ubuntu-latest
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        shell: bash
     env:
       # `uv run` uses this one, and not another it finds
       UV_PYTHON: ${{ matrix.python }}
@@ -52,9 +63,7 @@ jobs:
 
       # the install compiles jxc (hatch_build.py)
       - name: Install Free Pascal
-        run: |
-          sudo apt-get update
-          sudo apt-get install -y fpc-3.2.2
+        uses: ./.github/actions/setup-fpc
 
       - name: "Installs dependencies"
         run: uv sync --group dev --group test
@@ -70,3 +79,7 @@ jobs:
           "
 
       - run: make test
+
+  # the wheels of every system and CPU are built, installed and run
+  wheels:
+    uses: ./.github/workflows/wheels.yml
