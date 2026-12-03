@@ -97,6 +97,15 @@ function ReplaceChar(const S: string; From, ToC: Char): string;
 function StrRepeat(const S: string; N: Integer): string;
 function Split(const S: string; Sep: Char): TStringArray;
 function InList(const S: string; const Items: array of string): Boolean;
+(* The name a component is imported with when its `{# import #}` gives
+   none, from the name of its file: what is before the first dot, split at
+   the `-` and `_` (any number of them together), each part starting with
+   an uppercase letter and the rest as it is.
+     `ui/user-card.jx` -> `UserCard`, `form__input.jx` -> `FormInput`,
+     `sitemap.xml.jx` -> `Sitemap`, `userCard.jx` -> `UserCard`
+   '' when that is not a valid name: it has other characters than ASCII
+   letters and digits, or doesn't start with a letter (`404.jx`). *)
+function ImportName(const Path: string): string;
 
 implementation
 
@@ -379,6 +388,39 @@ begin
     if Items[i] = S then
       Exit(True);
   Result := False;
+end;
+
+function ImportName(const Path: string): string;
+var
+  i, Start: Integer;
+  C: Char;
+  Up: Boolean;
+begin
+  Result := '';
+  Start := 1;
+  for i := 1 to Length(Path) do
+    if Path[i] = '/' then
+      Start := i + 1;
+  Up := True;
+  for i := Start to Length(Path) do
+  begin
+    C := Path[i];
+    if C = '.' then
+      Break;
+    if C in ['-', '_'] then
+    begin
+      Up := True;
+      Continue;
+    end;
+    if not (C in ['a'..'z', 'A'..'Z', '0'..'9']) then
+      Exit('');
+    if Up then
+      C := UpCase(C);
+    Up := False;
+    Result := Result + C;
+  end;
+  if (Result <> '') and not (Result[1] in ['A'..'Z']) then
+    Result := '';
 end;
 
 end.

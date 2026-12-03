@@ -75,7 +75,8 @@ type
     Alias: string;
     Pos: Integer;
     PathPos: Integer;  (* 1-based offset of the path, inside its quotes *)
-    AliasPos: Integer; (* 1-based offset of the alias *)
+    AliasPos: Integer; (* 1-based offset of the alias; 0 if it has none,
+                          and the alias comes from the name of the file *)
   end;
 
   TDocument = class
@@ -101,8 +102,10 @@ function ParseDocument(const FileName, Src: string; Tags: TStrings = nil): TDocu
 (* Why a name cannot be a custom tag, or '' if it can. *)
 function TagNameError(const Name: string): string;
 
-(* Reads the `{# import "path.jx" as Name #}` of a declaration token into D.
-   Returns '' if it is valid; if not, what is wrong, at the offset ErrPos. *)
+(* Reads the `{# import "path.jx" #}` or `{# import "path.jx" as Name #}` of
+   a declaration token into D. Without `as`, the alias is the one the name
+   of the file gives (`ImportName`). Returns '' if it is valid; if not, what
+   is wrong, at the offset ErrPos. *)
 function ParseImport(const T: TToken; out D: TImportDecl; out ErrPos: Integer): string;
 
 implementation
@@ -271,16 +274,24 @@ begin
   ErrPos := T.ValuePos;
   S := T.Value;
   if (S = '') or not (S[1] in ['"', '''']) then
-    Exit('Expected `{# import "path.jx" as Name #}`');
+    Exit('Expected `{# import "path.jx" #}`');
   Close := PosEx(S[1], S, 2);
   if Close < 3 then
-    Exit('Expected `{# import "path.jx" as Name #}`');
+    Exit('Expected `{# import "path.jx" #}`');
   D.Path := Copy(S, 2, Close - 2);
   D.Pos := T.Pos;
   D.PathPos := T.ValuePos + 1;
   J := Close + 1;
   while (J <= Length(S)) and (S[J] in WhitespaceChars) do
     Inc(J);
+  if J > Length(S) then
+  begin
+    D.Alias := ImportName(D.Path);
+    if D.Alias = '' then
+      Exit('Cannot make a name for the component from `' + D.Path +
+        '`: give it one with `{# import "' + D.Path + '" as Name #}`');
+    Exit;
+  end;
   ErrPos := T.ValuePos + J - 1;
   if Copy(S, J, 2) <> 'as' then
     Exit('Expected `as` after the import path');
@@ -325,7 +336,8 @@ begin
     if S <> '' then
       Fail(J, S);
     if FDoc.FindImport(D.Alias) >= 0 then
-      Fail(T.Pos, 'Duplicate import alias `' + D.Alias + '`');
+      Fail(T.Pos, 'Two imports are named `' + D.Alias +
+        '`: give one of them another name with `as`');
     SetLength(FDoc.Imports, Length(FDoc.Imports) + 1);
     FDoc.Imports[High(FDoc.Imports)] := D;
     Exit;
