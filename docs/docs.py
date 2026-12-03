@@ -15,6 +15,7 @@ pages = [
     "catalog.md",
     "compiling.md",
     "components.md",
+    "syntax.md",
     "attrs.md",
     "assets.md",
     {

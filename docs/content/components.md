@@ -3,15 +3,15 @@ title: Components
 description: Building components with Jx
 ---
 
-A component is a reusable template snippet that works like a function. It can take arguments, render content, and be composed with other components to build complex UIs.
+A component is a reusable piece of a page that works like a function. It can take arguments, render content, and be combined with other components to build a whole interface.
 
-Think of components as the building blocks of your interface; buttons, cards, forms, layouts; anything you use more than once or want to keep organized.
+Think of components as the building blocks of your interface: buttons, cards, forms, layouts. Anything you use more than once or want to keep organized.
 
 ## Creating a Component
 
-Components are Jinja template files with a `.jx` extension:
+A component is a file with a `.jx` extension:
 
-```html+jinja title="components/button.jx"
+```html+jinja {title="components/button.jx"}
 {#def text #}
 
 <button class="btn">{{ text }}</button>
@@ -21,8 +21,8 @@ Components are Jinja template files with a `.jx` extension:
 
 A complete component can have these parts:
 
-```html+jinja title="components/card.jx"
-{#import "./header.jx" as Header #}
+```html+jinja {title="components/card.jx"}
+{#import "./header.jx" #}
 {#css card.css #}
 {#js card.js #}
 {#def title, subtitle="" #}
@@ -49,8 +49,8 @@ All parts are optional except the template.
 Import a component, then use it like an HTML tag:
 
 ```html+jinja
-{#import "button.jx" as Button #}
-{#import "card.jx" as Card #}
+{#import "button.jx" #}
+{#import "card.jx" #}
 
 <Card title="Welcome">
   <p>Hello world!</p>
@@ -76,79 +76,84 @@ Import a component, then use it like an HTML tag:
 
 ## Imports
 
-Jx requires explicit imports before using components.
+A component must be imported before it is used.
 
 ### Basic Syntax
 
 ```html+jinja
-{#import "path/to/component.jx" as Name #}
+{#import "path/to/component.jx" #}
 ```
 
-### File Naming
+The name of the tag comes from the name of the file. The words separated by dashes or underscores are joined, each one starting with an uppercase letter:
 
-Component files and folders can use any naming convention: `button.jx`, `user-card.jx`, `form_input.jx`, etc. The **import alias**, however, must be `PascalCase` to distinguish components from HTML:
+| File | Tag |
+|---|---|
+| `button.jx` | `<Button>` |
+| `user-card.jx` | `<UserCard>` |
+| `form_input.jx` | `<FormInput>` |
+| `sitemap.xml.jx` | `<Sitemap>` |
+
+The name always starts with an uppercase letter, to tell components apart from HTML:
 
 ```html+jinja
-{#import "user-card.jx" as UserCard #}
-{#import "form_input.jx" as FormInput #}
-
 <UserCard />   {# Component #}
 <div />        {# HTML #}
 ```
 
-### Absolute Imports
+### Choosing Another Name
 
-Paths relative to a catalog folder:
+To give the component a name of your choice, add `as` and the name:
 
 ```html+jinja
-{#import "components/button.jx" as Button #}
-{#import "layouts/base.jx" as Base #}
+{#import "forms/button.jx" as FormButton #}
+{#import "nav/button.jx" as NavButton #}
+
+<FormButton text="Save" />
+<NavButton text="Home" />
 ```
 
-Use for shared components used across your project.
+You need it when two imports would have the same name, as in the example, or when the name of the file can't be turned into a name, like `2fa.jx`.
+
+The name must start with an uppercase letter and have only letters and numbers.
+
+### Absolute Imports
+
+Paths from a folder of the catalog:
+
+```html+jinja
+{#import "components/button.jx" #}
+{#import "layouts/base.jx" #}
+```
+
+Use them for the components shared across your project.
 
 ### Relative Imports
 
-Paths relative to the current file:
+Paths from the folder of the current file:
 
 ```html+jinja
-{#import "./sibling.jx" as Sibling #}
-{#import "../parent/component.jx" as Component #}
-{#import "./subfolder/child.jx" as Child #}
+{#import "./sibling.jx" #}
+{#import "../parent/component.jx" #}
+{#import "./subfolder/child.jx" #}
 ```
 
-Use for tightly related components. Move an entire folder and internal imports still work.
+Use them for components that belong together. You can move the whole folder and the imports between them still work.
 
 **Example structure:**
 
 ```
 components/
   modal/
-    modal.jx       {#import "./header.jx" as Header #}
-    header.jx      {#import "./close-btn.jx" as CloseBtn #}
+    modal.jx       {#import "./header.jx" #}
+    header.jx      {#import "./close-btn.jx" #}
     close-btn.jx
 ```
-
-### Prefixed Imports
-
-For components from prefixed catalog folders:
-
-```python
-catalog.add_folder("vendor/ui-lib", prefix="ui")
-```
-
-```html+jinja
-{#import "@ui/button.jx" as Button #}
-{#import "@ui/modal.jx" as Modal #}
-```
-
-Use for third-party component libraries.
 
 ---
 
 ## Arguments
 
-Components accept arguments to customize their behavior.
+Components accept arguments to customize what they render.
 
 ### Declaring Arguments
 
@@ -162,26 +167,6 @@ Use `{#def ... #}` at the top of your component:
 
 - `title` - Required (no default)
 - `count` - Optional (defaults to `0`)
-
-
-#### Type Annotations
-
-Arguments can also have type annotations:                                                                                   
-
-```html+jinja                                                                                           
-{#def
-    title: str,
-    count: int = 0,
-    items: list[str] = [],
-    data: dict[str, int] = {}
-#}
-```
-
-For primitive types (`int`, `str`, `bool`, `list`, `dict`, etc.), Jx validates at runtime that passed arguments match the declared types.
-
-**However, this is limited to simple types**. For example, for arguments with types like `list[str]`, Jx only checks that the argument is a list, not that its elements are
-strings. The same is true for `dict[str, int]`, `tuple[int, ...]`, etc. It also cannot check any union types like `int | str`.
-
 
 ### Default Values
 
@@ -197,6 +182,25 @@ Defaults can be any Python value: strings, numbers, booleans, lists, dicts, etc.
 #}
 ```
 
+A default can't use a global or another argument.
+
+### Type Annotations
+
+Arguments can also have a type:
+
+```html+jinja
+{#def
+  title: str,
+  count: int = 0,
+  items: list[str] = [],
+  data: dict[str, int] = {}
+#}
+```
+
+For the basic types (`int`, `str`, `bool`, `list`, `dict`, etc.), Jx checks that the values the component receives are of that type. If one isn't, it raises `jx.InvalidPropType`.
+
+**The check is limited to simple types**. For an argument with a type like `list[str]`, Jx only checks that the value is a list, not that its elements are strings. The same is true for `dict[str, int]`, `tuple[int, ...]`, etc. Types that are not basic, like your own classes or `int | str`, are not checked.
+
 ### Passing Arguments
 
 **Strings** use quotes:
@@ -210,13 +214,13 @@ Defaults can be any Python value: strings, numbers, booleans, lists, dicts, etc.
 ```html+jinja
 <Card
   user={{ current_user }}
-  count={{ items | length }}
+  count={{ items | len }}
   active={{ true }}
   items={{ [1, 2, 3] }}
 />
 ```
 
-**Booleans** can use HTML-style shorthand for `true`:
+**Booleans** can use the HTML shorthand for `true`:
 
 ```html+jinja
 <Input required />          {# Same as required={{ true }} #}
@@ -225,27 +229,40 @@ Defaults can be any Python value: strings, numbers, booleans, lists, dicts, etc.
 
 ### Dash to Underscore
 
-Dashes in attribute names convert to underscores:
+Dashes in attribute names become underscores:
 
 ```html+jinja
 {#def aria_label, data_id #}
+```
 
+```html+jinja
 <Button aria-label="Close" data-id="123" />
 ```
 
-Both `aria-label` and `aria_label` match `aria_label` in the def.
+Both `aria-label` and `aria_label` are the argument `aria_label`.
+
+### Mistakes Found Before Rendering
+
+Jx checks how each component is used when it compiles your components. Using one without an argument it requires, or with a value of the wrong type written in the tag, is an error that tells you the file, the line and the column:
+
+```
+components/page.jx:4:1: `<Card>` needs the argument `title` (card.jx)
+components/page.jx:5:19: `count` of `<Card>` expects int, got str (card.jx)
+```
+
+Values that come from an expression, like `count={{ total }}`, are checked when the component is rendered.
 
 ---
 
 ## Content & Slots
 
-Components can wrap content passed between their tags.
+Components can wrap the content written between their tags.
 
 ### The `content` Variable
 
-Everything between a component's tags is available as `content`:
+Everything between the tags of a component is available as `content`:
 
-```html+jinja title="components/card.jx"
+```html+jinja {title="components/card.jx"}
 {#def title #}
 
 <div class="card">
@@ -254,7 +271,7 @@ Everything between a component's tags is available as `content`:
 </div>
 ```
 
-```html+jinja title="usage"
+```html+jinja {title="usage"}
 <Card title="Hello">
   <p>This becomes the content!</p>
 </Card>
@@ -262,7 +279,7 @@ Everything between a component's tags is available as `content`:
 
 ### Fallback Content
 
-Provide defaults when no content is passed:
+Provide a default for when no content is passed:
 
 ```html+jinja
 <div class="body">
@@ -272,11 +289,11 @@ Provide defaults when no content is passed:
 
 ### Named Slots
 
-For multiple content areas, use named slots.
+For more than one content area, use named slots.
 
 **Define slots** in the component with `{% slot %}`:
 
-```html+jinja title="components/modal.jx"
+```html+jinja {title="components/modal.jx"}
 <div class="modal">
   <div class="modal-header">
     {% slot header %}
@@ -296,7 +313,7 @@ For multiple content areas, use named slots.
 
 **Fill slots** when using the component with `{% fill %}`:
 
-```html+jinja title="usage"
+```html+jinja {title="usage"}
 <Modal>
   {% fill header %}
     <h3>Confirm</h3>
@@ -311,20 +328,35 @@ For multiple content areas, use named slots.
 </Modal>
 ```
 
-Unfilled slots use their default content. An *empty* fill is not the same as an
-unfilled slot: `{% fill header %}{% endfill %}` renders nothing and overrides the
-default.
+A slot that is not filled renders its default content. An *empty* fill is not the same as a slot that is not filled: `{% fill header %}{% endfill %}` renders nothing instead of the default.
 
-Fill bodies are rendered lazily, only when the component actually reaches the
-matching `{% slot %}`. A slot inside a conditional that is never taken costs
-nothing, and its fill never runs.
+The content of a fill is only rendered when the component reaches its `{% slot %}`. If the slot is inside an `{% if %}` that is false, the fill never runs.
 
-### When to Use Slots vs Props
+### Checking if a Slot Was Filled
 
-#### Use Props When:
+`slot_filled("name")` tells a component whether a slot was filled. Use it to leave out the HTML around a slot nobody filled:
+
+```html+jinja {title="components/modal.jx"}
+<div class="modal">
+  <div class="modal-body">
+    {{ content }}
+  </div>
+  {% if slot_filled("footer") %}
+    <div class="modal-footer">
+      {% slot footer %}{% endslot %}
+    </div>
+  {% endif %}
+</div>
+```
+
+An empty fill counts as filled. For the main content you don't need it: use `{% if content %}`.
+
+### When to Use Slots vs Arguments
+
+#### Use Arguments When:
 
 - The content is a single value
-- You want validation
+- You want it to be checked
 
 ```html+jinja
 {#def title, count #}
@@ -335,7 +367,7 @@ nothing, and its fill never runs.
 
 - The content is HTML
 - There's one main content area
-- You want flexibility in what gets passed
+- You want to be free in what gets passed
 
 ```html+jinja
 {#def title #}
@@ -347,9 +379,9 @@ nothing, and its fill never runs.
 
 #### Use Named Slots When:
 
-- You need multiple content areas
-- Each area has a specific purpose
-- You might want to provide defaults for each area
+- You need more than one content area
+- Each area has its own purpose
+- You might want a default for each area
 
 ```html+jinja
 <div class="panel">
@@ -361,10 +393,15 @@ nothing, and its fill never runs.
 
 ## Validation
 
-Jx includes a CLI tool to validate all your components at once:
+Jx includes a command to check all your components at once:
 
 ```bash
-❯❯ jx check myapp.setup:catalog
+jx check myapp.setup:catalog
 ```
 
-This catches import errors, unimported tags, typos, and more. See the [Validator](/docs/tools/check/) page for details.
+It finds imports of files that don't exist, components used without being imported, typos, and more. See the [Validator](/docs/tools/check/) page for details.
+
+## Next Steps
+
+- **[Syntax](/docs/syntax/)** - What you can write inside a component
+- **[Attrs](/docs/attrs/)** - The HTML attributes a component doesn't declare

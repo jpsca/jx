@@ -36,8 +36,10 @@ Now any extra attributes are automatically collected and rendered:
 **Renders as:**
 
 ```html
-<button class="btn" id="save-btn" data-action="save" disabled>Save</button>
+<button class="btn" data-action="save" id="save-btn" disabled>Save</button>
 ```
+
+The attributes are rendered in alphabetical order, with the ones without a value, like `disabled`, at the end.
 
 ## How It Works
 
@@ -78,17 +80,21 @@ The simplest use case:
 
 This outputs all extra attributes as HTML.
 
-### Adding Default Attributes
+### Adding Attributes
 
-You can provide default attributes:
+You can give `attrs.render()` more attributes to render:
 
 ```html+jinja
-<button {{ attrs.render(class="btn", type="button") }}>
+<button {{ attrs.render(class="btn", data_role="action") }}>
   {{ content }}
 </button>
 ```
 
-If the user passes `class` or `type`, they'll be merged/overridden appropriately.
+These are added to the ones the component received. If the component received an attribute with the same name, the value you give here replaces it. The exception is `class`, which is merged, as explained next.
+
+:::tip
+For a value that whoever uses the component can change, like the `type` of a button, use [`attrs.setdefault()`](#attrssetdefaultkwargs) instead.
+:::
 
 ### Class Merging
 
@@ -132,8 +138,8 @@ You can pass additional attributes to merge:
 
 **Merging rules:**
 
-- `class`: Classes are appended (not replaced)
-- Other attributes: New values override old values
+- `class`: The classes are merged. The ones you give here go first, then the ones the component received
+- Other attributes: The value you give here replaces the one the component received
 - `True`: Renders as a boolean attribute (e.g., `disabled`)
 - `False`: Removes the attribute
 - Underscores become dashes: `data_id` → `data-id`
@@ -182,12 +188,14 @@ If the user passed `role`, it won't be overridden.
 Gets the value of an attribute:
 
 ```html+jinja
-{%- set btn_type = attrs.get("type", "button") %}
+{% set variant = "primary" if attrs.get("type") == "submit" else "secondary" %}
 
-<button {{ attrs.render() }} type="{{ btn_type }}">
+<button {{ attrs.render(class="btn btn-" ~ variant) }}>
   {{ content }}
 </button>
 ```
+
+Getting a value doesn't remove the attribute: it is still rendered by `attrs.render()`.
 
 ### `attrs.add_class(*classes)`
 
@@ -253,24 +261,29 @@ Returns all attributes as a dictionary:
 
 ### Button Component
 
-```html+jinja title="components/button.jx"
+```html+jinja {title="components/button.jx"}
 {#def text="Click me", variant="primary" #}
 
-<button {{ attrs.render(
-  class="btn btn-" ~ variant,
-  type="button"
-) }}>
+{% do attrs.setdefault(type="button") %}
+
+<button {{ attrs.render(class="btn btn-" ~ variant) }}>
   {{ text }}
 </button>
 ```
 
-```html+jinja title="usage"
+```html+jinja {title="usage"}
 <Button text="Save" variant="success" id="save-btn" disabled />
+<Button text="Send" type="submit" />
+```
+
+```html
+<button class="btn btn-success" id="save-btn" type="button" disabled>Save</button>
+<button class="btn btn-primary" type="submit">Send</button>
 ```
 
 ### Card Component
 
-```html+jinja title="components/card.jx"
+```html+jinja {title="components/card.jx"}
 {#def title="" #}
 
 <div {{ attrs.render(class="card") }}>
@@ -285,7 +298,7 @@ Returns all attributes as a dictionary:
 </div>
 ```
 
-```html+jinja title="usage"
+```html+jinja {title="usage"}
 <Card title="Welcome" class="shadow-lg" data-card-id="123">
   <p>Card content here</p>
 </Card>
@@ -293,7 +306,7 @@ Returns all attributes as a dictionary:
 
 ### Input Component
 
-```html+jinja title="components/input.jx"
+```html+jinja {title="components/input.jx"}
 {#def name, label="", required=false #}
 
 {% do attrs.setdefault(type="text", id=name) %}
@@ -309,7 +322,7 @@ Returns all attributes as a dictionary:
 </div>
 ```
 
-```html+jinja title="usage"
+```html+jinja {title="usage"}
 <Input
   name="email"
   label="Email Address"
@@ -322,7 +335,7 @@ Returns all attributes as a dictionary:
 
 ### Conditional Styling
 
-```html+jinja title="components/alert.jx"
+```html+jinja {title="components/alert.jx"}
 {#def message, type="info" #}
 
 {% do attrs.add_class("alert", "alert-" ~ type) %}
@@ -341,7 +354,7 @@ Returns all attributes as a dictionary:
 To forward `attrs` to a child component, pass it explicitly:
 
 ```html+jinja
-{#import "./button.jx" as Button #}
+{#import "./button.jx" #}
 {#def text #}
 
 <div class="button-wrapper">
@@ -355,17 +368,15 @@ Now all extra attributes are forwarded:
 <WrappedButton text="Save" class="primary" disabled />
 ```
 
-**Important:** Don't try to use `{{ attrs.render() }}` on a component tag. This won't work:
+**Important:** Don't use `{{ attrs.render() }}` on a component tag. It is an error:
 
 ```html+jinja
-{# ❌ WRONG - won't work #}
+{# ❌ WRONG - it is an error #}
 <Button {{ attrs.render() }} />
 
 {# ✅ CORRECT #}
 <Button attrs={{ attrs }} />
 ```
-
-Component tags are preprocessed before rendering, so you must pass `attrs` as an argument.
 
 ## Underscore to Dash Conversion
 
@@ -382,7 +393,7 @@ Attribute names with underscores are automatically converted to dashes:
 **Renders as:**
 
 ```html
-<button data-user-id="123" aria-label="Save document" hx-get="/api/save">
+<button aria-label="Save document" data-user-id="123" hx-get="/api/save">
   ...
 </button>
 ```
@@ -395,15 +406,15 @@ This is especially useful for:
 
 ## Special Cases
 
-### Preserving Attributes
+### Taking an Attribute Out
 
-Sometimes you want to control which attributes are rendered:
+Sometimes you want one of the attributes to go on a different element than the rest. Get its value, and then remove it by setting it to `false`:
 
 ```html+jinja
 {#def title #}
 
-{# Get specific attrs before rendering #}
 {% set custom_id = attrs.get("id", "default-id") %}
+{% do attrs.set(id=false) %}
 
 <div id="{{ custom_id }}" class="card">
   <h3>{{ title }}</h3>
@@ -445,23 +456,7 @@ You can use attrs on multiple elements, but usually you want different attribute
 </div>
 ```
 
-Or split them:
-
-```html+jinja
-{#def title #}
-
-{% set card_class = attrs.get("card_class", "card") %}
-{% do attrs.remove_class(card_class) %}
-
-<div class="{{ card_class }}">
-  <h3 {{ attrs.render() }}>{# Other attrs go on title #}
-    {{ title }}
-  </h3>
-  <div class="body">
-    {{ content }}
-  </div>
-</div>
-```
+To split them, take out the ones that go elsewhere, as in [Taking an Attribute Out](#taking-an-attribute-out).
 
 ## Best Practices
 
@@ -511,5 +506,5 @@ This ensures accessibility without preventing user overrides.
 
 ## Next Steps
 
-- **[Assets](/docs/assets)** - Learn about CSS and JavaScript management
-- **[API: Attrs](/docs/api/attrs)** - Full API reference for the Attrs class
+- **[Assets](/docs/assets/)** - Learn about CSS and JavaScript management
+- **[API: Attrs](/docs/api/attrs/)** - Full API reference for the Attrs class
