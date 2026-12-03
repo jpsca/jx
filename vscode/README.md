@@ -1,4 +1,4 @@
-# Jinja - Jx
+# Jx
 
 Language support for [Jx](https://jx.scaletti.dev/), the Python library of server-side components.
 Requires `jx >= 1.0`.
@@ -77,12 +77,12 @@ If jx is not installed in the selected interpreter, the extension falls back to 
 Launch VSCode Quick Open (<kbd>Ctrl</kbd>+<kbd>P</kbd>), paste the following command, and press ENTER.
 
 ```bash
-ext install jpscaletti.jinja-jx
+ext install jpscaletti.jx
 ```
 
 Alternatively:
 
-1. Download the `jinja-jx-VERSION.vsix` file from this repo.
+1. Download the `jx-VERSION.vsix` file from this repo.
 2. Launch VSCode Quick Command (<kbd>Shift</kbd>+<kbd>Ctrl</kbd>+<kbd>P</kbd>)
 3. Run "Extensions: Install from VSIX..."
 

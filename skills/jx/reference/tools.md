@@ -149,7 +149,7 @@ It adds the imports, converts `content("name")` / `_slot` to `{% slot %}` / `{% 
 
 ## VSCode extension
 
-Install `jpscaletti.jinja-jx` (Quick Open: `Ctrl+P`, paste `ext install jpscaletti.jinja-jx`).
+Install `jpscaletti.jx` (Quick Open: `Ctrl+P`, paste `ext install jpscaletti.jx`).
 
 Repo: https://github.com/jpsca/jx-vscode
 
