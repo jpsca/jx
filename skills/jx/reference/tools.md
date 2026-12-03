@@ -2,6 +2,8 @@
 
 The `jx` command has four subcommands: `check`, `info`, `parse` and `migrate`.
 
+The output is UTF-8 on every system, and so is the source `jx parse --stdin` reads.
+
 ## `jx check` validator
 
 Compiles every component of a catalog and lists all the mistakes, without rendering anything and without writing files next to the components. Use it locally and in CI.
