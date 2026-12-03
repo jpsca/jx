@@ -12,7 +12,7 @@ When the user asks to **build** a component (button, card, modal, dropdown, form
 
 2. **Vanilla JS as ES modules.** When unavoidable (complex keyboard nav, dynamic filtering, clipboard), declare via `{#js ... #}` and write a small ES module. Keep it minimal and progressively enhancing — components should still work without JS where possible.
 
-3. **Jx idioms.** Explicit imports at top, `{#def ...#}` for typed props with sensible defaults, `attrs` for pass-through HTML attributes, `{{ content }}` and `{% slot %}` for composition, `{#css ...#}` / `{#js ...#}` for per-component assets.
+3. **Jx idioms, not Jinja.** Jx is not Jinja: no tests (`is odd`, `is defined`), `| len` instead of `| length`, no `{% include %}`, and an unknown name is an error (see "Not Jinja" in `SKILL.md`). Explicit imports at top (`{#import "./icon.jx" #}`, with `as` only when the name must differ), `{#def ...#}` for typed props with sensible defaults, `attrs` for pass-through HTML attributes, `{{ content }}` and `{% slot %}` for composition, `{#css ...#}` / `{#js ...#}` for per-component assets.
 
 4. **Framework-agnostic.** Unless directed to do the opposite, don't use `url_for`, `csrf_token()`, or other framework helpers. Components must work in Flask, Django, FastAPI, or any Python app. If a component needs a URL, accept it as a prop.
 
@@ -40,11 +40,11 @@ components/
 
 ## File naming
 
-- **File**: snake_case (`tab_group.jx`).
+- **File**: kebab-case or snake_case (`tab-group.jx`, `tab_group.jx`); both are imported as `<TabGroup>`.
 - **First class on the root element**: CamelCase matching the component's logical name (`class="TabGroup"`).
 - **Other classes**: kebab-case (`class="TabGroup tab-group-control"`).
 
-```html+jinja title="tab_group.jx"
+```html+jinja title="tab-group.jx"
 <div {{ attrs.render(class="TabGroup") }}>
   <select class="tab-group-control"></select>
   {{ content }}
@@ -56,6 +56,8 @@ This makes class names self-documenting in DevTools without forcing CamelCase on
 ## `attrs` discipline
 
 Bundle every attribute into a single `attrs.render(...)` call. Pre-compute complex values in `{% set ... %}`. Don't fragment attribute logic across the tag.
+
+What you pass to `attrs.render()` **replaces** the caller's value (only `class` merges). For a default the caller may override — `type="button"`, `role`, an `id` — use `{% do attrs.setdefault(...) %}` before.
 
 ❌ **Don't:**
 
@@ -141,13 +143,14 @@ When generating **both** modes, every color-bearing utility needs a `dark:` coun
 ## Checklist before outputting
 
 1. **Props have sensible defaults** — only truly required data (e.g. `name` on an input) lacks a default.
-2. **`attrs.render()` is on the root element** with default classes.
+2. **`attrs.render()` is on the root element** with default classes; overridable defaults use `attrs.setdefault()`.
 3. **Accessibility** — correct ARIA, keyboard navigability, labels on form elements, focus-visible styles.
 4. **No framework-specific helpers** — no `url_for`, `csrf_token()`, etc.
 5. **Native HTML first** — no JS for interactions the browser handles natively.
 6. **Tailwind classes only** — no custom CSS unless necessary (declare via `{#css ...#}` if so).
 7. **No page shell** — no `<!DOCTYPE>` / `<html>` / `<head>` / `<body>`.
 8. **Color mode** — confirmed user preference and applied consistently.
+9. **It compiles** — no Jinja-only syntax; every component tag is imported; every name is a prop, a `{% set %}` or a known global. If you can run commands, run `jx check`.
 
 ## Test files
 
@@ -165,8 +168,8 @@ Each test file should:
 **Example:** for a `toast.jx` with variants and auto-dismiss:
 
 ```html+jinja
-{#import "./toast-container.jx" as ToastContainer #}
-{#import "./toast.jx" as Toast #}
+{#import "./toast-container.jx" #}
+{#import "./toast.jx" #}
 
 <ToastContainer position="top-right">
   <Toast variant="success" message="Changes saved successfully." />

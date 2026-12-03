@@ -5,7 +5,7 @@ A component is a `.jx` file that works like a typed function: it takes named pro
 ## Anatomy
 
 ```html+jinja
-{#import "./header.jx" as Header #}    {# 1. imports #}
+{#import "./header.jx" #}              {# 1. imports #}
 {#css card.css #}                       {# 2. asset declarations #}
 {#js card.js #}
 {#def title, subtitle="" #}             {# 3. props #}
@@ -20,31 +20,48 @@ All four sections are optional except the template. Order matters: imports/asset
 
 ## Imports
 
-Jx requires explicit imports — no auto-discovery, no globals.
+Jx requires explicit imports — no auto-discovery, no globals. Using `<Button />` without importing it is a compile error.
 
 ```html+jinja
-{#import "path/to/component.jx" as Name #}
+{#import "path/to/component.jx" #}
 ```
 
-The alias must be **PascalCase**. That's how Jx tells `<Card />` (component) from `<div />` (HTML).
+The tag name comes from the file name: the words separated by dashes or underscores are joined, each starting with an uppercase letter.
 
-**File names** can be anything: `button.jx`, `user-card.jx`, `form_input.jx`. Convention is snake_case for the file, PascalCase for the alias.
+| File | Tag |
+|---|---|
+| `button.jx` | `<Button>` |
+| `user-card.jx` | `<UserCard>` |
+| `form_input.jx` | `<FormInput>` |
+| `sitemap.xml.jx` | `<Sitemap>` |
 
-### Three import styles
+The uppercase first letter is how Jx tells `<Card />` (component) from `<div />` (HTML).
+
+### Choosing another name
+
+```html+jinja
+{#import "forms/button.jx" as FormButton #}
+{#import "nav/button.jx" as NavButton #}
+```
+
+Use `as` only when two imports would get the same name, or when the file name can't become a name (`2fa.jx`). The name must start with an uppercase letter and have only letters and numbers. Prefer the short form otherwise.
+
+### Two import styles
 
 | Style | Example | Resolves against |
 |---|---|---|
-| Absolute | `{#import "button.jx" as Button #}` | A registered catalog folder |
-| Relative | `{#import "./sibling.jx" as Sibling #}` | The current file's directory |
-| Prefixed | `{#import "@ui/button.jx" as Button #}` | A prefixed folder (`add_folder(..., prefix="ui")`) |
+| Absolute | `{#import "button.jx" #}` | A catalog folder |
+| Relative | `{#import "./sibling.jx" #}` | The current file's directory |
+
+There are no prefixed imports: `{#import "@ui/button.jx" #}` is an error.
 
 Use **relative imports** for tightly coupled groups — moving the folder doesn't break the imports.
 
 ```
 components/
   modal/
-    modal.jx       {#import "./header.jx" as Header #}
-    header.jx      {#import "./close-btn.jx" as CloseBtn #}
+    modal.jx       {#import "./header.jx" #}
+    header.jx      {#import "./close-btn.jx" #}
     close-btn.jx
 ```
 
@@ -54,16 +71,16 @@ components/
 {#def title, count=0, items: list = [], data: dict = {} #}
 ```
 
-- **No default → required.** Catalog raises if missing.
-- **Default → optional.** Any Python literal works (strings, numbers, lists, dicts, etc.).
-- **Type annotations are runtime-checked for primitives** (`int`, `str`, `bool`, `list`, `dict`, `tuple`). Containers are checked at the outer level only — `list[str]` checks "is a list", not "all elements are str". Union types and complex generics are not checked.
+- **No default → required.** A tag without it is a compile error (`` `<Card>` needs the argument `title` ``).
+- **Default → optional.** Any Python literal works (strings, numbers, lists, dicts, etc.). A default can't use a global or another prop.
+- **Type annotations are runtime-checked for primitives** (`int`, `str`, `bool`, `list`, `dict`, `tuple`). Containers are checked at the outer level only — `list[str]` checks "is a list", not "all elements are str". Union types and your own classes are not checked. A literal of the wrong type written in a tag (`count="3"` for `count: int`) is a compile error; a value from an expression is checked at render and raises `jx.InvalidPropType`.
 
 ### Passing props at call sites
 
 ```html+jinja
 <Button text="Save" />              {# string literal #}
 <Card user={{ current_user }} />    {# any expression #}
-<Card count={{ items | length }} />
+<Card count={{ items | len }} />
 <Card active={{ true }} />
 <Input required />                  {# boolean shorthand for required={{ true }} #}
 <Input disabled={{ false }} />      {# explicit false #}
@@ -132,7 +149,19 @@ For multiple content regions, declare slots in the component, fill them at the c
 </Modal>
 ```
 
-Unfilled slots use their default content. Slots and `content` can be mixed — `content` is just the implicit, unnamed area.
+Unfilled slots use their default content. An *empty* fill is not the same as no fill: `{% fill header %}{% endfill %}` renders nothing instead of the default. Slots and `content` can be mixed — `content` is just the implicit, unnamed area.
+
+### Was a slot filled?
+
+`slot_filled("name")` lets a component leave out the wrapper of a slot nobody filled:
+
+```html+jinja
+{% if slot_filled("footer") %}
+  <div class="modal-footer">{% slot footer %}{% endslot %}</div>
+{% endif %}
+```
+
+For the main content, use `{% if content %}`.
 
 ### Choosing between props, `content`, and slots
 
@@ -156,10 +185,16 @@ Either block or self-closing form is allowed; pick whichever matches the compone
 
 ## File naming convention
 
-A common idiom (used in the `jx-components` skill):
+A common idiom:
 
-- **File**: snake_case (`tab_group.jx`).
+- **File**: kebab-case or snake_case (`tab-group.jx`, `tab_group.jx`); both give the tag `<TabGroup>`.
 - **First class on the root element**: CamelCase matching the component's logical name (`class="TabGroup"`).
 - **Other classes**: kebab-case (`class="TabGroup tab-group-control"`).
 
 This makes class names self-documenting in DevTools without forcing CamelCase across the whole stylesheet.
+
+## Template syntax
+
+Inside the template: `{{ expr }}`, `{% if %}` / `{% elif %}` / `{% else %}`, `{% for x in items if cond %}` (with `{% else %}` and `loop.index`, `loop.first`, `loop.last`, `loop.length`, `loop.cycle(...)`, `loop.previtem`, `loop.nextitem`), `{% set x = value %}`, `{% do expr %}`, `{% raw %}`, `{% filter name %}`, `{% macro name(args) %}`, and `{%- -%}` whitespace control. Expressions are Python's plus `~` (join as text), filters (`x | name(arg)`), and `.` for both attributes and dict items.
+
+It is not Jinja: read the "Not Jinja" list in `SKILL.md` before using anything else.

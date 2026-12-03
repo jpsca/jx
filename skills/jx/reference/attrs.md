@@ -14,8 +14,10 @@
 →
 
 ```html
-<button class="btn" id="save" data-action="save" disabled>Save</button>
+<button class="btn" data-action="save" id="save" disabled>Save</button>
 ```
+
+Attributes are rendered in alphabetical order, with the ones without a value (`disabled`) last.
 
 `text` was declared, so it's a regular variable. Everything else flowed into `attrs`.
 
@@ -23,12 +25,12 @@
 
 ### `attrs.render(**kwargs)`
 
-Render every attribute as an HTML string. Defaults passed via kwargs merge per these rules:
+Render every attribute as an HTML string. The kwargs are applied first, per these rules:
 
 | Behavior | Rule |
 |---|---|
 | `class` | **Component classes come first**, then caller classes appended. |
-| Other attrs | Caller value overrides default. |
+| Other attrs | The value given to `render()` **replaces** the caller's. For a default the caller can override, use `attrs.setdefault(...)` before. |
 | `True` | Renders as a boolean attribute (`disabled`). |
 | `False` | Removes the attribute entirely. |
 | Underscores | `data_id` → `data-id`, `aria_label` → `aria-label`. |
@@ -84,7 +86,7 @@ Modify before rendering. Useful inside `{% if %}` / `{% for %}` blocks where you
 
 ### `attrs.setdefault(**kwargs)`
 
-Set an attribute only if the caller didn't pass one. Useful for accessibility defaults that shouldn't override caller intent:
+Set an attribute only if the caller didn't pass one. This is the way to give defaults (`type="button"`, `role`, `id`) that the caller can override — `attrs.render(type="button")` would replace the caller's `type="submit"`:
 
 ```html+jinja
 {% do attrs.setdefault(role="button", tabindex=0) %}
@@ -97,7 +99,7 @@ Read a value (e.g. to use it in a different element than where you call `render`
 
 ```html+jinja
 {% set btn_type = attrs.get("type", "button") %}
-<button {{ attrs.render() }} type="{{ btn_type }}">{{ content }}</button>
+<span data-type="{{ btn_type }}"><button {{ attrs.render() }}>{{ content }}</button></span>
 ```
 
 ### Class manipulation
@@ -125,10 +127,10 @@ Returns every attribute as a dict — for iteration, debugging, or forwarding to
 
 ## Forwarding to a child component
 
-Component tags are preprocessed before rendering, so `attrs.render()` doesn't work on them. Pass `attrs` as an explicit argument instead:
+`{{ attrs.render() }}` inside a component tag is a compile error. Pass `attrs` as an explicit argument instead:
 
 ```html+jinja
-{#import "./button.jx" as Button #}
+{#import "./button.jx" #}
 {#def text #}
 
 <div class="button-wrapper">
@@ -137,7 +139,7 @@ Component tags are preprocessed before rendering, so `attrs.render()` doesn't wo
 ```
 
 ```html+jinja
-{# ❌ wrong — this does NOT work #}
+{# ❌ wrong — a compile error #}
 <Button {{ attrs.render() }} />
 
 {# ✅ right #}
@@ -152,7 +154,8 @@ The child component receives the parent's `attrs` and can call `attrs.render()` 
 
 ```html+jinja
 {#def text="Click", variant="primary" #}
-<button {{ attrs.render(class="btn btn-" ~ variant, type="button") }}>
+{% do attrs.setdefault(type="button") %}
+<button {{ attrs.render(class="btn btn-" ~ variant) }}>
   {{ text }}
 </button>
 ```
@@ -186,5 +189,5 @@ The child component receives the parent's `attrs` and can call `attrs.render()` 
 ## Don'ts
 
 - **Don't apply `attrs` on multiple elements without a clear separation of concerns.** Pick one root element to receive caller attrs; if you need to split, use `attrs.get(...)` to extract specific values explicitly.
-- **Don't fragment manipulation.** Prefer one `attrs.render(...)` call over multiple `set()` / `add_class()` / `setdefault()` chains. Keep logic readable.
+- **Don't fragment manipulation.** Prefer one `attrs.render(...)` call for what the component decides, plus one `attrs.setdefault(...)` for the defaults the caller may override. Keep logic readable.
 - **Don't skip default classes.** `attrs.render()` with no kwargs leaves a component unstyled if the caller forgets `class`. Always pass at least the component's base class.
