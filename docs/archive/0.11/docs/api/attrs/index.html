@@ -1,0 +1,667 @@
+<!DOCTYPE html>
+<html lang="en" class="cs-dark">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>jx.Attrs class | Jx</title>
+
+<meta content="ie=edge" http-equiv="x-ua-compatible" />
+<meta name="handheldfriendly" content="true" />
+<meta name="viewport" content="initial-scale=1, width=device-width" />
+
+<script src="/0.11/assets/js/color-scheme.js?v=68e9502f"></script>
+<link rel="stylesheet" href="/0.11/assets/css/base.css?v=69837973" />
+<link rel="stylesheet" href="/0.11/assets/css/layout.css?v=69f0cd39" />
+<link rel="stylesheet" href="/0.11/assets/css/custom.css?v=6b1192da" />
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "jx.Attrs class",
+  "description": "Python server-side components",
+  "url": "https://jx.scaletti.dev/0.11/0.11/docs/api/attrs/",
+  "image": "https://jx.scaletti.dev/0.11/assets/images/opengraph.png",
+  "datePublished": "2026-12-03",
+}
+</script>
+
+<link rel="canonical" href="https://jx.scaletti.dev/0.11/0.11/docs/api/attrs/" />
+<link rel="icon" href="/0.11/assets/images/favicon.svg" />
+<link rel="apple-touch-icon" href="/0.11/assets/images/apple-touch-icon.png?v=69174938" />
+<link rel="sitemap" href="https://jx.scaletti.dev/0.11/sitemap.xml" type="application/xml" title="Sitemap">
+<meta name="description" content="Python server-side components" />
+
+<meta property="og:site_name" content="Jx" />
+<meta property="og:title" content="jx.Attrs class" />
+<meta property="og:description" content="Python server-side components" />
+<meta property="og:image" content="https://jx.scaletti.dev/0.11/assets/images/opengraph.png" />
+<meta property="og:url" content="https://jx.scaletti.dev/0.11/0.11/docs/api/attrs/" />
+<meta property="og:type" content="website" />
+
+<meta name="twitter:title" content="jx.Attrs class" />
+<meta name="twitter:description" content="Python server-side components" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:image" content="https://jx.scaletti.dev/0.11/assets/images/opengraph.png" />
+<meta name="twitter:image:alt" content="Jx" />
+
+<script type="module" src="/0.11/assets/js/turbo.min.js?v=692bc3e0"></script>
+<script type="module" src="/0.11/assets/js/script.js?v=id-b9f61891d6ed4304bd7ef9bb71ca0200"></script>
+<script src="/0.11/assets/js/lunr.min.js"></script>
+<script defer data-domain="jx.scaletti.dev" src="https://watcher.scaletti.dev/js/script.hash.outbound-links.js"></script>
+<script>window.plausible = window.plausible || function() { (window.plausible.q = window.plausible.q || []).push(arguments) }</script>
+</head>
+
+<body class="page-0.11-api-attrs has-sidebar">
+  <div class="layout">
+    <header class="header">
+	<nav class="wrapper">
+		<a class="header__brand" href="/" aria-label="Jx">
+			<img src="/0.11/assets/images/logo-jx.svg?v=69174a8f" alt="Jx" />
+		</a>
+		<div class="header__links">
+			<a href="/0.11/docs/">
+				<span>Documentation</span>
+			</a>
+			<a href="https://github.com/jpsca/jx/" target="_blank" rel="noopener">
+				<svg fill="currentColor" viewBox="0 0 16 16" width="16" height="16" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <path d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"></path>
+</svg>
+				<span>Code</span>
+			</a>
+			<a href="https://discord.gg/aWVP3F4abD" target="_blank" rel="noopener">
+				<svg fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg" xml:space="preserve" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"></path><path d="M8 12a1 1 0 1 0 2 0a1 1 0 0 0 -2 0"></path><path d="M14 12a1 1 0 1 0 2 0a1 1 0 0 0 -2 0"></path><path d="M15.5 17c0 1 1.5 3 2 3c1.5 0 2.833 -1.667 3.5 -3c.667 -1.667 .5 -5.833 -1.5 -11.5c-1.457 -1.015 -3 -1.34 -4.5 -1.5l-.972 1.923a11.913 11.913 0 0 0 -4.053 0l-.975 -1.923c-1.5 .16 -3.043 .485 -4.5 1.5c-2 5.667 -2.167 9.833 -1.5 11.5c.667 1.333 2 3 3.5 3c.5 0 2 -2 2 -3"></path><path d="M7 16.5c3.5 1 6.5 1 10 0"></path>
+</svg>
+				<span>Help</span>
+			</a>
+		</div>
+
+		
+		<div class="language variant-popover">
+	<button type="button" tabindex="0">
+		<svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" width="24" height="24" viewBox="0 0 24 24"><path d="m12.87 15.07-2.54-2.51.03-.03A17.52 17.52 0 0 0 14.07 6H17V4h-7V2H8v2H1v2h11.17C11.5 7.92 10.44 9.75 9 11.35 8.07 10.32 7.3 9.19 6.69 8h-2c.73 1.63 1.73 3.17 2.98 4.56l-5.09 5.02L4 19l5-5 3.11 3.11.76-2.04M18.5 10h-2L12 22h2l1.12-3h4.75L21 22h2l-4.5-12m-2.62 7 1.62-4.33L19.12 17h-3.24Z"></path></svg>
+	</button>
+	<div class="popover" role="menu">
+		<div>
+			<a href="/" class="selected" tabindex="0">English</a>
+			<a href="/es/"  tabindex="0">Español</a>
+			
+		</div>
+	</div>
+</div>
+		<a class="header__search" href="/0.11/search/">
+			<svg width="24" height="24" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+				<path stroke-linecap="round" stroke-linejoin="round" d="m21 21-5.197-5.197m0 0A7.5 7.5 0 1 0 5.196 5.196a7.5 7.5 0 0 0 10.607 10.607Z" />
+			</svg>
+		</a>
+		<div class="color-scheme" aria-label="Color scheme selector">
+  <button type="button" class="system" title="Switch to dark mode" data-next="dark">
+    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+      <path d="M3.9 12c0-1.71 1.39-3.1 3.1-3.1h4V7H7a5 5 0 0 0-5 5 5 5 0 0 0 5 5h4v-1.9H7c-1.71 0-3.1-1.39-3.1-3.1M8 13h8v-2H8zm9-6h-4v1.9h4c1.71 0 3.1 1.39 3.1 3.1s-1.39 3.1-3.1 3.1h-4V17h4a5 5 0 0 0 5-5 5 5 0 0 0-5-5"></path>
+    </svg>
+  </button>
+  <button type="button" class="dark" title="Switch to light mode" data-next="light">
+    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+      <path fill-rule="evenodd" d="M9.528 1.718a.75.75 0 01.162.819A8.97 8.97 0 009 6a9 9 0 009 9 8.97 8.97 0 003.463-.69.75.75 0 01.981.98 10.503 10.503 0 01-9.694 6.46c-5.799 0-10.5-4.701-10.5-10.5 0-4.368 2.667-8.112 6.46-9.694a.75.75 0 01.818.162z" clip-rule="evenodd"></path>
+    </svg>
+  </button>
+  <button type="button" class="light" title="Switch to system preference" data-next="system">
+    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+      <path d="M12 2.25a.75.75 0 01.75.75v2.25a.75.75 0 01-1.5 0V3a.75.75 0 01.75-.75zM7.5 12a4.5 4.5 0 119 0 4.5 4.5 0 01-9 0zM18.894 6.166a.75.75 0 00-1.06-1.06l-1.591 1.59a.75.75 0 101.06 1.061l1.591-1.59zM21.75 12a.75.75 0 01-.75.75h-2.25a.75.75 0 010-1.5H21a.75.75 0 01.75.75zM17.834 18.894a.75.75 0 001.06-1.06l-1.59-1.591a.75.75 0 10-1.061 1.06l1.59 1.591zM12 18a.75.75 0 01.75.75V21a.75.75 0 01-1.5 0v-2.25A.75.75 0 0112 18zM7.758 17.303a.75.75 0 00-1.061-1.06l-1.591 1.59a.75.75 0 001.06 1.061l1.591-1.59zM6 12a.75.75 0 01-.75.75H3a.75.75 0 010-1.5h2.25A.75.75 0 016 12zM6.697 7.757a.75.75 0 001.06-1.06l-1.59-1.591a.75.75 0 00-1.061 1.06l1.59 1.591z"></path>
+    </svg>
+  </button>
+</div>
+	</nav>
+</header>
+
+    <main class="main">
+      <aside class="sidebar" id="sidebar-popover" popover="auto">
+	<div data-preserve-scroll>
+		<div class="sidebar__variants">
+			
+			<div class="language variant-popover">
+	<button type="button" tabindex="0">
+		<svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" width="24" height="24" viewBox="0 0 24 24"><path d="m12.87 15.07-2.54-2.51.03-.03A17.52 17.52 0 0 0 14.07 6H17V4h-7V2H8v2H1v2h11.17C11.5 7.92 10.44 9.75 9 11.35 8.07 10.32 7.3 9.19 6.69 8h-2c.73 1.63 1.73 3.17 2.98 4.56l-5.09 5.02L4 19l5-5 3.11 3.11.76-2.04M18.5 10h-2L12 22h2l1.12-3h4.75L21 22h2l-4.5-12m-2.62 7 1.62-4.33L19.12 17h-3.24Z"></path></svg>
+	</button>
+	<div class="popover" role="menu">
+		<div>
+			<a href="/" class="selected" tabindex="0">English</a>
+			<a href="/es/"  tabindex="0">Español</a>
+			
+		</div>
+	</div>
+</div>
+			<div class="color-scheme" aria-label="Color scheme selector">
+  <button type="button" class="system" title="Switch to dark mode" data-next="dark">
+    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+      <path d="M3.9 12c0-1.71 1.39-3.1 3.1-3.1h4V7H7a5 5 0 0 0-5 5 5 5 0 0 0 5 5h4v-1.9H7c-1.71 0-3.1-1.39-3.1-3.1M8 13h8v-2H8zm9-6h-4v1.9h4c1.71 0 3.1 1.39 3.1 3.1s-1.39 3.1-3.1 3.1h-4V17h4a5 5 0 0 0 5-5 5 5 0 0 0-5-5"></path>
+    </svg>
+  </button>
+  <button type="button" class="dark" title="Switch to light mode" data-next="light">
+    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+      <path fill-rule="evenodd" d="M9.528 1.718a.75.75 0 01.162.819A8.97 8.97 0 009 6a9 9 0 009 9 8.97 8.97 0 003.463-.69.75.75 0 01.981.98 10.503 10.503 0 01-9.694 6.46c-5.799 0-10.5-4.701-10.5-10.5 0-4.368 2.667-8.112 6.46-9.694a.75.75 0 01.818.162z" clip-rule="evenodd"></path>
+    </svg>
+  </button>
+  <button type="button" class="light" title="Switch to system preference" data-next="system">
+    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+      <path d="M12 2.25a.75.75 0 01.75.75v2.25a.75.75 0 01-1.5 0V3a.75.75 0 01.75-.75zM7.5 12a4.5 4.5 0 119 0 4.5 4.5 0 01-9 0zM18.894 6.166a.75.75 0 00-1.06-1.06l-1.591 1.59a.75.75 0 101.06 1.061l1.591-1.59zM21.75 12a.75.75 0 01-.75.75h-2.25a.75.75 0 010-1.5H21a.75.75 0 01.75.75zM17.834 18.894a.75.75 0 001.06-1.06l-1.59-1.591a.75.75 0 10-1.061 1.06l1.59 1.591zM12 18a.75.75 0 01.75.75V21a.75.75 0 01-1.5 0v-2.25A.75.75 0 0112 18zM7.758 17.303a.75.75 0 00-1.061-1.06l-1.591 1.59a.75.75 0 001.06 1.061l1.591-1.59zM6 12a.75.75 0 01-.75.75H3a.75.75 0 010-1.5h2.25A.75.75 0 016 12zM6.697 7.757a.75.75 0 001.06-1.06l-1.59-1.591a.75.75 0 00-1.061 1.06l1.59 1.591z"></path>
+    </svg>
+  </button>
+</div>
+		</div>
+		<form class="search" action="/0.11/search/" method="get">
+			<input type="search" placeholder="Search docs…" class="search-box" name="q" />
+			<button type="submit" aria-label="Search">
+			<svg fill="none" height="24" viewBox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg">
+				<path
+				d="m16.1909 17.8535c-1.8921 1.4686-4.2727 2.161-6.65733 1.9363-2.38461-.2248-4.59395-1.3499-6.17829-3.1462-1.58433-1.7963-2.424578-4.1289-2.3497-6.5229.07489-2.39402 1.05927-4.66953 2.75277-6.36333 1.6938-1.6935 3.9693-2.67788 6.36335-2.75276 2.394-.074885 4.7266.76536 6.5229 2.3497 1.7963 1.58433 2.9214 3.79367 3.1461 6.17828.2248 2.38461-.4676 4.76531-1.9362 6.65731l4.7709 4.7709c.1549.1439.2682.3269.3278.5297.0597.2029.0635.4181.0111.6229-.0523.2048-.159.3918-.3087.5411s-.3369.2555-.5419.3073c-.2046.0524-.4195.0488-.6222-.0106s-.3857-.1723-.5297-.3268zm1.2869-7.4388c.014-.93601-.1583-1.86541-.5069-2.73418-.3485-.86877-.8663-1.65956-1.5232-2.32638-.657-.66681-1.44-1.19634-2.3034-1.55778-.8635-.36144-1.7902-.54758-2.7263-.54758-.93608 0-1.86281.18614-2.72629.54758-.86347.36144-1.64646.89097-2.30341 1.55778-.65695.66682-1.17475 1.45761-1.52327 2.32638-.34853.86877-.52083 1.79817-.50687 2.73418.02765 1.8541.78361 3.623 2.10458 4.9244 1.32096 1.3014 3.10089 2.0309 4.95526 2.0309 1.8543 0 3.6343-.7295 4.9552-2.0309 1.321-1.3014 2.077-3.0703 2.1046-4.9244z"
+				fill="currentColor"
+				></path>
+			</svg>
+			</button>
+		</form>
+		<div class="toc">
+  
+    
+<a class="toc__page " href="/0.11/docs/quickstart/" aria-label="Quickstart">
+   Quickstart
+</a>
+
+  
+    
+<a class="toc__page " href="/0.11/docs/catalog/" aria-label="Catalog">
+   Catalog
+</a>
+
+  
+    
+<a class="toc__page " href="/0.11/docs/components/" aria-label="Components">
+   Components
+</a>
+
+  
+    
+<a class="toc__page " href="/0.11/docs/attrs/" aria-label="Attrs">
+   Attrs
+</a>
+
+  
+    
+<a class="toc__page " href="/0.11/docs/assets/" aria-label="Assets">
+   Assets
+</a>
+
+  <details class="toc__section" open>
+    <summary>
+<a class="toc__page " aria-label="API">
+   API
+</a>
+</summary>
+    <div>
+    
+<a class="toc__page " href="/0.11/docs/api/catalog/" aria-label="Catalog class">
+   Catalog class
+</a>
+
+  
+    
+<a class="toc__page toc__page--selected" href="/0.11/docs/api/attrs/" aria-label="jx.Attrs class">
+   jx.Attrs class
+</a>
+
+  
+</div>
+  </details>
+  <details class="toc__section" open>
+    <summary>
+<a class="toc__page " aria-label="Recipes">
+   Recipes
+</a>
+</summary>
+    <div>
+    
+<a class="toc__page " href="/0.11/docs/recipes/layouts/" aria-label="Layout Components">
+   Layout Components
+</a>
+
+  
+    
+<a class="toc__page " href="/0.11/docs/recipes/icons/" aria-label="SVG Icons">
+   SVG Icons
+</a>
+
+  
+</div>
+  </details>
+  <details class="toc__section" open>
+    <summary>
+<a class="toc__page " aria-label="Working with">
+   Working with
+</a>
+</summary>
+    <div>
+    
+<a class="toc__page " href="/0.11/docs/working/flask/" aria-label="Working with Flask">
+   Working with Flask
+</a>
+
+  
+    
+<a class="toc__page " href="/0.11/docs/working/django/" aria-label="Working with Django">
+   Working with Django
+</a>
+
+  
+    
+<a class="toc__page " href="/0.11/docs/working/fastapi/" aria-label="Working with FastAPI">
+   Working with FastAPI
+</a>
+
+  
+    
+<a class="toc__page " href="/0.11/docs/working/htmx/" aria-label="Working with htmx">
+   Working with htmx
+</a>
+
+  
+</div>
+  </details>
+  
+    
+<a class="toc__page " href="/0.11/docs/installable/" aria-label="Installable Packages">
+  <svg fill="currentColor" width="24" height="24" viewBox="144 144 512 512" xmlns="http://www.w3.org/2000/svg"><path d="m583.15 287.38-179.48-75.57v-.003906c-2.3477-.98438-4.9922-.98438-7.3359.0l-179.48 75.57-.003906.003906c-3.5 1.4766-5.7773 4.9062-5.7773 8.7031v207.82c0 3.8008 2.2773 7.2305 5.7773 8.7109l179.48 75.57h.003906c2.3438.98047 4.9883.98047 7.3359.0l179.48-75.57c3.5-1.4805 5.7773-4.9102 5.7773-8.7109v-207.82c0-3.7969-2.2773-7.2266-5.7773-8.7031zM4e2 361.407l-70.758-29.793 154.19-64.922c.28516-.13672.55859-.28516.82812-.44922l70.875 29.84zm0-130.65 60.043 25.281-153.45 64.617c-.51562.21875-1.0117.48828-1.4766.80078l-60.254-25.371zm-170.04 79.559 160.59 67.613v187.31L229.96 497.63zm179.48 254.93v-187.31l160.59-67.613v187.32z"/></svg> Installable Packages
+</a>
+
+  <details class="toc__section" open>
+    <summary>
+<a class="toc__page " aria-label="Tools">
+   Tools
+</a>
+</summary>
+    <div>
+    
+<a class="toc__page " href="/0.11/docs/tools/skill/" aria-label="Claude Skill">
+   Claude Skill
+</a>
+
+  
+    
+<a class="toc__page " href="/0.11/docs/tools/check/" aria-label="Command line">
+   Command line
+</a>
+
+  
+    
+<a class="toc__page " href="/0.11/docs/tools/vscode/" aria-label="VSCode extension">
+   VSCode extension
+</a>
+
+  
+</div>
+  </details>
+  
+    
+<a class="toc__page " href="/0.11/docs/from-jinjax/" aria-label="Migrating from JinjaX to Jx">
+   Migrating from JinjaX to Jx
+</a>
+
+  
+
+</div>
+	</div>
+</aside>
+      <div class="page">
+        <nav class="page__nav">
+  <button class="menu-trigger" popovertarget="sidebar-popover">Menu</button>
+  <button class="toc-trigger" popovertarget="pagetoc-popover">On this page</button>
+  
+</nav>
+        <aside class="banner banner--warning">
+	<div class="wrapper">
+		<div>
+			This is not the latest version of the documentation. <a href="/"><strong>Click here to go to latest</strong>.</a>
+		</div>
+	</div>
+</aside>
+        <div class="page__wrapper">
+    <div class="page__content">
+      <h1>jx.Attrs class</h1>
+      <h2 id="class-attrs"><code class="autodoc-symbol autodoc-symbol-class">class</code> <code class="autodoc-name autodoc-name-class">Attrs</code></h2>
+<div class="autodoc-short-description">
+<p>Contains all the HTML attributes/properties (a property is an
+attribute without a value) passed to a component but that weren't
+in the declared attributes list.</p>
+</div>
+<div class="highlight lang-python"><pre><code><span class="n">Attrs</span><span class="p">(</span>
+    <span class="n">attrs</span><span class="p">:</span> <span class="s1">'dict[str, t.Any | LazyString]'</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span>
+</code></pre></div>
+<div class="autodoc-long-description">
+<p>For HTML classes you can use the name &quot;classes&quot; (instead of &quot;class&quot;)
+if you need to.</p>
+<p><strong>NOTE</strong>: The string values passed to this class, are not cast to <code>str</code> until
+the string representation is actually needed, for example when
+<code>attrs.render()</code> is invoked.</p>
+</div>
+<div class="autodoc-properties">
+<h3><code class="autodoc-symbol autodoc-symbol-attr">attr</code> <code class="autodoc-name autodoc-name-attr">as_dict</code> <code class="autodoc-label autodoc-label-property">property</code></h3>
+<div class="autodoc-short-description">
+<p>An ordered dict of all the attributes and properties, both
+sorted by name before join.</p>
+</div>
+<div class="autodoc-examples">
+<p><strong>Example:</strong></p>
+<div class="">
+<div class="highlight lang-python"><pre><code><span class="n">attrs</span> <span class="o">=</span> <span class="n">Attrs</span><span class="p">({</span>
+<span class="s2">"class"</span><span class="p">:</span> <span class="s2">"lorem ipsum"</span><span class="p">,</span>
+<span class="s2">"data_test"</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span>
+<span class="s2">"hidden"</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span>
+<span class="s2">"aria_label"</span><span class="p">:</span> <span class="s2">"hello"</span><span class="p">,</span>
+<span class="s2">"id"</span><span class="p">:</span> <span class="s2">"world"</span><span class="p">,</span>
+<span class="p">})</span>
+<span class="n">attrs</span><span class="o">.</span><span class="n">as_dict</span>
+<span class="p">{</span>
+    <span class="s2">"aria_label"</span><span class="p">:</span> <span class="s2">"hello"</span><span class="p">,</span>
+    <span class="s2">"class"</span><span class="p">:</span> <span class="s2">"lorem ipsum"</span><span class="p">,</span>
+    <span class="s2">"id"</span><span class="p">:</span> <span class="s2">"world"</span><span class="p">,</span>
+    <span class="s2">"data_test"</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span>
+    <span class="s2">"hidden"</span><span class="p">:</span> <span class="kc">True</span>
+<span class="p">}</span>
+</code></pre></div>
+</div>
+</div>
+<h3><code class="autodoc-symbol autodoc-symbol-attr">attr</code> <code class="autodoc-name autodoc-name-attr">classes</code> <code class="autodoc-label autodoc-label-property">property</code></h3>
+<div class="autodoc-short-description">
+<p>All the HTML classes separated by a space.</p>
+</div>
+<div class="autodoc-examples">
+<p><strong>Example:</strong></p>
+<div class="">
+<div class="highlight lang-python"><pre><code><span class="n">attrs</span> <span class="o">=</span> <span class="n">Attrs</span><span class="p">({</span><span class="s2">"class"</span><span class="p">:</span> <span class="s2">"italic bold bg-blue wide abcde"</span><span class="p">})</span>
+<span class="n">attrs</span><span class="o">.</span><span class="n">set</span><span class="p">(</span><span class="n">class</span><span class="o">=</span><span class="s2">"bold text-white"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">attrs</span><span class="o">.</span><span class="n">classes</span><span class="p">)</span>
+<span class="n">italic</span> <span class="n">bold</span> <span class="n">bg</span><span class="o">-</span><span class="n">blue</span> <span class="n">wide</span> <span class="n">abcde</span> <span class="n">text</span><span class="o">-</span><span class="n">white</span>
+</code></pre></div>
+</div>
+</div>
+</div>
+<div class="autodoc-methods">
+<h3><code class="autodoc-symbol autodoc-symbol-function">function</code> <code class="autodoc-name autodoc-name-function">add_class</code></h3>
+<div class="autodoc-short-description">
+<p>Adds one or more classes to the end of the list of classes,
+if not already present.</p>
+</div>
+<div class="highlight lang-python"><pre><code><span class="n">add_class</span><span class="p">(</span>
+    <span class="o">*</span><span class="n">values</span><span class="p">:</span> <span class="nb">str</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span>
+</code></pre></div>
+<div class="autodoc-table autodoc-arguments">
+<div class="table-container"><table>
+<thead>
+<tr>
+  <th>Argument</th>
+  <th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><code>values</code></td>
+  <td>One or more class names to add, separated by spaces.</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<div class="autodoc-examples">
+<p><strong>Example:</strong></p>
+<div class="">
+<div class="highlight lang-python"><pre><code><span class="n">attrs</span> <span class="o">=</span> <span class="n">Attrs</span><span class="p">({</span><span class="s2">"class"</span><span class="p">:</span> <span class="s2">"a b c"</span><span class="p">})</span>
+<span class="n">attrs</span><span class="o">.</span><span class="n">add_class</span><span class="p">(</span><span class="s2">"c d"</span><span class="p">)</span>
+<span class="n">attrs</span><span class="o">.</span><span class="n">as_dict</span>
+<span class="p">{</span><span class="s2">"class"</span><span class="p">:</span> <span class="s2">"a b c d"</span><span class="p">}</span>
+</code></pre></div>
+</div>
+</div>
+<h3><code class="autodoc-symbol autodoc-symbol-function">function</code> <code class="autodoc-name autodoc-name-function">get</code></h3>
+<div class="autodoc-short-description">
+<p>Returns the value of the attribute or property,
+or the default value if it doesn't exist.</p>
+</div>
+<div class="highlight lang-python"><pre><code><span class="n">get</span><span class="p">(</span>
+    <span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+    <span class="n">default</span><span class="p">:</span> <span class="n">Any</span> <span class="o">=</span> <span class="kc">None</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Any</span>
+</code></pre></div>
+<div class="autodoc-table autodoc-arguments">
+<div class="table-container"><table>
+<thead>
+<tr>
+  <th>Argument</th>
+  <th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><code>name</code></td>
+  <td>The name of the attribute or property to get.</td>
+</tr>
+<tr>
+  <td><code>default</code></td>
+  <td>The default value to return if the attribute or property doesn't exist.</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<div class="autodoc-examples">
+<p><strong>Example:</strong></p>
+<div class="">
+<div class="highlight lang-python"><pre><code><span class="n">attrs</span> <span class="o">=</span> <span class="n">Attrs</span><span class="p">({</span><span class="s2">"lorem"</span><span class="p">:</span> <span class="s2">"ipsum"</span><span class="p">,</span> <span class="s2">"hidden"</span><span class="p">:</span> <span class="kc">True</span><span class="p">})</span>
+
+<span class="n">attrs</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"lorem"</span><span class="p">,</span> <span class="n">default</span><span class="o">=</span><span class="s2">"bar"</span><span class="p">)</span>
+<span class="s1">'ipsum'</span>
+
+<span class="n">attrs</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"foo"</span><span class="p">)</span>
+<span class="kc">None</span>
+
+<span class="n">attrs</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"foo"</span><span class="p">,</span> <span class="n">default</span><span class="o">=</span><span class="s2">"bar"</span><span class="p">)</span>
+<span class="s1">'bar'</span>
+
+<span class="n">attrs</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"hidden"</span><span class="p">)</span>
+<span class="kc">True</span>
+</code></pre></div>
+</div>
+</div>
+<h3><code class="autodoc-symbol autodoc-symbol-function">function</code> <code class="autodoc-name autodoc-name-function">prepend_class</code></h3>
+<div class="autodoc-short-description">
+<p>Adds one or more classes to the beginning of the list of classes,
+if not already present.</p>
+</div>
+<div class="highlight lang-python"><pre><code><span class="n">prepend_class</span><span class="p">(</span>
+    <span class="o">*</span><span class="n">values</span><span class="p">:</span> <span class="nb">str</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span>
+</code></pre></div>
+<div class="autodoc-table autodoc-arguments">
+<div class="table-container"><table>
+<thead>
+<tr>
+  <th>Argument</th>
+  <th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><code>values</code></td>
+  <td>One or more class names to add, separated by spaces.</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<div class="autodoc-examples">
+<p><strong>Example:</strong></p>
+<div class="">
+<div class="highlight lang-python"><pre><code><span class="n">attrs</span> <span class="o">=</span> <span class="n">Attrs</span><span class="p">({</span><span class="s2">"class"</span><span class="p">:</span> <span class="s2">"a b c"</span><span class="p">})</span>
+<span class="n">attrs</span><span class="o">.</span><span class="n">prepend_class</span><span class="p">(</span><span class="s2">"c d |"</span><span class="p">)</span>
+<span class="n">attrs</span><span class="o">.</span><span class="n">as_dict</span>
+<span class="p">{</span><span class="s2">"class"</span><span class="p">:</span> <span class="s2">"d | a b c"</span><span class="p">}</span>
+</code></pre></div>
+</div>
+</div>
+<h3><code class="autodoc-symbol autodoc-symbol-function">function</code> <code class="autodoc-name autodoc-name-function">remove_class</code></h3>
+<div class="autodoc-short-description">
+<p>Removes one or more classes from the list of classes.</p>
+</div>
+<div class="highlight lang-python"><pre><code><span class="n">remove_class</span><span class="p">(</span>
+    <span class="o">*</span><span class="n">names</span><span class="p">:</span> <span class="nb">str</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span>
+</code></pre></div>
+<div class="autodoc-examples">
+<p><strong>Example:</strong></p>
+<div class="">
+<div class="highlight lang-python"><pre><code><span class="n">attrs</span> <span class="o">=</span> <span class="n">Attrs</span><span class="p">({</span><span class="s2">"class"</span><span class="p">:</span> <span class="s2">"a b c"</span><span class="p">})</span>
+<span class="n">attrs</span><span class="o">.</span><span class="n">remove_class</span><span class="p">(</span><span class="s2">"c"</span><span class="p">,</span> <span class="s2">"d"</span><span class="p">)</span>
+<span class="n">attrs</span><span class="o">.</span><span class="n">as_dict</span>
+<span class="p">{</span><span class="s2">"class"</span><span class="p">:</span> <span class="s2">"a b"</span><span class="p">}</span>
+</code></pre></div>
+</div>
+</div>
+<h3><code class="autodoc-symbol autodoc-symbol-function">function</code> <code class="autodoc-name autodoc-name-function">render</code></h3>
+<div class="autodoc-short-description">
+<p>Renders the attributes and properties as a string.</p>
+</div>
+<div class="highlight lang-python"><pre><code><span class="n">render</span><span class="p">(</span>
+    <span class="o">**</span><span class="n">kw</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span>
+</code></pre></div>
+<div class="autodoc-long-description">
+<p>Any arguments you use with this function are merged with the existing
+attributes/properties by the same rules as the <code>Attrs.set()</code> function:</p>
+<ul depth="2">
+<li>Pass a name and a value to set an attribute (e.g. <code>type=&quot;text&quot;</code>)</li>
+<li>Use <code>True</code> as a value to set a property (e.g. <code>disabled</code>)</li>
+<li>Use <code>False</code> to remove an attribute or property</li>
+<li>If the attribute is &quot;class&quot;, the new classes are appended to
+the old ones (if not repeated) instead of replacing them.</li>
+<li>The underscores in the names will be translated automatically to dashes,
+so <code>aria_selected</code> becomes the attribute <code>aria-selected</code>.</li>
+</ul>
+<p>To provide consistent output, the attributes and properties
+are sorted by name and rendered like this:
+<code>&lt;sorted attributes&gt; + &lt;sorted properties&gt;</code>.</p>
+<p>Values are HTML-escaped, unless they are markup objects (those with an
+<code>__html__</code> method, e.g. the result of Jinja's <code>|safe</code>), which are used
+as-is.</p>
+</div>
+<div class="autodoc-examples">
+<p><strong>Example:</strong></p>
+<div class="">
+<div class="highlight lang-python"><pre><code><span class="n">attrs</span> <span class="o">=</span> <span class="n">Attrs</span><span class="p">({</span><span class="s2">"class"</span><span class="p">:</span> <span class="s2">"ipsum"</span><span class="p">,</span> <span class="s2">"data_good"</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span> <span class="s2">"width"</span><span class="p">:</span> <span class="mi">42</span><span class="p">})</span>
+
+<span class="n">attrs</span><span class="o">.</span><span class="n">render</span><span class="p">()</span>
+<span class="s1">'class="ipsum" width="42" data-good'</span>
+
+<span class="n">attrs</span><span class="o">.</span><span class="n">render</span><span class="p">(</span><span class="n">class</span><span class="o">=</span><span class="s2">"abc"</span><span class="p">,</span> <span class="n">data_good</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">tabindex</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+<span class="s1">'class="abc ipsum" width="42" tabindex="0"'</span>  <span class="c1"># render classes come first</span>
+</code></pre></div>
+</div>
+</div>
+<h3><code class="autodoc-symbol autodoc-symbol-function">function</code> <code class="autodoc-name autodoc-name-function">set</code></h3>
+<div class="autodoc-short-description">
+<p>Sets an attribute or property</p>
+</div>
+<div class="highlight lang-python"><pre><code><span class="nb">set</span><span class="p">(</span>
+    <span class="o">**</span><span class="n">kw</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span>
+</code></pre></div>
+<div class="autodoc-long-description">
+<ul depth="2">
+<li>Pass a name and a value to set an attribute (e.g. <code>type=&quot;text&quot;</code>)</li>
+<li>Use <code>True</code> as a value to set a property (e.g. <code>disabled</code>)</li>
+<li>Use <code>False</code> to remove an attribute or property</li>
+<li>If the attribute is &quot;class&quot;, the new classes are appended to
+the old ones (if not repeated) instead of replacing them.</li>
+<li>The underscores in the names will be translated automatically to dashes,
+so <code>aria_selected</code> becomes the attribute <code>aria-selected</code>.</li>
+</ul>
+</div>
+<div class="autodoc-examples">
+<p><strong>Example:</strong></p>
+<div class="">
+<div class="highlight lang-python"><pre><code><span class="n">attrs</span> <span class="o">=</span> <span class="n">Attrs</span><span class="p">({</span><span class="s2">"secret"</span><span class="p">:</span> <span class="s2">"qwertyuiop"</span><span class="p">})</span>
+<span class="n">attrs</span><span class="o">.</span><span class="n">set</span><span class="p">(</span><span class="n">secret</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+<span class="n">attrs</span><span class="o">.</span><span class="n">as_dict</span>
+<span class="p">{}</span>
+
+<span class="n">attrs</span><span class="o">.</span><span class="n">set</span><span class="p">(</span><span class="n">unknown</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">lorem</span><span class="o">=</span><span class="s2">"ipsum"</span><span class="p">,</span> <span class="n">count</span><span class="o">=</span><span class="mi">42</span><span class="p">,</span> <span class="n">data_good</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="n">attrs</span><span class="o">.</span><span class="n">as_dict</span>
+<span class="p">{</span><span class="s2">"count"</span><span class="p">:</span><span class="mi">42</span><span class="p">,</span> <span class="s2">"lorem"</span><span class="p">:</span><span class="s2">"ipsum"</span><span class="p">,</span> <span class="s2">"data_good"</span><span class="p">:</span> <span class="kc">True</span><span class="p">}</span>
+
+<span class="n">attrs</span> <span class="o">=</span> <span class="n">Attrs</span><span class="p">({</span><span class="s2">"class"</span><span class="p">:</span> <span class="s2">"b c a"</span><span class="p">})</span>
+<span class="n">attrs</span><span class="o">.</span><span class="n">set</span><span class="p">(</span><span class="n">class</span><span class="o">=</span><span class="s2">"c b f d e"</span><span class="p">)</span>
+<span class="n">attrs</span><span class="o">.</span><span class="n">as_dict</span>
+<span class="p">{</span><span class="s2">"class"</span><span class="p">:</span> <span class="s2">"b c a f d e"</span><span class="p">}</span>
+</code></pre></div>
+</div>
+</div>
+<h3><code class="autodoc-symbol autodoc-symbol-function">function</code> <code class="autodoc-name autodoc-name-function">setdefault</code></h3>
+<div class="autodoc-short-description">
+<p>Adds an attribute, but only if it's not already present.</p>
+</div>
+<div class="highlight lang-python"><pre><code><span class="n">setdefault</span><span class="p">(</span>
+    <span class="o">**</span><span class="n">kw</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span>
+</code></pre></div>
+<div class="autodoc-long-description">
+<p>The underscores in the names will be translated automatically to dashes,
+so <code>aria_selected</code> becomes the attribute <code>aria-selected</code>.</p>
+</div>
+<div class="autodoc-examples">
+<p><strong>Example:</strong></p>
+<div class="">
+<div class="highlight lang-python"><pre><code><span class="n">attrs</span> <span class="o">=</span> <span class="n">Attrs</span><span class="p">({</span><span class="s2">"lorem"</span><span class="p">:</span> <span class="s2">"ipsum"</span><span class="p">})</span>
+<span class="n">attrs</span><span class="o">.</span><span class="n">setdefault</span><span class="p">(</span><span class="n">tabindex</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">lorem</span><span class="o">=</span><span class="s2">"meh"</span><span class="p">)</span>
+<span class="n">attrs</span><span class="o">.</span><span class="n">as_dict</span>
+<span class="c1"># "tabindex" changed but "lorem" didn't</span>
+<span class="p">{</span><span class="s2">"lorem"</span><span class="p">:</span> <span class="s2">"ipsum"</span><span class="p">,</span> <span class="n">tabindex</span><span class="p">:</span> <span class="mi">0</span><span class="p">}</span>
+</code></pre></div>
+</div>
+</div>
+</div>
+
+      <nav class="page__pager">
+  <a href="/0.11/docs/api/catalog/" aria-label="Catalog class" class="prev">
+    <dl>
+      <dt>Previous</dt>
+      <dd>Catalog class</dd>
+    </dl>
+  </a>
+  <a href="/0.11/docs/recipes/layouts/" aria-label="Layout Components" class="next">
+    <dl>
+      <dt>Next</dt>
+      <dd>Layout Components</dd>
+    </dl>
+  </a>
+</nav>
+    </div>
+    <nav class="page__toc" id="pagetoc-popover" popover="auto">
+<a class="top-link" href="#">Back to top</a>
+<h4><a href="#">On this page</a></h4>
+
+	<ul>
+	<li class="level--2"><a href="#class-attrs">class Attrs</a></li>
+	
+	</ul>
+
+</nav>
+  </div>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    window.strings = {
+      COPY: "Copy",
+      COPIED: "Copied",
+      NO_RESULTS_FOUND: "No results found",
+    };
+  </script>
+</body>
+</html>

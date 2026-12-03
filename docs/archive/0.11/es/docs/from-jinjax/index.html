@@ -1,0 +1,844 @@
+<!DOCTYPE html>
+<html lang="es" class="cs-dark">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>Migra de JinjaX a Jx | Jx</title>
+
+<meta content="ie=edge" http-equiv="x-ua-compatible" />
+<meta name="handheldfriendly" content="true" />
+<meta name="viewport" content="initial-scale=1, width=device-width" />
+
+<script src="/0.11/assets/js/color-scheme.js?v=68e9502f"></script>
+<link rel="stylesheet" href="/0.11/assets/css/base.css?v=69837973" />
+<link rel="stylesheet" href="/0.11/assets/css/layout.css?v=69f0cd39" />
+<link rel="stylesheet" href="/0.11/assets/css/custom.css?v=6b1192da" />
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Migra de JinjaX a Jx",
+  "description": "Python server-side components",
+  "url": "https://jx.scaletti.dev/0.11/es/0.11/es/docs/from-jinjax/",
+  "image": "https://jx.scaletti.dev/0.11/es/assets/images/opengraph.png",
+  "datePublished": "2026-12-03",
+}
+</script>
+
+<link rel="canonical" href="https://jx.scaletti.dev/0.11/es/0.11/es/docs/from-jinjax/" />
+<link rel="icon" href="/0.11/assets/images/favicon.svg" />
+<link rel="apple-touch-icon" href="/0.11/assets/images/apple-touch-icon.png?v=69174938" />
+<link rel="sitemap" href="https://jx.scaletti.dev/0.11/es/sitemap.xml" type="application/xml" title="Sitemap">
+<meta name="description" content="Python server-side components" />
+
+<meta property="og:site_name" content="Jx" />
+<meta property="og:title" content="Migra de JinjaX a Jx" />
+<meta property="og:description" content="Python server-side components" />
+<meta property="og:image" content="https://jx.scaletti.dev/0.11/es/assets/images/opengraph.png" />
+<meta property="og:url" content="https://jx.scaletti.dev/0.11/es/0.11/es/docs/from-jinjax/" />
+<meta property="og:type" content="website" />
+
+<meta name="twitter:title" content="Migra de JinjaX a Jx" />
+<meta name="twitter:description" content="Python server-side components" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:image" content="https://jx.scaletti.dev/0.11/es/assets/images/opengraph.png" />
+<meta name="twitter:image:alt" content="Jx" />
+
+<script type="module" src="/0.11/assets/js/turbo.min.js?v=692bc3e0"></script>
+<script type="module" src="/0.11/assets/js/script.js?v=id-59fc58e5e1f14edba8091d135fb22325"></script>
+<script src="/0.11/assets/js/lunr.min.js"></script>
+<script src="/0.11/assets/js/lunr.es.min.js"></script>
+<script defer data-domain="jx.scaletti.dev" src="https://watcher.scaletti.dev/js/script.hash.outbound-links.js"></script>
+<script>window.plausible = window.plausible || function() { (window.plausible.q = window.plausible.q || []).push(arguments) }</script>
+</head>
+
+<body class="page-0.11-es-from-jinjax has-sidebar">
+  <div class="layout">
+    <header class="header">
+	<nav class="wrapper">
+		<a class="header__brand" href="/" aria-label="Jx">
+			<img src="/0.11/assets/images/logo-jx.svg?v=69174a8f" alt="Jx" />
+		</a>
+		<div class="header__links">
+			<a href="/0.11/es/docs/">
+				<span>Documentación</span>
+			</a>
+			<a href="https://github.com/jpsca/jx/" target="_blank" rel="noopener">
+				<svg fill="currentColor" viewBox="0 0 16 16" width="16" height="16" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <path d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"></path>
+</svg>
+				<span>Código</span>
+			</a>
+			<a href="https://discord.gg/aWVP3F4abD" target="_blank" rel="noopener">
+				<svg fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg" xml:space="preserve" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"></path><path d="M8 12a1 1 0 1 0 2 0a1 1 0 0 0 -2 0"></path><path d="M14 12a1 1 0 1 0 2 0a1 1 0 0 0 -2 0"></path><path d="M15.5 17c0 1 1.5 3 2 3c1.5 0 2.833 -1.667 3.5 -3c.667 -1.667 .5 -5.833 -1.5 -11.5c-1.457 -1.015 -3 -1.34 -4.5 -1.5l-.972 1.923a11.913 11.913 0 0 0 -4.053 0l-.975 -1.923c-1.5 .16 -3.043 .485 -4.5 1.5c-2 5.667 -2.167 9.833 -1.5 11.5c.667 1.333 2 3 3.5 3c.5 0 2 -2 2 -3"></path><path d="M7 16.5c3.5 1 6.5 1 10 0"></path>
+</svg>
+				<span>Ayuda</span>
+			</a>
+		</div>
+
+		
+		<div class="language variant-popover">
+	<button type="button" tabindex="0">
+		<svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" width="24" height="24" viewBox="0 0 24 24"><path d="m12.87 15.07-2.54-2.51.03-.03A17.52 17.52 0 0 0 14.07 6H17V4h-7V2H8v2H1v2h11.17C11.5 7.92 10.44 9.75 9 11.35 8.07 10.32 7.3 9.19 6.69 8h-2c.73 1.63 1.73 3.17 2.98 4.56l-5.09 5.02L4 19l5-5 3.11 3.11.76-2.04M18.5 10h-2L12 22h2l1.12-3h4.75L21 22h2l-4.5-12m-2.62 7 1.62-4.33L19.12 17h-3.24Z"></path></svg>
+	</button>
+	<div class="popover" role="menu">
+		<div>
+			<a href="/"  tabindex="0">English</a>
+			<a href="/es/" class="selected" tabindex="0">Español</a>
+			
+		</div>
+	</div>
+</div>
+		<a class="header__search" href="/0.11/es/search/">
+			<svg width="24" height="24" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+				<path stroke-linecap="round" stroke-linejoin="round" d="m21 21-5.197-5.197m0 0A7.5 7.5 0 1 0 5.196 5.196a7.5 7.5 0 0 0 10.607 10.607Z" />
+			</svg>
+		</a>
+		<div class="color-scheme" aria-label="Selector de esquema de color">
+  <button type="button" class="system" title="Cambia al modo oscuro" data-next="dark">
+    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+      <path d="M3.9 12c0-1.71 1.39-3.1 3.1-3.1h4V7H7a5 5 0 0 0-5 5 5 5 0 0 0 5 5h4v-1.9H7c-1.71 0-3.1-1.39-3.1-3.1M8 13h8v-2H8zm9-6h-4v1.9h4c1.71 0 3.1 1.39 3.1 3.1s-1.39 3.1-3.1 3.1h-4V17h4a5 5 0 0 0 5-5 5 5 0 0 0-5-5"></path>
+    </svg>
+  </button>
+  <button type="button" class="dark" title="Cambia al modo claro" data-next="light">
+    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+      <path fill-rule="evenodd" d="M9.528 1.718a.75.75 0 01.162.819A8.97 8.97 0 009 6a9 9 0 009 9 8.97 8.97 0 003.463-.69.75.75 0 01.981.98 10.503 10.503 0 01-9.694 6.46c-5.799 0-10.5-4.701-10.5-10.5 0-4.368 2.667-8.112 6.46-9.694a.75.75 0 01.818.162z" clip-rule="evenodd"></path>
+    </svg>
+  </button>
+  <button type="button" class="light" title="Cambia a la preferencia del sistema" data-next="system">
+    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+      <path d="M12 2.25a.75.75 0 01.75.75v2.25a.75.75 0 01-1.5 0V3a.75.75 0 01.75-.75zM7.5 12a4.5 4.5 0 119 0 4.5 4.5 0 01-9 0zM18.894 6.166a.75.75 0 00-1.06-1.06l-1.591 1.59a.75.75 0 101.06 1.061l1.591-1.59zM21.75 12a.75.75 0 01-.75.75h-2.25a.75.75 0 010-1.5H21a.75.75 0 01.75.75zM17.834 18.894a.75.75 0 001.06-1.06l-1.59-1.591a.75.75 0 10-1.061 1.06l1.59 1.591zM12 18a.75.75 0 01.75.75V21a.75.75 0 01-1.5 0v-2.25A.75.75 0 0112 18zM7.758 17.303a.75.75 0 00-1.061-1.06l-1.591 1.59a.75.75 0 001.06 1.061l1.591-1.59zM6 12a.75.75 0 01-.75.75H3a.75.75 0 010-1.5h2.25A.75.75 0 016 12zM6.697 7.757a.75.75 0 001.06-1.06l-1.59-1.591a.75.75 0 00-1.061 1.06l1.59 1.591z"></path>
+    </svg>
+  </button>
+</div>
+	</nav>
+</header>
+
+    <main class="main">
+      <aside class="sidebar" id="sidebar-popover" popover="auto">
+	<div data-preserve-scroll>
+		<div class="sidebar__variants">
+			
+			<div class="language variant-popover">
+	<button type="button" tabindex="0">
+		<svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" width="24" height="24" viewBox="0 0 24 24"><path d="m12.87 15.07-2.54-2.51.03-.03A17.52 17.52 0 0 0 14.07 6H17V4h-7V2H8v2H1v2h11.17C11.5 7.92 10.44 9.75 9 11.35 8.07 10.32 7.3 9.19 6.69 8h-2c.73 1.63 1.73 3.17 2.98 4.56l-5.09 5.02L4 19l5-5 3.11 3.11.76-2.04M18.5 10h-2L12 22h2l1.12-3h4.75L21 22h2l-4.5-12m-2.62 7 1.62-4.33L19.12 17h-3.24Z"></path></svg>
+	</button>
+	<div class="popover" role="menu">
+		<div>
+			<a href="/"  tabindex="0">English</a>
+			<a href="/es/" class="selected" tabindex="0">Español</a>
+			
+		</div>
+	</div>
+</div>
+			<div class="color-scheme" aria-label="Selector de esquema de color">
+  <button type="button" class="system" title="Cambia al modo oscuro" data-next="dark">
+    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+      <path d="M3.9 12c0-1.71 1.39-3.1 3.1-3.1h4V7H7a5 5 0 0 0-5 5 5 5 0 0 0 5 5h4v-1.9H7c-1.71 0-3.1-1.39-3.1-3.1M8 13h8v-2H8zm9-6h-4v1.9h4c1.71 0 3.1 1.39 3.1 3.1s-1.39 3.1-3.1 3.1h-4V17h4a5 5 0 0 0 5-5 5 5 0 0 0-5-5"></path>
+    </svg>
+  </button>
+  <button type="button" class="dark" title="Cambia al modo claro" data-next="light">
+    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+      <path fill-rule="evenodd" d="M9.528 1.718a.75.75 0 01.162.819A8.97 8.97 0 009 6a9 9 0 009 9 8.97 8.97 0 003.463-.69.75.75 0 01.981.98 10.503 10.503 0 01-9.694 6.46c-5.799 0-10.5-4.701-10.5-10.5 0-4.368 2.667-8.112 6.46-9.694a.75.75 0 01.818.162z" clip-rule="evenodd"></path>
+    </svg>
+  </button>
+  <button type="button" class="light" title="Cambia a la preferencia del sistema" data-next="system">
+    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+      <path d="M12 2.25a.75.75 0 01.75.75v2.25a.75.75 0 01-1.5 0V3a.75.75 0 01.75-.75zM7.5 12a4.5 4.5 0 119 0 4.5 4.5 0 01-9 0zM18.894 6.166a.75.75 0 00-1.06-1.06l-1.591 1.59a.75.75 0 101.06 1.061l1.591-1.59zM21.75 12a.75.75 0 01-.75.75h-2.25a.75.75 0 010-1.5H21a.75.75 0 01.75.75zM17.834 18.894a.75.75 0 001.06-1.06l-1.59-1.591a.75.75 0 10-1.061 1.06l1.59 1.591zM12 18a.75.75 0 01.75.75V21a.75.75 0 01-1.5 0v-2.25A.75.75 0 0112 18zM7.758 17.303a.75.75 0 00-1.061-1.06l-1.591 1.59a.75.75 0 001.06 1.061l1.591-1.59zM6 12a.75.75 0 01-.75.75H3a.75.75 0 010-1.5h2.25A.75.75 0 016 12zM6.697 7.757a.75.75 0 001.06-1.06l-1.59-1.591a.75.75 0 00-1.061 1.06l1.59 1.591z"></path>
+    </svg>
+  </button>
+</div>
+		</div>
+		<form class="search" action="/0.11/es/search/" method="get">
+			<input type="search" placeholder="Search docs…" class="search-box" name="q" />
+			<button type="submit" aria-label="Search">
+			<svg fill="none" height="24" viewBox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg">
+				<path
+				d="m16.1909 17.8535c-1.8921 1.4686-4.2727 2.161-6.65733 1.9363-2.38461-.2248-4.59395-1.3499-6.17829-3.1462-1.58433-1.7963-2.424578-4.1289-2.3497-6.5229.07489-2.39402 1.05927-4.66953 2.75277-6.36333 1.6938-1.6935 3.9693-2.67788 6.36335-2.75276 2.394-.074885 4.7266.76536 6.5229 2.3497 1.7963 1.58433 2.9214 3.79367 3.1461 6.17828.2248 2.38461-.4676 4.76531-1.9362 6.65731l4.7709 4.7709c.1549.1439.2682.3269.3278.5297.0597.2029.0635.4181.0111.6229-.0523.2048-.159.3918-.3087.5411s-.3369.2555-.5419.3073c-.2046.0524-.4195.0488-.6222-.0106s-.3857-.1723-.5297-.3268zm1.2869-7.4388c.014-.93601-.1583-1.86541-.5069-2.73418-.3485-.86877-.8663-1.65956-1.5232-2.32638-.657-.66681-1.44-1.19634-2.3034-1.55778-.8635-.36144-1.7902-.54758-2.7263-.54758-.93608 0-1.86281.18614-2.72629.54758-.86347.36144-1.64646.89097-2.30341 1.55778-.65695.66682-1.17475 1.45761-1.52327 2.32638-.34853.86877-.52083 1.79817-.50687 2.73418.02765 1.8541.78361 3.623 2.10458 4.9244 1.32096 1.3014 3.10089 2.0309 4.95526 2.0309 1.8543 0 3.6343-.7295 4.9552-2.0309 1.321-1.3014 2.077-3.0703 2.1046-4.9244z"
+				fill="currentColor"
+				></path>
+			</svg>
+			</button>
+		</form>
+		<div class="toc">
+  
+    
+<a class="toc__page " href="/0.11/es/docs/quickstart/" aria-label="Inicio rápido">
+   Inicio rápido
+</a>
+
+  
+    
+<a class="toc__page " href="/0.11/es/docs/catalog/" aria-label="Catálogo">
+   Catálogo
+</a>
+
+  
+    
+<a class="toc__page " href="/0.11/es/docs/components/" aria-label="Componentes">
+   Componentes
+</a>
+
+  
+    
+<a class="toc__page " href="/0.11/es/docs/attrs/" aria-label="Attrs">
+   Attrs
+</a>
+
+  
+    
+<a class="toc__page " href="/0.11/es/docs/assets/" aria-label="Assets">
+   Assets
+</a>
+
+  <details class="toc__section" open>
+    <summary>
+<a class="toc__page " aria-label="API">
+   API
+</a>
+</summary>
+    <div>
+    
+<a class="toc__page " href="/0.11/es/docs/api/catalog/" aria-label="Clase jx.Catalog">
+   Clase jx.Catalog
+</a>
+
+  
+    
+<a class="toc__page " href="/0.11/es/docs/api/attrs/" aria-label="Clase jx.Attrs">
+   Clase jx.Attrs
+</a>
+
+  
+</div>
+  </details>
+  <details class="toc__section" open>
+    <summary>
+<a class="toc__page " aria-label="Recetas">
+   Recetas
+</a>
+</summary>
+    <div>
+    
+<a class="toc__page " href="/0.11/es/docs/recipes/layouts/" aria-label="Componentes de layout">
+   Componentes de layout
+</a>
+
+  
+    
+<a class="toc__page " href="/0.11/es/docs/recipes/icons/" aria-label="Iconos SVG">
+   Iconos SVG
+</a>
+
+  
+</div>
+  </details>
+  <details class="toc__section" open>
+    <summary>
+<a class="toc__page " aria-label="Trabajando con">
+   Trabajando con
+</a>
+</summary>
+    <div>
+    
+<a class="toc__page " href="/0.11/es/docs/working/flask/" aria-label="Trabaja con Flask">
+   Trabaja con Flask
+</a>
+
+  
+    
+<a class="toc__page " href="/0.11/es/docs/working/django/" aria-label="Trabaja con Django">
+   Trabaja con Django
+</a>
+
+  
+    
+<a class="toc__page " href="/0.11/es/docs/working/fastapi/" aria-label="Trabaja con FastAPI">
+   Trabaja con FastAPI
+</a>
+
+  
+    
+<a class="toc__page " href="/0.11/es/docs/working/htmx/" aria-label="Trabaja con HTMX">
+   Trabaja con HTMX
+</a>
+
+  
+</div>
+  </details>
+  
+    
+<a class="toc__page " href="/0.11/es/docs/installable/" aria-label="Paquetes instalables">
+  <svg fill="currentColor" width="24" height="24" viewBox="144 144 512 512" xmlns="http://www.w3.org/2000/svg"><path d="m583.15 287.38-179.48-75.57v-.003906c-2.3477-.98438-4.9922-.98438-7.3359.0l-179.48 75.57-.003906.003906c-3.5 1.4766-5.7773 4.9062-5.7773 8.7031v207.82c0 3.8008 2.2773 7.2305 5.7773 8.7109l179.48 75.57h.003906c2.3438.98047 4.9883.98047 7.3359.0l179.48-75.57c3.5-1.4805 5.7773-4.9102 5.7773-8.7109v-207.82c0-3.7969-2.2773-7.2266-5.7773-8.7031zM4e2 361.407l-70.758-29.793 154.19-64.922c.28516-.13672.55859-.28516.82812-.44922l70.875 29.84zm0-130.65 60.043 25.281-153.45 64.617c-.51562.21875-1.0117.48828-1.4766.80078l-60.254-25.371zm-170.04 79.559 160.59 67.613v187.31L229.96 497.63zm179.48 254.93v-187.31l160.59-67.613v187.32z"/></svg> Paquetes instalables
+</a>
+
+  <details class="toc__section" open>
+    <summary>
+<a class="toc__page " aria-label="Herramientas">
+   Herramientas
+</a>
+</summary>
+    <div>
+    
+<a class="toc__page " href="/0.11/es/docs/tools/skill/" aria-label="Skill de Claude">
+   Skill de Claude
+</a>
+
+  
+    
+<a class="toc__page " href="/0.11/es/docs/tools/check/" aria-label="Línea de comandos">
+   Línea de comandos
+</a>
+
+  
+    
+<a class="toc__page " href="/0.11/es/docs/tools/vscode/" aria-label="Extensión de VSCode">
+   Extensión de VSCode
+</a>
+
+  
+</div>
+  </details>
+  
+    
+<a class="toc__page toc__page--selected" href="/0.11/es/docs/from-jinjax/" aria-label="Migra de JinjaX a Jx">
+   Migra de JinjaX a Jx
+</a>
+
+  
+
+</div>
+	</div>
+</aside>
+      <div class="page">
+        <nav class="page__nav">
+  <button class="menu-trigger" popovertarget="sidebar-popover">Menú</button>
+  <button class="toc-trigger" popovertarget="pagetoc-popover">En esta página</button>
+  
+</nav>
+        <aside class="banner banner--warning">
+	<div class="wrapper">
+		<div>
+			Esta no es la última versión de la documentación. <a href="/"><strong>Haz clic aquí para ir a la última</strong>.</a>
+		</div>
+	</div>
+</aside>
+        <div class="page__wrapper">
+    <div class="page__content">
+      <h1>Migra de JinjaX a Jx</h1>
+      <h2 id="por-qué-jx">¿Por qué Jx?</h2>
+<p>Jx toma todo lo que hizo grande a JinjaX y lo mejora apostando por la explicitud, la simplicidad y patrones familiares. El resultado es código más fácil de escribir, más fácil de entender y más fácil de mantener.</p>
+<p>Dale una oportunidad a Jx; creemos que vas a apreciar la claridad.</p>
+<h2 id="filosofía-lo-explícito-es-mejor-que-lo-implícito">Filosofía: lo explícito es mejor que lo implícito</h2>
+<p>El cambio más grande en Jx es exigir <strong>importaciones explícitas</strong>. Si bien el descubrimiento automático de JinjaX se siente conveniente al principio, las importaciones explícitas brindan beneficios sustanciales que se vuelven invaluables a medida que tu proyecto crece.</p>
+<h2 id="diferencias-clave">Diferencias clave</h2>
+<h3 id="1-importaciones-explícitas-de-componentes">1. Importaciones explícitas de componentes</h3>
+<p><strong>JinjaX:</strong></p>
+<div class="highlight lang-html+jinja"><pre><code><span class="c">{#def products #}</span>
+<span class="p">&lt;</span><span class="nt">Layout</span> <span class="na">title</span><span class="o">=</span><span class="s">"Products"</span><span class="p">&gt;</span>
+  <span class="p">&lt;</span><span class="nt">Common.UI.Card</span><span class="p">&gt;</span>
+    <span class="cp">{%</span> <span class="k">for</span> <span class="nv">product</span> <span class="k">in</span> <span class="nv">products</span> <span class="cp">%}</span>
+      <span class="p">&lt;</span><span class="nt">Common.UI.ProductCard</span> <span class="na">product</span><span class="o">=</span><span class="cp">{{</span> <span class="nv">product</span> <span class="cp">}}</span> <span class="s">/</span><span class="p">&gt;</span>
+    <span class="cp">{%</span> <span class="k">endfor</span> <span class="cp">%}</span>
+  <span class="p">&lt;/</span><span class="nt">Common.UI.Card</span><span class="p">&gt;</span>
+<span class="p">&lt;/</span><span class="nt">Layout</span><span class="p">&gt;</span>
+</code></pre></div>
+<p><strong>Jx:</strong></p>
+<div class="highlight lang-html+jinja"><pre><code><span class="c">{#import "layout.jx" as Layout #}</span>
+<span class="c">{#import "common/ui/card.jx" as Card #}</span>
+<span class="c">{#import "common/ui/product-card.jx" as ProductCard #}</span>
+<span class="c">{#def products #}</span>
+
+<span class="p">&lt;</span><span class="nt">Layout</span> <span class="na">title</span><span class="o">=</span><span class="s">"Products"</span><span class="p">&gt;</span>
+  <span class="p">&lt;</span><span class="nt">Card</span><span class="p">&gt;</span>
+    <span class="cp">{%</span> <span class="k">for</span> <span class="nv">product</span> <span class="k">in</span> <span class="nv">products</span> <span class="cp">%}</span>
+      <span class="p">&lt;</span><span class="nt">ProductCard</span> <span class="na">product</span><span class="o">=</span><span class="cp">{{</span> <span class="nv">product</span> <span class="cp">}}</span> <span class="s">/</span><span class="p">&gt;</span>
+    <span class="cp">{%</span> <span class="k">endfor</span> <span class="cp">%}</span>
+  <span class="p">&lt;/</span><span class="nt">Card</span><span class="p">&gt;</span>
+<span class="p">&lt;/</span><span class="nt">Layout</span><span class="p">&gt;</span>
+</code></pre></div>
+<p><strong>Por qué esto es mejor:</strong></p>
+<ul depth="0">
+<li><strong>Dependencias claras</strong>: puedes ver de un vistazo qué componentes usa un archivo; no hay que buscar referencias de componentes a lo largo de la plantilla</li>
+<li><strong>Sin contaminación del namespace</strong>: tú controlas los nombres. Un <code>common/forms/inputs/text-input.jx</code> profundamente anidado puede importarse simplemente como <code>TextInput</code></li>
+<li><strong>Mejores mensajes de error</strong>: las importaciones faltantes fallan inmediatamente al cargar, no al renderizar</li>
+<li><strong>Práctica estándar</strong>: sigue el mismo patrón que los módulos de Python, las importaciones de JavaScript y prácticamente cualquier lenguaje moderno</li>
+<li><strong>Mejor soporte del IDE</strong>: tu editor puede autocompletar importaciones, saltar a definiciones y ayudar al refactorizar</li>
+</ul>
+<p><strong>Nota sobre los nombres de archivos:</strong> los archivos de componentes pueden usar cualquier convención de nombres que prefieras (kebab-case, snake_case, PascalCase). Solo el alias de importación (la parte <code>as ComponentName</code>) debe estar en PascalCase para distinguir los componentes de las etiquetas HTML.</p>
+<h4>Importaciones relativas: aún mejor</h4>
+<p>Jx también admite <strong>importaciones relativas</strong>, algo que JinjaX no tiene en absoluto. Esto cambia las reglas del juego para la organización de componentes:</p>
+<div class="highlight lang-html+jinja"><pre><code><span class="c">{# components/user/profile-card.jx #}</span>
+<span class="c">{#import "./avatar.jx" as Avatar #}</span>
+<span class="c">{#import "./bio.jx" as Bio #}</span>
+<span class="c">{#import "../common/card.jx" as Card #}</span>
+
+<span class="p">&lt;</span><span class="nt">Card</span> <span class="na">class</span><span class="o">=</span><span class="s">"profile-card"</span><span class="p">&gt;</span>
+  <span class="p">&lt;</span><span class="nt">Avatar</span> <span class="na">user</span><span class="o">=</span><span class="cp">{{</span> <span class="nv">user</span> <span class="cp">}}</span> <span class="s">/</span><span class="p">&gt;</span>
+  <span class="p">&lt;</span><span class="nt">Bio</span> <span class="na">user</span><span class="o">=</span><span class="cp">{{</span> <span class="nv">user</span> <span class="cp">}}</span> <span class="s">/</span><span class="p">&gt;</span>
+<span class="p">&lt;/</span><span class="nt">Card</span><span class="p">&gt;</span>
+</code></pre></div>
+<p><strong>Por qué las importaciones relativas son potentes:</strong></p>
+<ul depth="0">
+<li><strong>Portabilidad</strong>: mueve una carpeta entera de componentes relacionados y todas las importaciones internas siguen funcionando; no hay que actualizar rutas</li>
+<li><strong>Encapsulación</strong>: los componentes pueden referenciar a sus hermanos sin conocer la estructura global de carpetas</li>
+<li><strong>Relaciones más claras</strong>: <code>./sibling.jx</code> muestra inmediatamente un acoplamiento local; <code>../parent/</code> muestra que estás subiendo un nivel</li>
+<li><strong>Bibliotecas de componentes</strong>: construye paquetes de componentes reutilizables que funcionan independientemente de dónde estén instalados</li>
+<li><strong>Menos frágiles</strong>: refactorizar la estructura general de carpetas no rompe las importaciones dentro de los grupos de componentes</li>
+</ul>
+<p><strong>Ejemplo: un grupo de componentes Modal portable</strong></p>
+<pre><code>components/
+  modal/
+    modal.jx          {#import &quot;./header.jx&quot; as Header #}
+    header.jx         {#import &quot;./close-button.jx&quot; as CloseButton #}
+    body.jx
+    footer.jx
+    close-button.jx</code></pre>
+<p>Mueve la carpeta <code>modal/</code> completa a donde quieras y todas las importaciones internas seguirán funcionando. Con el namespace global de JinjaX, tendrías que actualizar cada referencia.</p>
+<h3 id="2-gestión-de-assets-más-simple">2. Gestión de assets más simple</h3>
+<p><strong>JinjaX:</strong></p>
+<div class="highlight lang-python"><pre><code><span class="c1"># Requires middleware setup</span>
+<span class="n">app</span><span class="o">.</span><span class="n">wsgi_app</span> <span class="o">=</span> <span class="n">catalog</span><span class="o">.</span><span class="n">get_middleware</span><span class="p">(</span>
+    <span class="n">app</span><span class="o">.</span><span class="n">wsgi_app</span><span class="p">,</span>
+    <span class="n">autorefresh</span><span class="o">=</span><span class="n">app</span><span class="o">.</span><span class="n">debug</span><span class="p">,</span>
+<span class="p">)</span>
+</code></pre></div>
+<div class="highlight lang-html+jinja"><pre><code><span class="c">{#css mypage.css #}</span>
+<span class="c">{#js mypage.js #}</span>
+
+<span class="p">&lt;</span><span class="nt">Layout</span> <span class="na">title</span><span class="o">=</span><span class="s">"My Page"</span><span class="p">&gt;</span>
+  <span class="cp">{{</span> <span class="nv">catalog.render_assets</span><span class="o">()</span> <span class="cp">}}</span>
+  ...
+<span class="p">&lt;/</span><span class="nt">Layout</span><span class="p">&gt;</span>
+</code></pre></div>
+<p><strong>Jx:</strong></p>
+<div class="highlight lang-html+jinja"><pre><code><span class="c">{#css mypage.css #}</span>
+<span class="c">{#js mypage.js #}</span>
+
+<span class="p">&lt;</span><span class="nt">Layout</span> <span class="na">title</span><span class="o">=</span><span class="s">"My Page"</span><span class="p">&gt;</span>
+  <span class="cp">{{</span> <span class="nv">assets.render</span><span class="o">()</span> <span class="cp">}}</span>
+  ...
+<span class="p">&lt;/</span><span class="nt">Layout</span><span class="p">&gt;</span>
+</code></pre></div>
+<p><strong>Por qué esto es mejor:</strong></p>
+<ul depth="0">
+<li><strong>No requiere middleware</strong>: las URLs de los assets se renderizan tal cual. Tú las sirves de la forma que tenga sentido para tu aplicación</li>
+<li><strong>API más limpia</strong>: <code>assets.render()</code> en lugar de <code>catalog.render_assets()</code>; el objeto <code>assets</code> es un global natural en el contexto de la plantilla</li>
+<li><strong>Más flexible</strong>: ¿quieres usar Vite? ¿Webpack? ¿Un CDN? Solo referencia las URLs directamente; Jx no las procesa ni las reescribe</li>
+<li><strong>Control granular</strong>: usa <code>assets.collect_css()</code> y <code>assets.collect_js()</code> para tener control total, o <code>assets.render_css()</code> / <code>assets.render_js()</code> para mayor comodidad</li>
+</ul>
+<h3 id="3-mejor-sintaxis-de-slots">3. Mejor sintaxis de slots</h3>
+<p><strong>JinjaX (slots con nombre):</strong></p>
+<div class="highlight lang-html+jinja"><pre><code><span class="c">{# En el padre #}</span>
+<span class="p">&lt;</span><span class="nt">Modal</span><span class="p">&gt;</span>
+  <span class="cp">{%</span> <span class="k">if</span> <span class="nv">_slot</span> <span class="o">==</span> <span class="s2">"header"</span> <span class="cp">%}</span>
+    My Custom Header
+  <span class="cp">{%</span> <span class="k">elif</span> <span class="nv">_slot</span> <span class="o">==</span> <span class="s2">"body"</span> <span class="cp">%}</span>
+    My Body
+  <span class="cp">{%</span> <span class="k">elif</span> <span class="nv">_slot</span> <span class="o">==</span> <span class="s2">"footer"</span> <span class="cp">%}</span>
+    My Footer
+  <span class="cp">{%</span> <span class="k">endif</span> <span class="cp">%}</span>
+<span class="p">&lt;/</span><span class="nt">Modal</span><span class="p">&gt;</span>
+</code></pre></div>
+<p><strong>Jx:</strong></p>
+<div class="highlight lang-html+jinja"><pre><code><span class="c">{# En el padre #}</span>
+<span class="p">&lt;</span><span class="nt">Modal</span><span class="p">&gt;</span>
+  <span class="cp">{%</span> <span class="k">fill</span> <span class="nv">header</span> <span class="cp">%}</span>
+    My Custom Header
+  <span class="cp">{%</span> <span class="k">endfill</span> <span class="cp">%}</span>
+
+  <span class="p">&lt;</span><span class="nt">p</span><span class="p">&gt;</span>My Body<span class="p">&lt;/</span><span class="nt">p</span><span class="p">&gt;</span>
+
+  <span class="cp">{%</span> <span class="k">fill</span> <span class="nv">footer</span> <span class="cp">%}</span>
+    My Footer
+  <span class="cp">{%</span> <span class="k">endfill</span> <span class="cp">%}</span>
+<span class="p">&lt;/</span><span class="nt">Modal</span><span class="p">&gt;</span>
+
+<span class="c">{# En modal.jx #}</span>
+<span class="p">&lt;</span><span class="nt">div</span> <span class="na">class</span><span class="o">=</span><span class="s">"modal"</span><span class="p">&gt;</span>
+  <span class="p">&lt;</span><span class="nt">div</span> <span class="na">class</span><span class="o">=</span><span class="s">"modal-header"</span><span class="p">&gt;</span>
+    <span class="cp">{%</span> <span class="k">slot</span> <span class="nv">header</span> <span class="cp">%}</span>Default Header<span class="cp">{%</span> <span class="k">endslot</span> <span class="cp">%}</span>
+  <span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
+  <span class="p">&lt;</span><span class="nt">div</span> <span class="na">class</span><span class="o">=</span><span class="s">"modal-body"</span><span class="p">&gt;</span>
+    <span class="cp">{{</span> <span class="nv">content</span> <span class="cp">}}</span>
+  <span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
+  <span class="p">&lt;</span><span class="nt">div</span> <span class="na">class</span><span class="o">=</span><span class="s">"modal-footer"</span><span class="p">&gt;</span>
+    <span class="cp">{%</span> <span class="k">slot</span> <span class="nv">footer</span> <span class="cp">%}</span>Default Footer<span class="cp">{%</span> <span class="k">endslot</span> <span class="cp">%}</span>
+  <span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
+<span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
+</code></pre></div>
+<p><strong>Por qué esto es mejor:</strong></p>
+<ul depth="0">
+<li><strong>Autodocumentado</strong>: <code>{% fill header %}</code> muestra claramente que estás llenando un slot con nombre</li>
+<li><strong>Valores por defecto en los componentes</strong>: los valores por defecto de los slots viven en el componente, donde corresponde</li>
+<li><strong>Menos magia</strong>: nada de revisar variables <code>_slot</code>; los slots y los fills son explícitos</li>
+<li><strong>Anidamiento más limpio</strong>: mezcla contenido normal con slots con nombre de forma natural</li>
+</ul>
+<h3 id="4-sistema-de-prefijos-más-simple">4. Sistema de prefijos más simple</h3>
+<p><strong>JinjaX:</strong></p>
+<div class="highlight lang-python"><pre><code><span class="n">catalog</span><span class="o">.</span><span class="n">add_folder</span><span class="p">(</span><span class="s2">"components"</span><span class="p">)</span>  <span class="c1"># Components use dot notation</span>
+<span class="n">catalog</span><span class="o">.</span><span class="n">add_folder</span><span class="p">(</span><span class="s2">"vendor/ui"</span><span class="p">,</span> <span class="n">prefix</span><span class="o">=</span><span class="s2">"ui"</span><span class="p">)</span>  <span class="c1"># Prefix with colon</span>
+</code></pre></div>
+<div class="highlight lang-html+jinja"><pre><code><span class="p">&lt;</span><span class="nt">common.Card</span> <span class="p">/&gt;</span>      <span class="c">{# Desde components/common/Card.jx #}</span>
+<span class="p">&lt;</span><span class="nt">ui:Button</span> <span class="p">/&gt;</span>        <span class="c">{# Desde vendor/ui/Button.jx #}</span>
+</code></pre></div>
+<p><strong>Jx:</strong></p>
+<div class="highlight lang-python"><pre><code><span class="n">catalog</span><span class="o">.</span><span class="n">add_folder</span><span class="p">(</span><span class="s2">"components"</span><span class="p">)</span>
+<span class="n">catalog</span><span class="o">.</span><span class="n">add_folder</span><span class="p">(</span><span class="s2">"vendor/ui"</span><span class="p">,</span> <span class="n">prefix</span><span class="o">=</span><span class="s2">"ui"</span><span class="p">)</span>
+</code></pre></div>
+<div class="highlight lang-html+jinja"><pre><code><span class="c">{#import "common/card.jx" as Card #}</span>
+<span class="c">{#import "@ui/button.jx" as Button #}</span>
+
+<span class="p">&lt;</span><span class="nt">Card</span> <span class="p">/&gt;</span>
+<span class="p">&lt;</span><span class="nt">Button</span> <span class="p">/&gt;</span>
+</code></pre></div>
+<p>Nota: los <strong>archivos</strong> de componentes pueden nombrarse con cualquier convención (kebab-case, snake_case, etc.). Solo el <strong>alias</strong> de importación necesita estar en PascalCase.</p>
+<p><strong>Por qué esto es mejor:</strong></p>
+<ul depth="0">
+<li><strong>Sintaxis consistente</strong>: todos los prefijos usan la notación <code>@prefix/</code>; sin mezclar puntos y dos puntos</li>
+<li><strong>Importa una vez, usa en cualquier parte</strong>: la importación maneja el prefijo, el uso del componente se mantiene limpio</li>
+<li><strong>Pertenencia clara</strong>: <code>@ui/</code> indica inmediatamente que esto viene de una carpeta con prefijo</li>
+</ul>
+<h2 id="lo-que-se-mantiene-igual">Lo que se mantiene igual</h2>
+<p>Todas las grandes partes de JinjaX permanecen:</p>
+<ul depth="0">
+<li><strong>Arquitectura basada en componentes</strong> para organizar plantillas</li>
+<li><strong>CSS/JS encapsulado</strong> por componente</li>
+<li><strong>El objeto <code>attrs</code></strong> para el manejo flexible de atributos</li>
+<li><strong>Props con valores por defecto</strong> usando <code>{#def name, title=&quot;Default&quot; #}</code></li>
+<li><strong>Slots de contenido</strong> para componibilidad</li>
+<li><strong>Funciona muy bien con htmx, Alpine.js y TailwindCSS</strong></li>
+</ul>
+<h2 id="en-resumen">En resumen</h2>
+<p>Jx cambia un poco de comodidad inicial (descubrimiento automático) por beneficios significativos a largo plazo:</p>
+<ul depth="0">
+<li><strong>Código más claro</strong> (dependencias explícitas, sin magia)</li>
+<li><strong>Depuración más fácil</strong> (errores de importación en vez de errores en tiempo de ejecución)</li>
+<li><strong>Más flexibilidad</strong> (especialmente para los assets)</li>
+<li><strong>Patrones familiares</strong> (las importaciones funcionan como en Python, JavaScript, etc.)</li>
+<li><strong>Importaciones relativas</strong> (portabilidad y encapsulación que JinjaX no puede igualar)</li>
+<li><strong>Mejor soporte de herramientas</strong> (navegación y refactorización)</li>
+</ul>
+<p>Si estás construyendo algo más allá de un proyecto de juguete, estos beneficios se acumulan rápidamente. Las importaciones explícitas hacen tu base de código más mantenible, más comprensible para los nuevos desarrolladores y más fácil de refactorizar a medida que crece.</p>
+<h2 id="ejemplo-comparación-con-un-caso-real">Ejemplo: comparación con un caso real</h2>
+<p><strong>Enfoque JinjaX:</strong></p>
+<div class="highlight lang-html+jinja"><pre><code><span class="c">{#def user, posts #}</span>
+<span class="p">&lt;</span><span class="nt">Layouts.App</span> <span class="na">title</span><span class="o">=</span><span class="s">"User Profile"</span><span class="p">&gt;</span>
+  <span class="p">&lt;</span><span class="nt">Components.User.ProfileCard</span> <span class="na">user</span><span class="o">=</span><span class="cp">{{</span> <span class="nv">user</span> <span class="cp">}}</span><span class="err">&gt;</span>
+    <span class="p">&lt;</span><span class="nt">Components.User.Avatar</span> <span class="na">user</span><span class="o">=</span><span class="cp">{{</span> <span class="nv">user</span> <span class="cp">}}</span> <span class="s">size="large"</span> <span class="p">/&gt;</span>
+  <span class="p">&lt;/</span><span class="nt">Components.User.ProfileCard</span><span class="p">&gt;</span>
+
+  <span class="p">&lt;</span><span class="nt">Components.Feed.PostList</span><span class="p">&gt;</span>
+    <span class="cp">{%</span> <span class="k">for</span> <span class="nv">post</span> <span class="k">in</span> <span class="nv">posts</span> <span class="cp">%}</span>
+      <span class="p">&lt;</span><span class="nt">Components.Feed.PostCard</span> <span class="na">post</span><span class="o">=</span><span class="cp">{{</span> <span class="nv">post</span> <span class="cp">}}</span> <span class="s">/</span><span class="p">&gt;</span>
+    <span class="cp">{%</span> <span class="k">endfor</span> <span class="cp">%}</span>
+  <span class="p">&lt;/</span><span class="nt">Components.Feed.PostList</span><span class="p">&gt;</span>
+<span class="p">&lt;/</span><span class="nt">Layouts.App</span><span class="p">&gt;</span>
+</code></pre></div>
+<ul depth="0">
+<li>Difícil saber dónde viven estos componentes</li>
+<li>No hay forma de saber si existen hasta el tiempo de ejecución</li>
+<li>Renombrar <code>Components.User.ProfileCard</code> significa encontrar todas las referencias manualmente</li>
+<li>Los namespaces anidados son verbosos y repetitivos</li>
+</ul>
+<p><strong>Enfoque Jx:</strong></p>
+<div class="highlight lang-html+jinja"><pre><code><span class="c">{#import "layouts/app.jx" as App #}</span>
+<span class="c">{#import "components/user/profile-card.jx" as ProfileCard #}</span>
+<span class="c">{#import "components/user/avatar.jx" as Avatar #}</span>
+<span class="c">{#import "components/feed/post-list.jx" as PostList #}</span>
+<span class="c">{#import "components/feed/post-card.jx" as PostCard #}</span>
+<span class="c">{#def user, posts #}</span>
+
+<span class="p">&lt;</span><span class="nt">App</span> <span class="na">title</span><span class="o">=</span><span class="s">"User Profile"</span><span class="p">&gt;</span>
+  <span class="p">&lt;</span><span class="nt">ProfileCard</span> <span class="na">user</span><span class="o">=</span><span class="cp">{{</span> <span class="nv">user</span> <span class="cp">}}</span><span class="err">&gt;</span>
+    <span class="p">&lt;</span><span class="nt">Avatar</span> <span class="na">user</span><span class="o">=</span><span class="cp">{{</span> <span class="nv">user</span> <span class="cp">}}</span> <span class="s">size="large"</span> <span class="p">/&gt;</span>
+  <span class="p">&lt;/</span><span class="nt">ProfileCard</span><span class="p">&gt;</span>
+
+  <span class="p">&lt;</span><span class="nt">PostList</span><span class="p">&gt;</span>
+    <span class="cp">{%</span> <span class="k">for</span> <span class="nv">post</span> <span class="k">in</span> <span class="nv">posts</span> <span class="cp">%}</span>
+      <span class="p">&lt;</span><span class="nt">PostCard</span> <span class="na">post</span><span class="o">=</span><span class="cp">{{</span> <span class="nv">post</span> <span class="cp">}}</span> <span class="s">/</span><span class="p">&gt;</span>
+    <span class="cp">{%</span> <span class="k">endfor</span> <span class="cp">%}</span>
+  <span class="p">&lt;/</span><span class="nt">PostList</span><span class="p">&gt;</span>
+<span class="p">&lt;/</span><span class="nt">App</span><span class="p">&gt;</span>
+</code></pre></div>
+<ul depth="0">
+<li>Dependencias claras listadas en la parte superior</li>
+<li>Nombres de componentes limpios sin namespacing repetitivo</li>
+<li>Los errores de importación fallan rápido al cargar</li>
+</ul>
+<p><strong>Aún mejor con importaciones relativas:</strong></p>
+<p>Si tus componentes de usuario están organizados en <code>components/user/</code>, puedes hacerlos más portables:</p>
+<div class="highlight lang-html+jinja"><pre><code><span class="c">{#import "layouts/app.jx" as App #}</span>
+<span class="c">{#import "./profile-card.jx" as ProfileCard #}</span>
+<span class="c">{#import "./avatar.jx" as Avatar #}</span>
+<span class="c">{#import "components/feed/post-list.jx" as PostList #}</span>
+<span class="c">{#import "components/feed/post-card.jx" as PostCard #}</span>
+<span class="c">{#def user, posts #}</span>
+
+<span class="p">&lt;</span><span class="nt">App</span> <span class="na">title</span><span class="o">=</span><span class="s">"User Profile"</span><span class="p">&gt;</span>
+  <span class="p">&lt;</span><span class="nt">ProfileCard</span> <span class="na">user</span><span class="o">=</span><span class="cp">{{</span> <span class="nv">user</span> <span class="cp">}}</span><span class="err">&gt;</span>
+    <span class="p">&lt;</span><span class="nt">Avatar</span> <span class="na">user</span><span class="o">=</span><span class="cp">{{</span> <span class="nv">user</span> <span class="cp">}}</span> <span class="s">size="large"</span> <span class="p">/&gt;</span>
+  <span class="p">&lt;/</span><span class="nt">ProfileCard</span><span class="p">&gt;</span>
+
+  <span class="p">&lt;</span><span class="nt">PostList</span><span class="p">&gt;</span>
+    <span class="cp">{%</span> <span class="k">for</span> <span class="nv">post</span> <span class="k">in</span> <span class="nv">posts</span> <span class="cp">%}</span>
+      <span class="p">&lt;</span><span class="nt">PostCard</span> <span class="na">post</span><span class="o">=</span><span class="cp">{{</span> <span class="nv">post</span> <span class="cp">}}</span> <span class="s">/</span><span class="p">&gt;</span>
+    <span class="cp">{%</span> <span class="k">endfor</span> <span class="cp">%}</span>
+  <span class="p">&lt;/</span><span class="nt">PostList</span><span class="p">&gt;</span>
+<span class="p">&lt;/</span><span class="nt">App</span><span class="p">&gt;</span>
+</code></pre></div>
+<p>Ahora, si reorganizas los componentes de usuario, solo las importaciones de este archivo necesitan actualizarse; las dependencias internas entre <code>ProfileCard</code> y <code>Avatar</code> permanecen intactas.</p>
+<h2 id="guía-de-migración">⚡ Guía de migración</h2>
+<h3 id="migra-los-componentes">Migra los componentes</h3>
+<section class="admonition tip">
+<p class="admonition-title">Usa la herramienta de migración</p>
+<p>El script <a href="https://github.com/jpsca/jx-migrate">jx-migrate</a> puede escanear tu carpeta de componentes, verificar qué cambios son necesarios y hacer la migración automáticamente por ti.</p>
+<p>Aún así vas a tener que migrar el código de Python manualmente. <a href="#migrating-python-code">Mira las instrucciones más abajo</a>.</p>
+<p>Ejecuta <code>uvx https://raw.githubusercontent.com/jpsca/jx-migrate/main/migrate.py</code> y sigue las instrucciones.</p>
+</section>
+<p>Si prefieres hacer la migración de los componentes a mano, sigue estos pasos.</p>
+<h4>Paso 1: cambia la extensión de los archivos de plantilla</h4>
+<p>Jx usa la extensión <code>.jx</code> por defecto, así que, idealmente, deberías cambiar los nombres de tus archivos de plantilla de <code>name.jinja</code> a <code>name.jx</code>.</p>
+<p>Alternativamente, puedes seguir usando <code>.jinja</code> declarándolo en el catálogo:</p>
+<div class="highlight lang-python"><pre><code><span class="n">catalog</span> <span class="o">=</span> <span class="n">Catalog</span><span class="p">(</span><span class="o">...</span><span class="p">,</span> <span class="n">file_ext</span><span class="o">=</span><span class="s2">".jinja"</span><span class="p">)</span>
+</code></pre></div>
+<h4>Paso 2: agrega importaciones</h4>
+<p>Recorre cada componente y agrega importaciones explícitas en la parte superior:</p>
+<div class="highlight lang-diff"><pre><code><span class="gi">+ {#import "components/card.jx" as Card #}</span>
+<span class="gi">+ {#import "components/button.jx" as Button #}</span>
+
+<span class="w"> </span> &lt;Card&gt;
+<span class="w"> </span>   &lt;Button&gt;Click me&lt;/Button&gt;
+<span class="w"> </span> &lt;/Card&gt;
+</code></pre></div>
+<p><strong>Tip</strong>: usa importaciones relativas para los componentes en la misma carpeta o cercanos:</p>
+<div class="highlight lang-html+jinja"><pre><code><span class="c">{# Para hermanos en la misma carpeta #}</span>
+<span class="c">{#import "./sibling.jx" as Sibling #}</span>
+
+<span class="c">{# Para componentes en una carpeta padre #}</span>
+<span class="c">{#import "../common/helper.jx" as Helper #}</span>
+
+<span class="c">{# Para componentes en una subcarpeta #}</span>
+<span class="c">{#import "./parts/detail.jx" as Detail #}</span>
+</code></pre></div>
+<p>Esto hace que tus componentes sean más portables y fáciles de reorganizar.</p>
+<h4>Paso 3: reemplaza las referencias de componentes</h4>
+<p>Cambia los nombres de componentes con notación de puntos por nombres importados:</p>
+<div class="highlight lang-diff"><pre><code><span class="gd">- &lt;Common.UI.Card&gt;</span>
+<span class="gi">+ &lt;Card&gt;</span>
+</code></pre></div>
+<h4>Paso 4: actualiza el renderizado de assets</h4>
+<div class="highlight lang-diff"><pre><code><span class="gd">- {{ catalog.render_assets() }}</span>
+<span class="gi">+ {{ assets.render() }}</span>
+</code></pre></div>
+<p>O usa los métodos más granulares:</p>
+<div class="highlight lang-html+jinja"><pre><code><span class="cp">{{</span> <span class="nv">assets.render_css</span><span class="o">()</span> <span class="cp">}}</span>
+<span class="cp">{{</span> <span class="nv">assets.render_js</span><span class="o">(</span><span class="nv">module</span><span class="o">=</span><span class="kp">True</span><span class="o">)</span> <span class="cp">}}</span>
+</code></pre></div>
+<h4>Paso 5: actualiza los slots con nombre (si los usas)</h4>
+<p>Reemplaza los condicionales con <code>_slot</code> por bloques <code>{% fill %}</code>:</p>
+<div class="highlight lang-diff"><pre><code>{# Componente padre #}
+<span class="w"> </span> &lt;Modal&gt;
+<span class="gd">-   {% if _slot == "header" %}</span>
+<span class="gd">-     My Header</span>
+<span class="gd">-   {% endif %}</span>
+<span class="gi">+   {% fill header %}</span>
+<span class="gi">+     My Header</span>
+<span class="gi">+   {% endfill %}</span>
+
+<span class="w"> </span>   &lt;p&gt;Body content&lt;/p&gt;
+<span class="w"> </span> &lt;/Modal&gt;
+</code></pre></div>
+<div class="highlight lang-diff"><pre><code>{# modal.jx #}
+<span class="w"> </span> &lt;div class="modal-header"&gt;
+<span class="gd">-   {{ content("header") }}</span>
+<span class="gi">+   {% slot header %}Default Header{% endslot %}</span>
+<span class="w"> </span> &lt;/div&gt;
+<span class="w"> </span> &lt;div class="modal-body"&gt;
+<span class="w"> </span>   {{ content }}
+<span class="w"> </span> &lt;/div&gt;
+</code></pre></div>
+<h3 id="migrating-python-code">Migra el código de Python</h3>
+<p>Después de ejecutar el script de migración, necesitas actualizar tu código de integración con Python. Esto es lo que cambia para cada framework.</p>
+<h4>1. Reemplaza el paquete</h4>
+<div class="highlight lang-bash"><pre><code>pip<span class="w"> </span>uninstall<span class="w"> </span>jinjax
+pip<span class="w"> </span>install<span class="w"> </span>jx
+</code></pre></div>
+<h4>2. Actualiza las importaciones</h4>
+<div class="highlight lang-python"><pre><code><span class="c1"># Before</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">jinjax</span>
+<span class="c1"># or</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">jinjax</span><span class="w"> </span><span class="kn">import</span> <span class="n">Catalog</span><span class="p">,</span> <span class="n">JinjaX</span>
+
+<span class="c1"># After</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">jx</span>
+<span class="c1"># or</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">jx</span><span class="w"> </span><span class="kn">import</span> <span class="n">Catalog</span>
+</code></pre></div>
+<h4>3. Actualiza la construcción del Catalog</h4>
+<p>El <code>Catalog</code> de JinjaX recibe todos sus parámetros como argumentos por nombre. El <code>Catalog</code> de Jx acepta un atajo posicional <code>folder</code> y pasa los globales como <code>**kwargs</code>.</p>
+<div class="highlight lang-python"><pre><code><span class="c1"># Before (JinjaX)</span>
+<span class="n">catalog</span> <span class="o">=</span> <span class="n">jinjax</span><span class="o">.</span><span class="n">Catalog</span><span class="p">(</span>
+    <span class="nb">globals</span><span class="o">=</span><span class="p">{</span><span class="s2">"site_name"</span><span class="p">:</span> <span class="s2">"My Site"</span><span class="p">},</span>
+<span class="p">)</span>
+<span class="n">catalog</span><span class="o">.</span><span class="n">add_folder</span><span class="p">(</span><span class="s2">"components/"</span><span class="p">)</span>
+
+<span class="c1"># After (Jx)</span>
+<span class="n">catalog</span> <span class="o">=</span> <span class="n">jx</span><span class="o">.</span><span class="n">Catalog</span><span class="p">(</span>
+    <span class="s2">"components/"</span><span class="p">,</span>        <span class="c1"># optional folder shortcut (new)</span>
+    <span class="n">site_name</span><span class="o">=</span><span class="s2">"My Site"</span><span class="p">,</span>  <span class="c1"># globals are now **kwargs, not a dict</span>
+<span class="p">)</span>
+</code></pre></div>
+<p>Diferencias clave:</p>
+<ul depth="0">
+<li>diccionario <code>globals={&quot;key&quot;: val}</code> → se pasan como <code>**kwargs</code> directamente: <code>key=val</code></li>
+<li><code>root_url</code>, <code>file_ext</code>, <code>use_cache</code>, <code>fingerprint</code> → eliminados (Jx no sirve assets)</li>
+<li><code>folder</code> → primer argumento posicional opcional (atajo para <code>add_folder</code>)</li>
+</ul>
+<h4>4. Actualiza las llamadas a <code>render</code></h4>
+<div class="highlight lang-python"><pre><code><span class="c1"># Before (JinjaX)</span>
+<span class="n">html</span> <span class="o">=</span> <span class="n">catalog</span><span class="o">.</span><span class="n">render</span><span class="p">(</span><span class="s2">"ComponentName"</span><span class="p">,</span> <span class="n">arg1</span><span class="o">=</span><span class="s2">"value"</span><span class="p">,</span> <span class="n">arg2</span><span class="o">=</span><span class="mi">42</span><span class="p">)</span>
+<span class="c1"># Component name used dot notation: "common.Form"</span>
+
+<span class="c1"># After (Jx)</span>
+<span class="n">html</span> <span class="o">=</span> <span class="n">catalog</span><span class="o">.</span><span class="n">render</span><span class="p">(</span><span class="s2">"component-name.jx"</span><span class="p">,</span> <span class="n">arg1</span><span class="o">=</span><span class="s2">"value"</span><span class="p">,</span> <span class="n">arg2</span><span class="o">=</span><span class="mi">42</span><span class="p">)</span>
+<span class="c1"># Uses file path with extension: "common/form.jx"</span>
+</code></pre></div>
+<p>Diferencias clave:</p>
+<ul depth="0">
+<li>JinjaX usa nombres de componentes en PascalCase con notación de puntos: <code>&quot;Card&quot;</code>, <code>&quot;common.Form&quot;</code></li>
+<li>Jx usa rutas de archivo con extensión: <code>&quot;card.jx&quot;</code>, <code>&quot;common/form.jx&quot;</code></li>
+<li>Jx también acepta un parámetro <code>globals</code> como diccionario para globales por renderizado:</li>
+</ul>
+<div class="highlight lang-python"><pre><code><span class="n">html</span> <span class="o">=</span> <span class="n">catalog</span><span class="o">.</span><span class="n">render</span><span class="p">(</span>
+    <span class="s2">"page.jx"</span><span class="p">,</span>
+    <span class="nb">globals</span><span class="o">=</span><span class="p">{</span><span class="s2">"request"</span><span class="p">:</span> <span class="n">request</span><span class="p">,</span> <span class="s2">"csrf_token"</span><span class="p">:</span> <span class="n">token</span><span class="p">},</span>
+    <span class="n">title</span><span class="o">=</span><span class="s2">"Dashboard"</span><span class="p">,</span>
+<span class="p">)</span>
+</code></pre></div>
+<h4>5. Elimina el middleware</h4>
+<p>JinjaX requiere su propio middleware para servir el CSS/JS de los componentes. Jx no — los assets son simplemente URLs servidas por tu configuración existente de archivos estáticos.</p>
+<div class="highlight lang-python"><pre><code><span class="c1"># Before (JinjaX) — DELETE THIS</span>
+<span class="n">app</span><span class="o">.</span><span class="n">wsgi_app</span> <span class="o">=</span> <span class="n">catalog</span><span class="o">.</span><span class="n">get_middleware</span><span class="p">(</span><span class="n">app</span><span class="o">.</span><span class="n">wsgi_app</span><span class="p">)</span>
+</code></pre></div>
+<p>Asegúrate de que la configuración de archivos estáticos de tu framework web sirva la carpeta que elegiste durante la migración (la carpeta estática) en el prefijo de URL que elegiste.</p>
+<h4>6. Actualiza los parámetros especiales de render</h4>
+<div class="highlight lang-python"><pre><code><span class="c1"># Before (JinjaX)</span>
+<span class="n">html</span> <span class="o">=</span> <span class="n">catalog</span><span class="o">.</span><span class="n">render</span><span class="p">(</span><span class="s2">"Card"</span><span class="p">,</span> <span class="n">_content</span><span class="o">=</span><span class="s2">"&lt;p&gt;Hi&lt;/p&gt;"</span><span class="p">,</span> <span class="n">_source</span><span class="o">=</span><span class="s2">"..."</span><span class="p">,</span> <span class="n">_globals</span><span class="o">=</span><span class="p">{</span><span class="o">...</span><span class="p">})</span>
+<span class="c1"># Also accepted legacy: __content, __source, __globals</span>
+
+<span class="c1"># After (Jx) — these don't exist</span>
+<span class="c1"># Usa catalog.render_string() para código en línea:</span>
+<span class="n">html</span> <span class="o">=</span> <span class="n">catalog</span><span class="o">.</span><span class="n">render_string</span><span class="p">(</span><span class="s2">"{#def name #}&lt;p&gt;{{ name }}&lt;/p&gt;"</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">"Hi"</span><span class="p">)</span>
+<span class="c1"># Pasa los globales mediante el parámetro globals:</span>
+<span class="n">html</span> <span class="o">=</span> <span class="n">catalog</span><span class="o">.</span><span class="n">render</span><span class="p">(</span><span class="s2">"card.jx"</span><span class="p">,</span> <span class="nb">globals</span><span class="o">=</span><span class="p">{</span><span class="s2">"request"</span><span class="p">:</span> <span class="n">req</span><span class="p">},</span> <span class="n">title</span><span class="o">=</span><span class="s2">"Hi"</span><span class="p">)</span>
+</code></pre></div>
+<h4>Ejemplos específicos por framework</h4>
+<h5>Flask</h5>
+<div class="highlight lang-python"><pre><code><span class="c1"># Before</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">jinjax</span>
+
+<span class="n">app</span> <span class="o">=</span> <span class="n">Flask</span><span class="p">(</span><span class="vm">__name__</span><span class="p">)</span>
+<span class="n">catalog</span> <span class="o">=</span> <span class="n">jinjax</span><span class="o">.</span><span class="n">Catalog</span><span class="p">(</span><span class="n">jinja_env</span><span class="o">=</span><span class="n">app</span><span class="o">.</span><span class="n">jinja_env</span><span class="p">)</span>
+<span class="n">catalog</span><span class="o">.</span><span class="n">add_folder</span><span class="p">(</span><span class="s2">"components"</span><span class="p">)</span>
+<span class="n">app</span><span class="o">.</span><span class="n">wsgi_app</span> <span class="o">=</span> <span class="n">catalog</span><span class="o">.</span><span class="n">get_middleware</span><span class="p">(</span><span class="n">app</span><span class="o">.</span><span class="n">wsgi_app</span><span class="p">,</span> <span class="n">autorefresh</span><span class="o">=</span><span class="n">app</span><span class="o">.</span><span class="n">debug</span><span class="p">)</span>
+
+<span class="nd">@app</span><span class="o">.</span><span class="n">route</span><span class="p">(</span><span class="s2">"/"</span><span class="p">)</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">index</span><span class="p">():</span>
+    <span class="k">return</span> <span class="n">catalog</span><span class="o">.</span><span class="n">render</span><span class="p">(</span><span class="s2">"Page"</span><span class="p">,</span> <span class="n">title</span><span class="o">=</span><span class="s2">"Home"</span><span class="p">)</span>
+
+<span class="c1"># After</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">jx</span>
+
+<span class="n">app</span> <span class="o">=</span> <span class="n">Flask</span><span class="p">(</span><span class="vm">__name__</span><span class="p">)</span>
+<span class="n">catalog</span> <span class="o">=</span> <span class="n">jx</span><span class="o">.</span><span class="n">Catalog</span><span class="p">(</span><span class="s2">"components"</span><span class="p">,</span> <span class="n">jinja_env</span><span class="o">=</span><span class="n">app</span><span class="o">.</span><span class="n">jinja_env</span><span class="p">)</span>
+
+<span class="nd">@app</span><span class="o">.</span><span class="n">route</span><span class="p">(</span><span class="s2">"/"</span><span class="p">)</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">index</span><span class="p">():</span>
+    <span class="k">return</span> <span class="n">catalog</span><span class="o">.</span><span class="n">render</span><span class="p">(</span><span class="s2">"page.jx"</span><span class="p">,</span> <span class="n">title</span><span class="o">=</span><span class="s2">"Home"</span><span class="p">)</span>
+</code></pre></div>
+<h5>Django (con django-jinja o configuración manual de Jinja2)</h5>
+<div class="highlight lang-python"><pre><code><span class="c1"># Before</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">jinjax</span>
+
+<span class="n">env</span><span class="o">.</span><span class="n">add_extension</span><span class="p">(</span><span class="n">jinjax</span><span class="o">.</span><span class="n">JinjaX</span><span class="p">)</span>
+<span class="n">catalog</span> <span class="o">=</span> <span class="n">jinjax</span><span class="o">.</span><span class="n">Catalog</span><span class="p">(</span><span class="n">jinja_env</span><span class="o">=</span><span class="n">env</span><span class="p">)</span>
+<span class="n">catalog</span><span class="o">.</span><span class="n">add_folder</span><span class="p">(</span><span class="s2">"components"</span><span class="p">)</span>
+
+<span class="c1"># After</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">jx</span>
+
+<span class="n">catalog</span> <span class="o">=</span> <span class="n">jx</span><span class="o">.</span><span class="n">Catalog</span><span class="p">(</span><span class="s2">"components"</span><span class="p">,</span> <span class="n">jinja_env</span><span class="o">=</span><span class="n">env</span><span class="p">)</span>
+</code></pre></div>
+<h5>FastAPI</h5>
+<div class="highlight lang-python"><pre><code><span class="c1"># Before</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">jinjax</span>
+
+<span class="n">templates</span> <span class="o">=</span> <span class="n">Jinja2Templates</span><span class="p">(</span><span class="n">directory</span><span class="o">=</span><span class="s2">"templates"</span><span class="p">)</span>
+<span class="n">templates</span><span class="o">.</span><span class="n">env</span><span class="o">.</span><span class="n">add_extension</span><span class="p">(</span><span class="n">jinjax</span><span class="o">.</span><span class="n">JinjaX</span><span class="p">)</span>
+<span class="n">catalog</span> <span class="o">=</span> <span class="n">jinjax</span><span class="o">.</span><span class="n">Catalog</span><span class="p">(</span><span class="n">jinja_env</span><span class="o">=</span><span class="n">templates</span><span class="o">.</span><span class="n">env</span><span class="p">)</span>
+<span class="n">catalog</span><span class="o">.</span><span class="n">add_folder</span><span class="p">(</span><span class="s2">"templates/components"</span><span class="p">)</span>
+
+<span class="c1"># After</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">jx</span>
+
+<span class="n">catalog</span> <span class="o">=</span> <span class="n">jx</span><span class="o">.</span><span class="n">Catalog</span><span class="p">(</span><span class="s2">"templates/components"</span><span class="p">,</span> <span class="n">jinja_env</span><span class="o">=</span><span class="n">templates</span><span class="o">.</span><span class="n">env</span><span class="p">)</span>
+</code></pre></div>
+<h4>Lista de verificación resumen</h4>
+<ul depth="0">
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>Instalar <code>jx</code> y desinstalar <code>jinjax</code></li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/><code>import jinjax</code> → <code>import jx</code></li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/><code>jinjax.Catalog(...)</code> → <code>jx.Catalog(...)</code> con argumentos actualizados</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>diccionario <code>globals={...}</code> → <code>**kwargs</code></li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>Eliminar los parámetros <code>root_url</code>, <code>file_ext</code>, <code>use_cache</code>, <code>fingerprint</code></li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/><code>catalog.render(&quot;ComponentName&quot;, ...)</code> → <code>catalog.render(&quot;component-name.jx&quot;, ...)</code></li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>Eliminar la llamada a <code>catalog.get_middleware(...)</code></li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>Configurar tu servidor de archivos estáticos para servir los assets migrados</li>
+</ul>
+
+      <nav class="page__pager">
+  <a href="/0.11/es/docs/tools/vscode/" aria-label="Extensión de VSCode" class="prev">
+    <dl>
+      <dt>Anterior</dt>
+      <dd>Extensión de VSCode</dd>
+    </dl>
+  </a>
+</nav>
+    </div>
+    <nav class="page__toc" id="pagetoc-popover" popover="auto">
+<a class="top-link" href="#">Volver arriba</a>
+<h4><a href="#">En esta página</a></h4>
+
+	<ul>
+	<li class="level--2"><a href="#por-qué-jx">¿Por qué Jx?</a></li>
+	<li class="level--2"><a href="#filosofía-lo-explícito-es-mejor-que-lo-implícito">Filosofía: lo explícito es mejor que lo implícito</a></li>
+	<li class="level--2"><a href="#diferencias-clave">Diferencias clave</a></li>
+	<li class="level--3"><a href="#1-importaciones-explícitas-de-componentes">1. Importaciones explícitas de componentes</a></li>
+	<li class="level--3"><a href="#2-gestión-de-assets-más-simple">2. Gestión de assets más simple</a></li>
+	<li class="level--3"><a href="#3-mejor-sintaxis-de-slots">3. Mejor sintaxis de slots</a></li>
+	<li class="level--3"><a href="#4-sistema-de-prefijos-más-simple">4. Sistema de prefijos más simple</a></li>
+	<li class="level--2"><a href="#lo-que-se-mantiene-igual">Lo que se mantiene igual</a></li>
+	<li class="level--2"><a href="#en-resumen">En resumen</a></li>
+	<li class="level--2"><a href="#ejemplo-comparación-con-un-caso-real">Ejemplo: comparación con un caso real</a></li>
+	<li class="level--2"><a href="#guía-de-migración">⚡ Guía de migración</a></li>
+	<li class="level--3"><a href="#migra-los-componentes">Migra los componentes</a></li>
+	<li class="level--3"><a href="#migrating-python-code">Migra el código de Python</a></li>
+	
+	</ul>
+
+</nav>
+  </div>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    window.strings = {
+      COPY: "Copiar",
+      COPIED: "Copiado",
+      NO_RESULTS_FOUND: "No se encontraron resultados",
+    };
+  </script>
+</body>
+</html>

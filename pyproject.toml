@@ -117,6 +117,8 @@ legacy_tox_ini = """
 env_list =
     3.14
     py314t
+    3.15
+    py315t
 
 [testenv]
 runner = uv-venv-lock-runner
