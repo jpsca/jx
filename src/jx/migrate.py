@@ -827,12 +827,16 @@ def find_leftovers(
     compiles the copy doesn't have it.
     """
     leftovers: list[tuple[Path, CheckError]] = []
-    with tempfile.TemporaryDirectory(prefix="jx-migrate-") as tmp:
-        catalog = Catalog(output=Path(tmp) / "out")
+    with tempfile.TemporaryDirectory(prefix="jx-migrate-") as name:
+        # resolved, as the catalog resolves its folders: the errors have the
+        # paths of the copies as the catalog knows them (on macOS the
+        # temporary folder is behind a link)
+        tmp = Path(name).resolve()
+        catalog = Catalog(output=tmp / "out")
         copies: dict[Path, Path] = {}  # temporary copy -> path of the .jx file
         for i, folder in enumerate(folders):
             root = folder.path.resolve()
-            tmp_root = Path(tmp) / str(i)
+            tmp_root = tmp / str(i)
             tmp_root.mkdir()
             catalog.add_folder(tmp_root)
             for changes in file_changes:

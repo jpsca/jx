@@ -9,7 +9,7 @@ Jx is a Python package that lets you build server-rendered UIs from reusable com
 
 Jx compiles each `.jx` file to a Python module. Its syntax looks like Jinja, but **it is not Jinja and doesn't use Jinja2**: see "Not Jinja" below before writing template code from memory.
 
-Requirements: **Linux** (or WSL / a container) and **Python 3.14+**.
+Requirements: **Linux**, **macOS** or **Windows**, and **Python 3.14+**.
 
 ## Mental model
 

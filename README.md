@@ -51,7 +51,7 @@ html = catalog.render("greeting.jx", message="Hello")
 
 ## Requirements
 
-Jx runs on **Linux** with **Python 3.14** or newer. On macOS or Windows, use it inside a container or WSL.
+Jx runs on **Linux**, **macOS** and **Windows**, with **Python 3.14** or newer.
 
 ```bash
 uv add jx

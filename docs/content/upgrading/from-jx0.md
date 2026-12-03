@@ -13,7 +13,7 @@ This page lists everything you have to change.
 
 Jx 1.0 needs:
 
-- **Linux** (or WSL, or a container)
+- **Linux**, **macOS** or **Windows**
 - **Python 3.14** or later
 
 ## Steps

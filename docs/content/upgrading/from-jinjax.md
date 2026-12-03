@@ -470,7 +470,7 @@ pip uninstall jinjax
 pip install jx
 ```
 
-Jx needs Linux (or WSL, or a container) and Python 3.14 or later.
+Jx needs Linux, macOS or Windows, and Python 3.14 or later.
 
 #### 2. Update imports
 

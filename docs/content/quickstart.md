@@ -4,7 +4,7 @@ title: Quickstart
 
 ## Requirements
 
-Jx runs on **Linux** with **Python 3.14** or newer. On macOS or Windows, use it inside a container or WSL.
+Jx runs on **Linux**, **macOS** and **Windows**, with **Python 3.14** or newer.
 
 ## Install Jx
 
