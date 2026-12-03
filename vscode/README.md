@@ -3,7 +3,7 @@
 Language support for [Jx](https://jx.scaletti.dev/), the Python library of server-side components.
 Requires `jx >= 1.0`.
 
-![Demo](https://raw.githubusercontent.com/jpsca/jx-vscode/main/demo.png)
+![Demo](https://raw.githubusercontent.com/jpsca/jx/main/vscode/demo.png)
 
 ## Features
 
@@ -80,11 +80,13 @@ Launch VSCode Quick Open (<kbd>Ctrl</kbd>+<kbd>P</kbd>), paste the following com
 ext install jpscaletti.jx
 ```
 
-Alternatively:
+Or search for "Jx Components" in the Extensions view.
 
-1. Download the `jx-VERSION.vsix` file from this repo.
+To build it from its code, in the [`vscode` folder of the Jx repo](https://github.com/jpsca/jx/tree/main/vscode):
+
+1. Run `npm install` and `npm run pkg`. This creates a `jx-VERSION.vsix` file.
 2. Launch VSCode Quick Command (<kbd>Shift</kbd>+<kbd>Ctrl</kbd>+<kbd>P</kbd>)
-3. Run "Extensions: Install from VSIX..."
+3. Run "Extensions: Install from VSIX..." and choose that file.
 
 
 ## Configuration

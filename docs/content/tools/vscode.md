@@ -3,7 +3,7 @@ title: VSCode extension
 description: VisualStudio Code extension for working with Jx components
 ---
 
-If you are using VisualStudio Code, install the [Jx extension](https://github.com/jpsca/jx-vscode){target="_blank"}.
+If you are using VisualStudio Code, install the [Jx Components extension](https://marketplace.visualstudio.com/items?itemName=jpscaletti.jx){target="_blank"}.
 
 
 ## Syntax Highlighting
@@ -15,7 +15,7 @@ The extension provides full syntax highlighting for `.jx` files, including:
 - Expressions (`{{ ... }}`), statements (`{% ... %}`), and comments (`{# ... #}`)
 - Standard HTML (inherited from VS Code's built-in HTML grammar)
 
-![Jx extension](/assets/images/vscode.png)
+![Jx Components extension](/assets/images/vscode.png)
 
 
 ## Go-to-Definition
@@ -37,7 +37,7 @@ The extension runs `jx check` automatically and shows errors inline in the edito
 - When a `.jx` file is opened
 - On startup
 
-![Jx extension](/assets/images/vscode-didyoumeant.png)
+![Jx Components extension](/assets/images/vscode-didyoumeant.png)
 
 Errors appear in the **Problems** panel and as red underlines in the editor, including "did you mean?" suggestions for typos.
 
@@ -99,11 +99,7 @@ Launch VSCode Quick Open (<kbd>Ctrl</kbd>+<kbd>P</kbd>), paste the following com
 ext install jpscaletti.jx
 ```
 
-Alternatively:
-
-1. Download the `jx-VERSION.vsix` file from the [GitHub repo](https://github.com/jpsca/jx-vscode){target="_blank"}
-2. Launch VSCode Quick Command (<kbd>Shift</kbd>+<kbd>Ctrl</kbd>+<kbd>P</kbd>)
-3. Run "Extensions: Install from VSIX..."
+Or search for "Jx Components" in the Extensions view, or install it from the [Marketplace](https://marketplace.visualstudio.com/items?itemName=jpscaletti.jx){target="_blank"}.
 
 
 ## Configuration

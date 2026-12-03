@@ -151,7 +151,7 @@ It adds the imports, converts `content("name")` / `_slot` to `{% slot %}` / `{% 
 
 Install `jpscaletti.jx` (Quick Open: `Ctrl+P`, paste `ext install jpscaletti.jx`).
 
-Repo: https://github.com/jpsca/jx-vscode
+It is called "Jx Components" in the Marketplace. Its code is in the `vscode/` folder of https://github.com/jpsca/jx
 
 ### Features
 
