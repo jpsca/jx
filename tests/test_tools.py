@@ -26,6 +26,7 @@ from jx.tools import (
     suggest_tag,
 )
 
+from . import helpers
 from .helpers import BIN
 
 
@@ -42,15 +43,7 @@ def write(folder, files):
 
 def fake_compiler(tmp_path, *lines: str):
     """A compiler that says the right version and then fails with `lines`."""
-    script = tmp_path / "fake-jxc"
-    said = "\n".join(f"echo '{line}' >&2" for line in lines)
-    script.write_text(
-        "#!/bin/sh\n"
-        f'if [ "$1" = "--version" ]; then echo "jxc 9 (module format {MODULE_FORMAT})"; exit 0; fi\n'
-        f"{said}\nexit 1\n"
-    )
-    script.chmod(0o755)
-    return script
+    return helpers.fake_compiler(tmp_path, f"jxc 9 (module format {MODULE_FORMAT})", *lines)
 
 
 # Helpers

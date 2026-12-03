@@ -83,16 +83,79 @@ begin
   end;
 end;
 
-(* Renames Tmp to Path, in the place of the file that is there, if any.
-   Windows renames over a file only when asked to. *)
-function ReplaceFile(const Tmp, Path: string): Boolean;
+{$ifdef windows}
+(* On Windows the program works in UTF-8, as on the other systems: the names
+   of the files, the arguments and what it writes. Windows would give and
+   take all of them in the encoding of the system, which has no place for
+   most characters. *)
+function CommandLineToArgvW(CmdLine: PWideChar; Count: PLongInt): PPWideChar;
+  stdcall; external 'shell32.dll';
+
+var
+  WideArgs: PPWideChar;
+  WideArgCount: LongInt;
+
+procedure UseUtf8;
 begin
-  {$ifdef windows}
-  Result := MoveFileEx(PChar(Tmp), PChar(Path), MOVEFILE_REPLACE_EXISTING);
-  {$else}
-  Result := RenameFile(Tmp, Path);
-  {$endif}
+  SetMultiByteConversionCodePage(CP_UTF8);
+  SetMultiByteFileSystemCodePage(CP_UTF8);
+  SetMultiByteRTLFileSystemCodePage(CP_UTF8);
+  SetTextCodePage(Output, CP_UTF8);
+  SetTextCodePage(StdErr, CP_UTF8);
+  WideArgCount := 0;
+  WideArgs := CommandLineToArgvW(GetCommandLineW, @WideArgCount);
 end;
+
+function ArgCount: Integer;
+begin
+  Result := WideArgCount - 1;
+end;
+
+function ArgStr(i: Integer): string;
+var
+  Utf8: RawByteString;
+begin
+  Utf8 := UTF8Encode(UnicodeString(WideArgs[i]));
+  SetCodePage(Utf8, CP_ACP, False);
+  Result := Utf8;
+end;
+{$else}
+function ArgCount: Integer;
+begin
+  Result := ParamCount;
+end;
+
+function ArgStr(i: Integer): string;
+begin
+  Result := ParamStr(i);
+end;
+{$endif}
+
+(* Renames Tmp to Path, in the place of the file that is there, if any.
+   Windows renames over a file only when asked to, and not while another
+   process has it open, reading it or replacing it too: it is tried again
+   for a second. *)
+function ReplaceFile(const Tmp, Path: string): Boolean;
+{$ifdef windows}
+var
+  WideTmp, WidePath: UnicodeString;
+  Tries: Integer;
+begin
+  WideTmp := UnicodeString(Tmp);
+  WidePath := UnicodeString(Path);
+  for Tries := 1 to 100 do
+  begin
+    if MoveFileExW(PWideChar(WideTmp), PWideChar(WidePath), MOVEFILE_REPLACE_EXISTING) then
+      Exit(True);
+    Sleep(10);
+  end;
+  Result := False;
+end;
+{$else}
+begin
+  Result := RenameFile(Tmp, Path);
+end;
+{$endif}
 
 (* Written to a temporary file and renamed over the module, so a process
    loading it, or another compiling the same folder at the same time (the
@@ -267,7 +330,10 @@ var
   ParseMode, HasFilters: Boolean;
   Comp: TComponent;
 begin
-  if ParamCount < 1 then
+  {$ifdef windows}
+  UseUtf8;
+  {$endif}
+  if ArgCount < 1 then
     Usage;
   Autoescape := ParseExtensions('html,jx,xml');
   SetLength(Tags, 0);
@@ -278,11 +344,11 @@ begin
   Only := '';
   ParseName := '';
   ParseMode := False;
-  SetLength(Roots, ParamCount);
+  SetLength(Roots, ArgCount);
   NRoots := 0;
-  for i := 1 to ParamCount do
+  for i := 1 to ArgCount do
   begin
-    Arg := ParamStr(i);
+    Arg := ArgStr(i);
     if StartsWith(Arg, '--autoescape=') then
     begin
       Autoescape := ParseExtensions(Copy(Arg, Length('--autoescape=') + 1, MaxInt));
