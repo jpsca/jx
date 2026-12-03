@@ -205,11 +205,20 @@ def test_render_globals_override_catalog_globals(components):
     assert "t · Render" in html
 
 
-def test_random_id_global(tmp_path):
-    write(tmp_path, {"a.jx": '{{ _get_random_id("btn") }}'})
+def test_dom_id_global(tmp_path):
+    write(
+        tmp_path,
+        {
+            "a.jx": '{{ dom_id("btn", 3) }}',
+            "b.jx": '{{ dom_id("btn", random=True) }}',
+        },
+    )
     run_jxc(tmp_path)
-    html = Catalog(tmp_path).render("a.jx")
-    assert html.startswith("btn-") and len(html) == 36
+    catalog = Catalog(tmp_path)
+    assert catalog.render("a.jx") == "btn_3"
+    html = catalog.render("b.jx")
+    assert html.startswith("btn_") and len(html) == 16
+    assert html != catalog.render("b.jx")
 
 
 def test_not_found(components):

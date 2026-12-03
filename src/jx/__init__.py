@@ -17,6 +17,7 @@ from .catalog import (
     ComponentNotCompiledError,
     ComponentNotFoundError,
 )
+from .helpers import dom_id
 from .loop import Loop
 from .runtime import (
     InvalidPropType,
@@ -43,6 +44,7 @@ __all__ = [
     "InvalidPropType",
     "Loop",
     "concat",
+    "dom_id",
     "escape",
     "getattr_",
     "getitem",
