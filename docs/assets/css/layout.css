@@ -162,9 +162,15 @@
   color: var(--color-accent);
 }
 
-.header .version {
+.header .version button {
   font-weight: 500;
-  font-size: 1.1em;
+  font-variant-numeric: tabular-nums;
+  font-family: var(--font-family-mono);
+}
+.popover.version-selector {
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  font-family: var(--font-family-mono);
 }
 
 .header__search {

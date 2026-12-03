@@ -5,6 +5,7 @@ title: Home
 ::::::: div home__section home__code
 ::::: div
 **Before**: strongly coupled, verbose, chaotic 😵.
+{.caption}
 
 ::: tab | view.html
 
@@ -39,6 +40,7 @@ title: Home
 
 ::::: div
 **After**: decoupled, reusable, clean ✨.
+{.caption}
 
 ::: tab | view.jx
 

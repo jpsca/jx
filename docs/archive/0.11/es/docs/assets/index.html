@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="es" class="cs-dark">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>Assets | Jx</title>
+
+<meta content="ie=edge" http-equiv="x-ua-compatible" />
+<meta name="handheldfriendly" content="true" />
+<meta name="viewport" content="initial-scale=1, width=device-width" />
+
+<script src="/0.11/assets/js/color-scheme.js?v=68e9502f"></script>
+<link rel="stylesheet" href="/0.11/assets/css/base.css?v=69837973" />
+<link rel="stylesheet" href="/0.11/assets/css/layout.css?v=69f0cd39" />
+<link rel="stylesheet" href="/0.11/assets/css/custom.css?v=6b1192da" />
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Assets",
+  "description": "Manejo de CSS y JavaScript en componentes",
+  "url": "https://jx.scaletti.dev/0.11/es/0.11/es/docs/assets/",
+  "image": "https://jx.scaletti.dev/0.11/es/assets/images/opengraph.png",
+  "datePublished": "2026-12-03",
+}
+</script>
+
+<link rel="canonical" href="https://jx.scaletti.dev/0.11/es/0.11/es/docs/assets/" />
+<link rel="icon" href="/0.11/assets/images/favicon.svg" />
+<link rel="apple-touch-icon" href="/0.11/assets/images/apple-touch-icon.png?v=69174938" />
+<link rel="sitemap" href="https://jx.scaletti.dev/0.11/es/sitemap.xml" type="application/xml" title="Sitemap">
+<meta name="description" content="Manejo de CSS y JavaScript en componentes" />
+
+<meta property="og:site_name" content="Jx" />
+<meta property="og:title" content="Assets" />
+<meta property="og:description" content="Manejo de CSS y JavaScript en componentes" />
+<meta property="og:image" content="https://jx.scaletti.dev/0.11/es/assets/images/opengraph.png" />
+<meta property="og:url" content="https://jx.scaletti.dev/0.11/es/0.11/es/docs/assets/" />
+<meta property="og:type" content="website" />
+
+<meta name="twitter:title" content="Assets" />
+<meta name="twitter:description" content="Manejo de CSS y JavaScript en componentes" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:image" content="https://jx.scaletti.dev/0.11/es/assets/images/opengraph.png" />
+<meta name="twitter:image:alt" content="Jx" />
+
+<script type="module" src="/0.11/assets/js/turbo.min.js?v=692bc3e0"></script>
+<script type="module" src="/0.11/assets/js/script.js?v=id-2fc361aaff8144559ae1ccf574e9eb7f"></script>
+<script src="/0.11/assets/js/lunr.min.js"></script>
+<script src="/0.11/assets/js/lunr.es.min.js"></script>
+<script defer data-domain="jx.scaletti.dev" src="https://watcher.scaletti.dev/js/script.hash.outbound-links.js"></script>
+<script>window.plausible = window.plausible || function() { (window.plausible.q = window.plausible.q || []).push(arguments) }</script>
+</head>
+
+<body class="page-0.11-es-assets has-sidebar">
+  <div class="layout">
+    <header class="header">
+	<nav class="wrapper">
+		<a class="header__brand" href="/" aria-label="Jx">
+			<img src="/0.11/assets/images/logo-jx.svg?v=69174a8f" alt="Jx" />
+		</a>
+		<div class="header__links">
+			<a href="/0.11/es/docs/">
+				<span>Documentación</span>
+			</a>
+			<a href="https://github.com/jpsca/jx/" target="_blank" rel="noopener">
+				<svg fill="currentColor" viewBox="0 0 16 16" width="16" height="16" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <path d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"></path>
+</svg>
+				<span>Código</span>
+			</a>
+			<a href="https://discord.gg/aWVP3F4abD" target="_blank" rel="noopener">
+				<svg fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg" xml:space="preserve" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"></path><path d="M8 12a1 1 0 1 0 2 0a1 1 0 0 0 -2 0"></path><path d="M14 12a1 1 0 1 0 2 0a1 1 0 0 0 -2 0"></path><path d="M15.5 17c0 1 1.5 3 2 3c1.5 0 2.833 -1.667 3.5 -3c.667 -1.667 .5 -5.833 -1.5 -11.5c-1.457 -1.015 -3 -1.34 -4.5 -1.5l-.972 1.923a11.913 11.913 0 0 0 -4.053 0l-.975 -1.923c-1.5 .16 -3.043 .485 -4.5 1.5c-2 5.667 -2.167 9.833 -1.5 11.5c.667 1.333 2 3 3.5 3c.5 0 2 -2 2 -3"></path><path d="M7 16.5c3.5 1 6.5 1 10 0"></path>
+</svg>
+				<span>Ayuda</span>
+			</a>
+		</div>
+
+		
+		<div class="language variant-popover">
+	<button type="button" tabindex="0">
+		<svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" width="24" height="24" viewBox="0 0 24 24"><path d="m12.87 15.07-2.54-2.51.03-.03A17.52 17.52 0 0 0 14.07 6H17V4h-7V2H8v2H1v2h11.17C11.5 7.92 10.44 9.75 9 11.35 8.07 10.32 7.3 9.19 6.69 8h-2c.73 1.63 1.73 3.17 2.98 4.56l-5.09 5.02L4 19l5-5 3.11 3.11.76-2.04M18.5 10h-2L12 22h2l1.12-3h4.75L21 22h2l-4.5-12m-2.62 7 1.62-4.33L19.12 17h-3.24Z"></path></svg>
+	</button>
+	<div class="popover" role="menu">
+		<div>
+			<a href="/"  tabindex="0">English</a>
+			<a href="/es/" class="selected" tabindex="0">Español</a>
+			
+		</div>
+	</div>
+</div>
+		<a class="header__search" href="/0.11/es/search/">
+			<svg width="24" height="24" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+				<path stroke-linecap="round" stroke-linejoin="round" d="m21 21-5.197-5.197m0 0A7.5 7.5 0 1 0 5.196 5.196a7.5 7.5 0 0 0 10.607 10.607Z" />
+			</svg>
+		</a>
+		<div class="color-scheme" aria-label="Selector de esquema de color">
+  <button type="button" class="system" title="Cambia al modo oscuro" data-next="dark">
+    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+      <path d="M3.9 12c0-1.71 1.39-3.1 3.1-3.1h4V7H7a5 5 0 0 0-5 5 5 5 0 0 0 5 5h4v-1.9H7c-1.71 0-3.1-1.39-3.1-3.1M8 13h8v-2H8zm9-6h-4v1.9h4c1.71 0 3.1 1.39 3.1 3.1s-1.39 3.1-3.1 3.1h-4V17h4a5 5 0 0 0 5-5 5 5 0 0 0-5-5"></path>
+    </svg>
+  </button>
+  <button type="button" class="dark" title="Cambia al modo claro" data-next="light">
+    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+      <path fill-rule="evenodd" d="M9.528 1.718a.75.75 0 01.162.819A8.97 8.97 0 009 6a9 9 0 009 9 8.97 8.97 0 003.463-.69.75.75 0 01.981.98 10.503 10.503 0 01-9.694 6.46c-5.799 0-10.5-4.701-10.5-10.5 0-4.368 2.667-8.112 6.46-9.694a.75.75 0 01.818.162z" clip-rule="evenodd"></path>
+    </svg>
+  </button>
+  <button type="button" class="light" title="Cambia a la preferencia del sistema" data-next="system">
+    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+      <path d="M12 2.25a.75.75 0 01.75.75v2.25a.75.75 0 01-1.5 0V3a.75.75 0 01.75-.75zM7.5 12a4.5 4.5 0 119 0 4.5 4.5 0 01-9 0zM18.894 6.166a.75.75 0 00-1.06-1.06l-1.591 1.59a.75.75 0 101.06 1.061l1.591-1.59zM21.75 12a.75.75 0 01-.75.75h-2.25a.75.75 0 010-1.5H21a.75.75 0 01.75.75zM17.834 18.894a.75.75 0 001.06-1.06l-1.59-1.591a.75.75 0 10-1.061 1.06l1.59 1.591zM12 18a.75.75 0 01.75.75V21a.75.75 0 01-1.5 0v-2.25A.75.75 0 0112 18zM7.758 17.303a.75.75 0 00-1.061-1.06l-1.591 1.59a.75.75 0 001.06 1.061l1.591-1.59zM6 12a.75.75 0 01-.75.75H3a.75.75 0 010-1.5h2.25A.75.75 0 016 12zM6.697 7.757a.75.75 0 001.06-1.06l-1.59-1.591a.75.75 0 00-1.061 1.06l1.59 1.591z"></path>
+    </svg>
+  </button>
+</div>
+	</nav>
+</header>
+
+    <main class="main">
+      <aside class="sidebar" id="sidebar-popover" popover="auto">
+	<div data-preserve-scroll>
+		<div class="sidebar__variants">
+			
+			<div class="language variant-popover">
+	<button type="button" tabindex="0">
+		<svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" width="24" height="24" viewBox="0 0 24 24"><path d="m12.87 15.07-2.54-2.51.03-.03A17.52 17.52 0 0 0 14.07 6H17V4h-7V2H8v2H1v2h11.17C11.5 7.92 10.44 9.75 9 11.35 8.07 10.32 7.3 9.19 6.69 8h-2c.73 1.63 1.73 3.17 2.98 4.56l-5.09 5.02L4 19l5-5 3.11 3.11.76-2.04M18.5 10h-2L12 22h2l1.12-3h4.75L21 22h2l-4.5-12m-2.62 7 1.62-4.33L19.12 17h-3.24Z"></path></svg>
+	</button>
+	<div class="popover" role="menu">
+		<div>
+			<a href="/"  tabindex="0">English</a>
+			<a href="/es/" class="selected" tabindex="0">Español</a>
+			
+		</div>
+	</div>
+</div>
+			<div class="color-scheme" aria-label="Selector de esquema de color">
+  <button type="button" class="system" title="Cambia al modo oscuro" data-next="dark">
+    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+      <path d="M3.9 12c0-1.71 1.39-3.1 3.1-3.1h4V7H7a5 5 0 0 0-5 5 5 5 0 0 0 5 5h4v-1.9H7c-1.71 0-3.1-1.39-3.1-3.1M8 13h8v-2H8zm9-6h-4v1.9h4c1.71 0 3.1 1.39 3.1 3.1s-1.39 3.1-3.1 3.1h-4V17h4a5 5 0 0 0 5-5 5 5 0 0 0-5-5"></path>
+    </svg>
+  </button>
+  <button type="button" class="dark" title="Cambia al modo claro" data-next="light">
+    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+      <path fill-rule="evenodd" d="M9.528 1.718a.75.75 0 01.162.819A8.97 8.97 0 009 6a9 9 0 009 9 8.97 8.97 0 003.463-.69.75.75 0 01.981.98 10.503 10.503 0 01-9.694 6.46c-5.799 0-10.5-4.701-10.5-10.5 0-4.368 2.667-8.112 6.46-9.694a.75.75 0 01.818.162z" clip-rule="evenodd"></path>
+    </svg>
+  </button>
+  <button type="button" class="light" title="Cambia a la preferencia del sistema" data-next="system">
+    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+      <path d="M12 2.25a.75.75 0 01.75.75v2.25a.75.75 0 01-1.5 0V3a.75.75 0 01.75-.75zM7.5 12a4.5 4.5 0 119 0 4.5 4.5 0 01-9 0zM18.894 6.166a.75.75 0 00-1.06-1.06l-1.591 1.59a.75.75 0 101.06 1.061l1.591-1.59zM21.75 12a.75.75 0 01-.75.75h-2.25a.75.75 0 010-1.5H21a.75.75 0 01.75.75zM17.834 18.894a.75.75 0 001.06-1.06l-1.59-1.591a.75.75 0 10-1.061 1.06l1.59 1.591zM12 18a.75.75 0 01.75.75V21a.75.75 0 01-1.5 0v-2.25A.75.75 0 0112 18zM7.758 17.303a.75.75 0 00-1.061-1.06l-1.591 1.59a.75.75 0 001.06 1.061l1.591-1.59zM6 12a.75.75 0 01-.75.75H3a.75.75 0 010-1.5h2.25A.75.75 0 016 12zM6.697 7.757a.75.75 0 001.06-1.06l-1.59-1.591a.75.75 0 00-1.061 1.06l1.59 1.591z"></path>
+    </svg>
+  </button>
+</div>
+		</div>
+		<form class="search" action="/0.11/es/search/" method="get">
+			<input type="search" placeholder="Search docs…" class="search-box" name="q" />
+			<button type="submit" aria-label="Search">
+			<svg fill="none" height="24" viewBox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg">
+				<path
+				d="m16.1909 17.8535c-1.8921 1.4686-4.2727 2.161-6.65733 1.9363-2.38461-.2248-4.59395-1.3499-6.17829-3.1462-1.58433-1.7963-2.424578-4.1289-2.3497-6.5229.07489-2.39402 1.05927-4.66953 2.75277-6.36333 1.6938-1.6935 3.9693-2.67788 6.36335-2.75276 2.394-.074885 4.7266.76536 6.5229 2.3497 1.7963 1.58433 2.9214 3.79367 3.1461 6.17828.2248 2.38461-.4676 4.76531-1.9362 6.65731l4.7709 4.7709c.1549.1439.2682.3269.3278.5297.0597.2029.0635.4181.0111.6229-.0523.2048-.159.3918-.3087.5411s-.3369.2555-.5419.3073c-.2046.0524-.4195.0488-.6222-.0106s-.3857-.1723-.5297-.3268zm1.2869-7.4388c.014-.93601-.1583-1.86541-.5069-2.73418-.3485-.86877-.8663-1.65956-1.5232-2.32638-.657-.66681-1.44-1.19634-2.3034-1.55778-.8635-.36144-1.7902-.54758-2.7263-.54758-.93608 0-1.86281.18614-2.72629.54758-.86347.36144-1.64646.89097-2.30341 1.55778-.65695.66682-1.17475 1.45761-1.52327 2.32638-.34853.86877-.52083 1.79817-.50687 2.73418.02765 1.8541.78361 3.623 2.10458 4.9244 1.32096 1.3014 3.10089 2.0309 4.95526 2.0309 1.8543 0 3.6343-.7295 4.9552-2.0309 1.321-1.3014 2.077-3.0703 2.1046-4.9244z"
+				fill="currentColor"
+				></path>
+			</svg>
+			</button>
+		</form>
+		<div class="toc">
+  
+    
+<a class="toc__page " href="/0.11/es/docs/quickstart/" aria-label="Inicio rápido">
+   Inicio rápido
+</a>
+
+  
+    
+<a class="toc__page " href="/0.11/es/docs/catalog/" aria-label="Catálogo">
+   Catálogo
+</a>
+
+  
+    
+<a class="toc__page " href="/0.11/es/docs/components/" aria-label="Componentes">
+   Componentes
+</a>
+
+  
+    
+<a class="toc__page " href="/0.11/es/docs/attrs/" aria-label="Attrs">
+   Attrs
+</a>
+
+  
+    
+<a class="toc__page toc__page--selected" href="/0.11/es/docs/assets/" aria-label="Assets">
+   Assets
+</a>
+
+  <details class="toc__section" open>
+    <summary>
+<a class="toc__page " aria-label="API">
+   API
+</a>
+</summary>
+    <div>
+    
+<a class="toc__page " href="/0.11/es/docs/api/catalog/" aria-label="Clase jx.Catalog">
+   Clase jx.Catalog
+</a>
+
+  
+    
+<a class="toc__page " href="/0.11/es/docs/api/attrs/" aria-label="Clase jx.Attrs">
+   Clase jx.Attrs
+</a>
+
+  
+</div>
+  </details>
+  <details class="toc__section" open>
+    <summary>
+<a class="toc__page " aria-label="Recetas">
+   Recetas
+</a>
+</summary>
+    <div>
+    
+<a class="toc__page " href="/0.11/es/docs/recipes/layouts/" aria-label="Componentes de layout">
+   Componentes de layout
+</a>
+
+  
+    
+<a class="toc__page " href="/0.11/es/docs/recipes/icons/" aria-label="Iconos SVG">
+   Iconos SVG
+</a>
+
+  
+</div>
+  </details>
+  <details class="toc__section" open>
+    <summary>
+<a class="toc__page " aria-label="Trabajando con">
+   Trabajando con
+</a>
+</summary>
+    <div>
+    
+<a class="toc__page " href="/0.11/es/docs/working/flask/" aria-label="Trabaja con Flask">
+   Trabaja con Flask
+</a>
+
+  
+    
+<a class="toc__page " href="/0.11/es/docs/working/django/" aria-label="Trabaja con Django">
+   Trabaja con Django
+</a>
+
+  
+    
+<a class="toc__page " href="/0.11/es/docs/working/fastapi/" aria-label="Trabaja con FastAPI">
+   Trabaja con FastAPI
+</a>
+
+  
+    
+<a class="toc__page " href="/0.11/es/docs/working/htmx/" aria-label="Trabaja con HTMX">
+   Trabaja con HTMX
+</a>
+
+  
+</div>
+  </details>
+  
+    
+<a class="toc__page " href="/0.11/es/docs/installable/" aria-label="Paquetes instalables">
+  <svg fill="currentColor" width="24" height="24" viewBox="144 144 512 512" xmlns="http://www.w3.org/2000/svg"><path d="m583.15 287.38-179.48-75.57v-.003906c-2.3477-.98438-4.9922-.98438-7.3359.0l-179.48 75.57-.003906.003906c-3.5 1.4766-5.7773 4.9062-5.7773 8.7031v207.82c0 3.8008 2.2773 7.2305 5.7773 8.7109l179.48 75.57h.003906c2.3438.98047 4.9883.98047 7.3359.0l179.48-75.57c3.5-1.4805 5.7773-4.9102 5.7773-8.7109v-207.82c0-3.7969-2.2773-7.2266-5.7773-8.7031zM4e2 361.407l-70.758-29.793 154.19-64.922c.28516-.13672.55859-.28516.82812-.44922l70.875 29.84zm0-130.65 60.043 25.281-153.45 64.617c-.51562.21875-1.0117.48828-1.4766.80078l-60.254-25.371zm-170.04 79.559 160.59 67.613v187.31L229.96 497.63zm179.48 254.93v-187.31l160.59-67.613v187.32z"/></svg> Paquetes instalables
+</a>
+
+  <details class="toc__section" open>
+    <summary>
+<a class="toc__page " aria-label="Herramientas">
+   Herramientas
+</a>
+</summary>
+    <div>
+    
+<a class="toc__page " href="/0.11/es/docs/tools/skill/" aria-label="Skill de Claude">
+   Skill de Claude
+</a>
+
+  
+    
+<a class="toc__page " href="/0.11/es/docs/tools/check/" aria-label="Línea de comandos">
+   Línea de comandos
+</a>
+
+  
+    
+<a class="toc__page " href="/0.11/es/docs/tools/vscode/" aria-label="Extensión de VSCode">
+   Extensión de VSCode
+</a>
+
+  
+</div>
+  </details>
+  
+    
+<a class="toc__page " href="/0.11/es/docs/from-jinjax/" aria-label="Migra de JinjaX a Jx">
+   Migra de JinjaX a Jx
+</a>
+
+  
+
+</div>
+	</div>
+</aside>
+      <div class="page">
+        <nav class="page__nav">
+  <button class="menu-trigger" popovertarget="sidebar-popover">Menú</button>
+  <button class="toc-trigger" popovertarget="pagetoc-popover">En esta página</button>
+  
+</nav>
+        <aside class="banner banner--warning">
+	<div class="wrapper">
+		<div>
+			Esta no es la última versión de la documentación. <a href="/"><strong>Haz clic aquí para ir a la última</strong>.</a>
+		</div>
+	</div>
+</aside>
+        <div class="page__wrapper">
+    <div class="page__content">
+      <h1>Assets</h1>
+      <p>Cualquier componente puede declarar las URLs de los archivos CSS y JavaScript que utiliza. Jx recolecta automáticamente estos assets de todos los componentes que uses y proporciona funciones simples para renderizarlos.</p>
+<h2 id="por-qué-assets-por-componente">¿Por qué assets por componente?</h2>
+<p>Los enfoques tradicionales ponen todo el CSS y JS en archivos globales. Esto tiene problemas:</p>
+<ul depth="0">
+<li><strong>Difícil de mantener</strong>: ¿Qué estilos pertenecen a qué componente?</li>
+<li><strong>Sobrecarga</strong>: Cargas todo aunque solo uses unos pocos componentes</li>
+<li><strong>Acoplamiento</strong>: No puedes mover/compartir componentes sin rastrear sus estilos</li>
+</ul>
+<p>Con assets por componente:</p>
+<ul depth="0">
+<li><strong>Portabilidad</strong>: Copias una carpeta de componente y sus assets vienen con ella</li>
+<li><strong>Claridad</strong>: Cada componente declara lo que necesita</li>
+<li><strong>Rendimiento</strong>: Solo cargas los assets de los componentes que realmente usas</li>
+<li><strong>Pruebas</strong>: Pruebas los estilos y el comportamiento del componente juntos</li>
+</ul>
+<h2 id="declarando-assets">Declarando assets</h2>
+<p>Usa los comentarios <code>{#css ... #}</code> y <code>{#js ... #}</code> al inicio de tu componente:</p>
+<div class="highlight lang-html+jinja"><span class="filename">components/card.jx</span><pre><code><span class="c">{#css card.css, animations.css #}</span>
+<span class="c">{#js card.js #}</span>
+<span class="c">{#def title #}</span>
+
+<span class="p">&lt;</span><span class="nt">div</span> <span class="na">class</span><span class="o">=</span><span class="s">"card"</span><span class="p">&gt;</span>
+  <span class="p">&lt;</span><span class="nt">h3</span><span class="p">&gt;</span><span class="cp">{{</span> <span class="nv">title</span> <span class="cp">}}</span><span class="p">&lt;/</span><span class="nt">h3</span><span class="p">&gt;</span>
+  <span class="p">&lt;</span><span class="nt">div</span> <span class="na">class</span><span class="o">=</span><span class="s">"card-body"</span><span class="p">&gt;</span>
+    <span class="cp">{{</span> <span class="nv">content</span> <span class="cp">}}</span>
+  <span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
+<span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
+</code></pre></div>
+<p>Múltiples archivos se separan por comas. Cada archivo puede ser:</p>
+<ul depth="0">
+<li><strong>Relativo</strong>: <code>card.css</code> (relativo a tus archivos estáticos)</li>
+<li><strong>Ruta absoluta</strong>: <code>/static/styles/global.css</code></li>
+<li><strong>URL</strong>: <code>https://cdn.example.com/library.js</code></li>
+</ul>
+<h2 id="el-global-assets">El global <code>assets</code></h2>
+<p>Cuando renderizas un componente, Jx proporciona un objeto global <code>assets</code> con métodos para recolectar y renderizar assets.</p>
+<h3 id="assetsrender"><code>assets.render()</code></h3>
+<p>El enfoque más simple; renderiza tanto CSS como JS:</p>
+<div class="highlight lang-html+jinja"><span class="filename">components/layout.jx</span><pre><code><span class="c">{#css layout.css #}</span>
+<span class="c">{#js layout.js #}</span>
+
+<span class="cp">&lt;!DOCTYPE html&gt;</span>
+<span class="p">&lt;</span><span class="nt">html</span><span class="p">&gt;</span>
+<span class="p">&lt;</span><span class="nt">head</span><span class="p">&gt;</span>
+  <span class="p">&lt;</span><span class="nt">title</span><span class="p">&gt;</span>My App<span class="p">&lt;/</span><span class="nt">title</span><span class="p">&gt;</span>
+  <span class="cp">{{</span> <span class="nv">assets.render</span><span class="o">()</span> <span class="cp">}}</span>
+<span class="p">&lt;/</span><span class="nt">head</span><span class="p">&gt;</span>
+<span class="p">&lt;</span><span class="nt">body</span><span class="p">&gt;</span>
+  <span class="cp">{{</span> <span class="nv">content</span> <span class="cp">}}</span>
+<span class="p">&lt;/</span><span class="nt">body</span><span class="p">&gt;</span>
+<span class="p">&lt;/</span><span class="nt">html</span><span class="p">&gt;</span>
+</code></pre></div>
+<p>Esto recolecta los assets del componente layout y todos los componentes que importa, luego los renderiza como etiquetas <code>&lt;link&gt;</code> y <code>&lt;script&gt;</code>.</p>
+<h3 id="assetsrender_css"><code>assets.render_css()</code></h3>
+<p>Renderiza solo CSS como etiquetas <code>&lt;link&gt;</code>:</p>
+<div class="highlight lang-html+jinja"><pre><code><span class="p">&lt;</span><span class="nt">head</span><span class="p">&gt;</span>
+  <span class="p">&lt;</span><span class="nt">title</span><span class="p">&gt;</span>My App<span class="p">&lt;/</span><span class="nt">title</span><span class="p">&gt;</span>
+  <span class="cp">{{</span> <span class="nv">assets.render_css</span><span class="o">()</span> <span class="cp">}}</span>
+<span class="p">&lt;/</span><span class="nt">head</span><span class="p">&gt;</span>
+</code></pre></div>
+<p><strong>Salida:</strong></p>
+<div class="highlight lang-html"><pre><code><span class="p">&lt;</span><span class="nt">link</span> <span class="na">rel</span><span class="o">=</span><span class="s">"stylesheet"</span> <span class="na">href</span><span class="o">=</span><span class="s">"layout.css"</span><span class="p">&gt;</span>
+<span class="p">&lt;</span><span class="nt">link</span> <span class="na">rel</span><span class="o">=</span><span class="s">"stylesheet"</span> <span class="na">href</span><span class="o">=</span><span class="s">"card.css"</span><span class="p">&gt;</span>
+<span class="p">&lt;</span><span class="nt">link</span> <span class="na">rel</span><span class="o">=</span><span class="s">"stylesheet"</span> <span class="na">href</span><span class="o">=</span><span class="s">"button.css"</span><span class="p">&gt;</span>
+</code></pre></div>
+<h3 id="assetsrender_jsmoduletrue-defertrue"><code>assets.render_js(module=True, defer=True)</code></h3>
+<p>Renderiza JavaScript como etiquetas <code>&lt;script&gt;</code>:</p>
+<div class="highlight lang-html+jinja"><pre><code><span class="p">&lt;</span><span class="nt">body</span><span class="p">&gt;</span>
+  <span class="cp">{{</span> <span class="nv">content</span> <span class="cp">}}</span>
+  <span class="cp">{{</span> <span class="nv">assets.render_js</span><span class="o">()</span> <span class="cp">}}</span>
+<span class="p">&lt;/</span><span class="nt">body</span><span class="p">&gt;</span>
+</code></pre></div>
+<p><strong>Salida (por defecto):</strong></p>
+<div class="highlight lang-html"><pre><code><span class="p">&lt;</span><span class="nt">script</span> <span class="na">type</span><span class="o">=</span><span class="s">"module"</span> <span class="na">src</span><span class="o">=</span><span class="s">"layout.js"</span><span class="p">&gt;&lt;/</span><span class="nt">script</span><span class="p">&gt;</span>
+<span class="p">&lt;</span><span class="nt">script</span> <span class="na">type</span><span class="o">=</span><span class="s">"module"</span> <span class="na">src</span><span class="o">=</span><span class="s">"card.js"</span><span class="p">&gt;&lt;/</span><span class="nt">script</span><span class="p">&gt;</span>
+</code></pre></div>
+<p><strong>Opciones:</strong></p>
+<ul depth="0">
+<li><code>module=True</code> (por defecto): Agrega <code>type=&quot;module&quot;</code></li>
+<li><code>module=False</code>: Scripts regulares</li>
+<li><code>defer=True</code>: Agrega el atributo <code>defer</code> (solo cuando <code>module=False</code>)</li>
+</ul>
+<div class="highlight lang-html+jinja"><pre><code><span class="c">{# Módulos ES (por defecto) #}</span>
+<span class="cp">{{</span> <span class="nv">assets.render_js</span><span class="o">()</span> <span class="cp">}}</span>
+<span class="c">{# &lt;script type="module" src="..."&gt;&lt;/script&gt; #}</span>
+
+<span class="c">{# Scripts regulares con defer #}</span>
+<span class="cp">{{</span> <span class="nv">assets.render_js</span><span class="o">(</span><span class="nv">module</span><span class="o">=</span><span class="kp">False</span><span class="o">)</span> <span class="cp">}}</span>
+<span class="c">{# &lt;script src="..." defer&gt;&lt;/script&gt; #}</span>
+
+<span class="c">{# Scripts regulares sin defer #}</span>
+<span class="cp">{{</span> <span class="nv">assets.render_js</span><span class="o">(</span><span class="nv">module</span><span class="o">=</span><span class="kp">False</span><span class="o">,</span> <span class="nv">defer</span><span class="o">=</span><span class="kp">False</span><span class="o">)</span> <span class="cp">}}</span>
+<span class="c">{# &lt;script src="..."&gt;&lt;/script&gt; #}</span>
+</code></pre></div>
+<h2 id="métodos-de-recolección">Métodos de recolección</h2>
+<p>Para mayor control, usa los métodos de recolección:</p>
+<h3 id="assetscollect_css"><code>assets.collect_css()</code></h3>
+<p>Devuelve una lista de todas las URLs de archivos CSS:</p>
+<div class="highlight lang-html+jinja"><pre><code><span class="cp">{%</span> <span class="k">for</span> <span class="nv">url</span> <span class="k">in</span> <span class="nv">assets.collect_css</span><span class="o">()</span> <span class="cp">%}</span>
+  <span class="p">&lt;</span><span class="nt">link</span> <span class="na">rel</span><span class="o">=</span><span class="s">"stylesheet"</span> <span class="na">href</span><span class="o">=</span><span class="s">"</span><span class="cp">{{</span> <span class="nv">url</span> <span class="cp">}}</span><span class="s">"</span><span class="p">&gt;</span>
+<span class="cp">{%</span> <span class="k">endfor</span> <span class="cp">%}</span>
+</code></pre></div>
+<h3 id="assetscollect_js"><code>assets.collect_js()</code></h3>
+<p>Devuelve una lista de todas las URLs de archivos JS:</p>
+<div class="highlight lang-html+jinja"><pre><code><span class="cp">{%</span> <span class="k">for</span> <span class="nv">url</span> <span class="k">in</span> <span class="nv">assets.collect_js</span><span class="o">()</span> <span class="cp">%}</span>
+  <span class="p">&lt;</span><span class="nt">script</span> <span class="na">type</span><span class="o">=</span><span class="s">"module"</span> <span class="na">src</span><span class="o">=</span><span class="s">"</span><span class="cp">{{</span> <span class="nv">url</span> <span class="cp">}}</span><span class="s">"</span><span class="p">&gt;&lt;/</span><span class="nt">script</span><span class="p">&gt;</span>
+<span class="cp">{%</span> <span class="k">endfor</span> <span class="cp">%}</span>
+</code></pre></div>
+<h2 id="cómo-funciona-la-recolección-de-assets">Cómo funciona la recolección de assets</h2>
+<p>Jx recolecta los assets recorriendo el árbol de componentes:</p>
+<ol depth="0">
+<li>Comienza con el componente raíz que estás renderizando</li>
+<li>Recolecta sus declaraciones de CSS y JS</li>
+<li>Recolecta recursivamente desde cada componente importado</li>
+<li>Deduplica (cada archivo aparece solo una vez)</li>
+<li>Devuelve en orden de dependencia</li>
+</ol>
+<p><strong>Ejemplo:</strong></p>
+<div class="highlight lang-html+jinja"><span class="filename">page.jx</span><pre><code><span class="c">{#import "./layout.jx" as Layout #}</span>
+<span class="c">{#import "./card.jx" as Card #}</span>
+<span class="c">{#css page.css #}</span>
+
+<span class="p">&lt;</span><span class="nt">Layout</span><span class="p">&gt;</span>
+  <span class="p">&lt;</span><span class="nt">Card</span><span class="p">&gt;</span>...<span class="p">&lt;/</span><span class="nt">Card</span><span class="p">&gt;</span>
+<span class="p">&lt;/</span><span class="nt">Layout</span><span class="p">&gt;</span>
+</code></pre></div>
+<div class="highlight lang-html+jinja"><span class="filename">layout.jx</span><pre><code><span class="c">{#import "./header.jx" as Header #}</span>
+<span class="c">{#css layout.css #}</span>
+
+<span class="p">&lt;</span><span class="nt">div</span><span class="p">&gt;</span>
+  <span class="p">&lt;</span><span class="nt">Header</span> <span class="p">/&gt;</span>
+  <span class="cp">{{</span> <span class="nv">content</span> <span class="cp">}}</span>
+<span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
+</code></pre></div>
+<div class="highlight lang-html+jinja"><span class="filename">header.jx</span><pre><code><span class="c">{#css header.css #}</span>
+<span class="p">&lt;</span><span class="nt">header</span><span class="p">&gt;</span>...<span class="p">&lt;/</span><span class="nt">header</span><span class="p">&gt;</span>
+</code></pre></div>
+<div class="highlight lang-html+jinja"><span class="filename">card.jx</span><pre><code><span class="c">{#css card.css #}</span>
+<span class="p">&lt;</span><span class="nt">div</span> <span class="na">class</span><span class="o">=</span><span class="s">"card"</span><span class="p">&gt;</span><span class="cp">{{</span> <span class="nv">content</span> <span class="cp">}}</span><span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
+</code></pre></div>
+<p><strong>CSS recolectado (en orden):</strong></p>
+<pre><code>page.css
+layout.css
+header.css
+card.css</code></pre>
+<p>Los assets de cada componente importado se recolectan recursivamente.</p>
+<h2 id="urls-de-assets">URLs de assets</h2>
+<p>Jx no procesa ni reescribe las URLs de los assets; se usan exactamente como las escribes.</p>
+<h3 id="urls-relativas">URLs relativas</h3>
+<div class="highlight lang-html+jinja"><pre><code><span class="c">{#css card.css #}</span>
+<span class="c">{#js card.js #}</span>
+</code></pre></div>
+<p><strong>Salida:</strong></p>
+<div class="highlight lang-html"><pre><code><span class="p">&lt;</span><span class="nt">link</span> <span class="na">rel</span><span class="o">=</span><span class="s">"stylesheet"</span> <span class="na">href</span><span class="o">=</span><span class="s">"card.css"</span><span class="p">&gt;</span>
+<span class="p">&lt;</span><span class="nt">script</span> <span class="na">type</span><span class="o">=</span><span class="s">"module"</span> <span class="na">src</span><span class="o">=</span><span class="s">"card.js"</span><span class="p">&gt;&lt;/</span><span class="nt">script</span><span class="p">&gt;</span>
+</code></pre></div>
+<p>Cómo se resuelvan estas URLs depende de la ruta base de tu HTML y la configuración del servidor.</p>
+<h2 id="organizando-los-assets">Organizando los assets</h2>
+<h3 id="opción-1-mantén-los-assets-junto-a-los-componentes">Opción 1: Mantén los assets junto a los componentes</h3>
+<pre><code>components/
+  card/
+    card.jx
+    card.css
+    card.js
+  button/
+    button.jx
+    button.css
+    button.js</code></pre>
+<div class="highlight lang-html+jinja"><span class="filename">components/card/card.jx</span><pre><code><span class="c">{#css /static/components/card/card.css #}</span>
+<span class="c">{#js /static/components/card/card.js #}</span>
+</code></pre></div>
+<h3 id="opción-2-pon-los-assets-de-los-componentes-en-una-carpeta-estática">Opción 2: Pon los assets de los componentes en una carpeta estática</h3>
+<p>Mantén los componentes y los assets separados:</p>
+<pre><code>components/
+  card.jx
+  button.jx
+static/
+  css/
+    card.css
+    button.css
+  js/
+    card.js
+    button.js</code></pre>
+<p>Usa rutas absolutas:</p>
+<div class="highlight lang-html+jinja"><span class="filename">components/card.jx</span><pre><code><span class="c">{#css /static/css/card.css #}</span>
+<span class="c">{#js /static/js/card.js #}</span>
+</code></pre></div>
+<div class="highlight lang-html+jinja"><span class="filename">components/layout.jx</span><pre><code><span class="cp">{{</span> <span class="nv">assets.render</span><span class="o">()</span> <span class="cp">}}</span>
+</code></pre></div>
+<p>O relativas y usa tu framework web para resolverlas:</p>
+<div class="highlight lang-html+jinja"><span class="filename">components/card.jx</span><pre><code><span class="c">{#css css/card.css #}</span>
+<span class="c">{#js js/card.js #}</span>
+</code></pre></div>
+<div class="highlight lang-html+jinja"><span class="filename">components/layout.jx</span><pre><code><span class="cp">{%</span> <span class="k">for</span> <span class="nv">name</span> <span class="k">in</span> <span class="nv">assets.collect_css</span><span class="o">()</span> <span class="cp">%}</span>
+  <span class="p">&lt;</span><span class="nt">link</span> <span class="na">rel</span><span class="o">=</span><span class="s">"stylesheet"</span> <span class="na">href</span><span class="o">=</span><span class="s">"</span><span class="cp">{{</span> <span class="nv">url_for</span><span class="o">(</span><span class="s1">'static'</span><span class="o">,</span> <span class="nv">filename</span><span class="o">=</span><span class="nv">name</span><span class="o">)</span> <span class="cp">}}</span><span class="s">"</span><span class="p">&gt;</span>
+<span class="cp">{%</span> <span class="k">endfor</span> <span class="cp">%}</span>
+<span class="cp">{%</span> <span class="k">for</span> <span class="nv">name</span> <span class="k">in</span> <span class="nv">assets.collect_js</span><span class="o">()</span> <span class="cp">%}</span>
+  <span class="p">&lt;</span><span class="nt">script</span> <span class="na">type</span><span class="o">=</span><span class="s">"module"</span> <span class="na">src</span><span class="o">=</span><span class="s">"</span><span class="cp">{{</span> <span class="nv">url_for</span><span class="o">(</span><span class="s1">'static'</span><span class="o">,</span> <span class="nv">filename</span><span class="o">=</span><span class="nv">name</span><span class="o">)</span> <span class="cp">}}</span><span class="s">"</span><span class="p">&gt;&lt;/</span><span class="nt">script</span><span class="p">&gt;</span>
+<span class="cp">{%</span> <span class="k">endfor</span> <span class="cp">%}</span>
+</code></pre></div>
+<h3 id="opción-3-integración-con-herramientas-de-build">Opción 3: Integración con herramientas de build</h3>
+<p>Usa Vite, Webpack u otro bundler:</p>
+<div class="highlight lang-html+jinja"><span class="filename">components/card.jx</span><pre><code><span class="c">{#css /dist/card.css #}</span>
+<span class="c">{#js /dist/card.js #}</span>
+</code></pre></div>
+<p>Tu herramienta de build generará los archivos con hashes para invalidar la caché:</p>
+<div class="highlight lang-html"><pre><code><span class="p">&lt;</span><span class="nt">link</span> <span class="na">rel</span><span class="o">=</span><span class="s">"stylesheet"</span> <span class="na">href</span><span class="o">=</span><span class="s">"/dist/card.abc123.css"</span><span class="p">&gt;</span>
+<span class="p">&lt;</span><span class="nt">script</span> <span class="na">type</span><span class="o">=</span><span class="s">"module"</span> <span class="na">src</span><span class="o">=</span><span class="s">"/dist/card.def456.js"</span><span class="p">&gt;&lt;/</span><span class="nt">script</span><span class="p">&gt;</span>
+</code></pre></div>
+<h2 id="buenas-prácticas">Buenas prácticas</h2>
+<h3 id="1-declara-las-dependencias-de-terceros">1. Declara las dependencias de terceros</h3>
+<div class="highlight lang-html+jinja"><pre><code><span class="c">{# ✅ Bien - dependencias explícitas #}</span>
+<span class="c">{#css https://cdn.example.com/library.css #}</span>
+<span class="c">{#import "./component-using-library.jx" as Component #}</span>
+</code></pre></div>
+<h3 id="2-mantén-los-archivos-de-assets-pequeños">2. Mantén los archivos de assets pequeños</h3>
+<p>Cada componente debería tener estilos y scripts enfocados:</p>
+<div class="highlight lang-html+jinja"><pre><code><span class="c">{# ✅ Bien - componente enfocado #}</span>
+<span class="c">{#css button.css #}</span>  <span class="c">{# ~2KB #}</span>
+<span class="c">{#js button.js #}</span>    <span class="c">{# ~1KB #}</span>
+
+<span class="c">{# ❌ Mal - demasiadas cosas #}</span>
+<span class="c">{#css button-and-everything-else.css #}</span>  <span class="c">{# ~50KB #}</span>
+</code></pre></div>
+<h3 id="3-usa-css-con-scope">3. Usa CSS con scope</h3>
+<div class="highlight lang-css"><pre><code><span class="c">/* ✅ Bien - con scope para el componente */</span>
+<span class="p">.</span><span class="nc">Card</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="k">padding</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="kt">rem</span><span class="p">;</span>
+<span class="p">}</span>
+<span class="p">.</span><span class="nc">Card__title</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="k">font-size</span><span class="p">:</span><span class="w"> </span><span class="mf">1.5</span><span class="kt">rem</span><span class="p">;</span>
+<span class="p">}</span>
+
+<span class="c">/* ❌ Mal - afectará a todo */</span>
+<span class="nt">h3</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="k">font-size</span><span class="p">:</span><span class="w"> </span><span class="mf">1.5</span><span class="kt">rem</span><span class="p">;</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>Los navegadores modernos admiten <a href="https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_nesting">CSS nesting</a>:</p>
+<div class="highlight lang-css"><pre><code><span class="p">.</span><span class="nc">Card</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="k">padding</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="kt">rem</span><span class="p">;</span>
+
+<span class="w">  </span><span class="err">&amp;</span><span class="w"> </span><span class="err">h3</span><span class="w"> </span><span class="err">{</span>
+<span class="w">    </span><span class="k">font-size</span><span class="p">:</span><span class="w"> </span><span class="mf">1.5</span><span class="kt">rem</span><span class="p">;</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="err">}</span>
+</code></pre></div>
+<h2 id="no-se-requiere-middleware">No se requiere middleware</h2>
+<p>Jx no requiere middleware para servir los assets de los componentes. Los sirves como prefieras:</p>
+<ul depth="0">
+<li><strong>Archivos estáticos</strong>: Configura tu framework web para servir desde <code>static/</code></li>
+<li><strong>CDN</strong>: Sube a S3/CloudFront y referencia esas URLs</li>
+<li><strong>Herramientas de build</strong>: Usa Vite/Webpack para empaquetar y servir</li>
+<li><strong>Proxy inverso</strong>: Nginx/Caddy sirven archivos estáticos</li>
+</ul>
+<p>Jx solo recolecta las URLs que declaras y las renderiza como etiquetas.</p>
+<h2 id="consideraciones-de-rendimiento">Consideraciones de rendimiento</h2>
+<h3 id="deduplicación-de-assets">Deduplicación de assets</h3>
+<p>Jx deduplica automáticamente los assets. Si múltiples componentes declaran el mismo archivo CSS, se incluye solo una vez:</p>
+<div class="highlight lang-html+jinja"><pre><code><span class="c">{# card.jx usa common.css #}</span>
+<span class="c">{# button.jx usa common.css #}</span>
+<span class="c">{# page.jx usa ambos #}</span>
+</code></pre></div>
+<p>Resulta en:</p>
+<div class="highlight lang-html"><pre><code><span class="p">&lt;</span><span class="nt">link</span> <span class="na">rel</span><span class="o">=</span><span class="s">"stylesheet"</span> <span class="na">href</span><span class="o">=</span><span class="s">"common.css"</span><span class="p">&gt;</span>  <span class="cm">&lt;!-- ¡Solo una vez! --&gt;</span>
+<span class="p">&lt;</span><span class="nt">link</span> <span class="na">rel</span><span class="o">=</span><span class="s">"stylesheet"</span> <span class="na">href</span><span class="o">=</span><span class="s">"card.css"</span><span class="p">&gt;</span>
+<span class="p">&lt;</span><span class="nt">link</span> <span class="na">rel</span><span class="o">=</span><span class="s">"stylesheet"</span> <span class="na">href</span><span class="o">=</span><span class="s">"button.css"</span><span class="p">&gt;</span>
+</code></pre></div>
+<h3 id="orden-de-carga">Orden de carga</h3>
+<p>Los assets se recolectan en orden de dependencia:</p>
+<ol depth="0">
+<li>Primero los assets del componente padre</li>
+<li>Luego los assets de los componentes importados</li>
+<li>En el orden en que se importan</li>
+</ol>
+<p>Esto asegura una resolución correcta de la cascada y las dependencias.</p>
+
+      <nav class="page__pager">
+  <a href="/0.11/es/docs/attrs/" aria-label="Attrs" class="prev">
+    <dl>
+      <dt>Anterior</dt>
+      <dd>Attrs</dd>
+    </dl>
+  </a>
+  <a href="/0.11/es/docs/api/catalog/" aria-label="Clase jx.Catalog" class="next">
+    <dl>
+      <dt>Siguiente</dt>
+      <dd>Clase jx.Catalog</dd>
+    </dl>
+  </a>
+</nav>
+    </div>
+    <nav class="page__toc" id="pagetoc-popover" popover="auto">
+<a class="top-link" href="#">Volver arriba</a>
+<h4><a href="#">En esta página</a></h4>
+
+	<ul>
+	<li class="level--2"><a href="#por-qué-assets-por-componente">¿Por qué assets por componente?</a></li>
+	<li class="level--2"><a href="#declarando-assets">Declarando assets</a></li>
+	<li class="level--2"><a href="#el-global-assets">El global assets</a></li>
+	<li class="level--3"><a href="#assetsrender">assets.render()</a></li>
+	<li class="level--3"><a href="#assetsrender_css">assets.render_css()</a></li>
+	<li class="level--3"><a href="#assetsrender_jsmoduletrue-defertrue">assets.render_js(module=True, defer=True)</a></li>
+	<li class="level--2"><a href="#métodos-de-recolección">Métodos de recolección</a></li>
+	<li class="level--3"><a href="#assetscollect_css">assets.collect_css()</a></li>
+	<li class="level--3"><a href="#assetscollect_js">assets.collect_js()</a></li>
+	<li class="level--2"><a href="#cómo-funciona-la-recolección-de-assets">Cómo funciona la recolección de assets</a></li>
+	<li class="level--2"><a href="#urls-de-assets">URLs de assets</a></li>
+	<li class="level--3"><a href="#urls-relativas">URLs relativas</a></li>
+	<li class="level--2"><a href="#organizando-los-assets">Organizando los assets</a></li>
+	<li class="level--3"><a href="#opción-1-mantén-los-assets-junto-a-los-componentes">Opción 1: Mantén los assets junto a los componentes</a></li>
+	<li class="level--3"><a href="#opción-2-pon-los-assets-de-los-componentes-en-una-carpeta-estática">Opción 2: Pon los assets de los componentes en una carpeta estática</a></li>
+	<li class="level--3"><a href="#opción-3-integración-con-herramientas-de-build">Opción 3: Integración con herramientas de build</a></li>
+	<li class="level--2"><a href="#buenas-prácticas">Buenas prácticas</a></li>
+	<li class="level--3"><a href="#1-declara-las-dependencias-de-terceros">1. Declara las dependencias de terceros</a></li>
+	<li class="level--3"><a href="#2-mantén-los-archivos-de-assets-pequeños">2. Mantén los archivos de assets pequeños</a></li>
+	<li class="level--3"><a href="#3-usa-css-con-scope">3. Usa CSS con scope</a></li>
+	<li class="level--2"><a href="#no-se-requiere-middleware">No se requiere middleware</a></li>
+	<li class="level--2"><a href="#consideraciones-de-rendimiento">Consideraciones de rendimiento</a></li>
+	<li class="level--3"><a href="#deduplicación-de-assets">Deduplicación de assets</a></li>
+	<li class="level--3"><a href="#orden-de-carga">Orden de carga</a></li>
+	
+	</ul>
+
+</nav>
+  </div>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    window.strings = {
+      COPY: "Copiar",
+      COPIED: "Copiado",
+      NO_RESULTS_FOUND: "No se encontraron resultados",
+    };
+  </script>
+</body>
+</html>

@@ -56,6 +56,13 @@ jobs:
   upload:
     needs: build
     runs-on: ubuntu-latest
+    environment:
+      name: pypi
+      url: https://pypi.org/p/jx
+    permissions:
+      # Required for PyPI Trusted Publishing
+      id-token: write
+      contents: read
     steps:
       - uses: actions/download-artifact@v8
         with:
@@ -70,6 +77,4 @@ jobs:
         run: ls -l dist
 
       - name: "Uploads to PyPI"
-        run: uv publish dist/*
-        env:
-          UV_PUBLISH_TOKEN: ${{ secrets.TOKEN_PYPI }}
+        run: uv publish --trusted-publishing always dist/*

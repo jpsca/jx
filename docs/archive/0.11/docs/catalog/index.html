@@ -1,0 +1,733 @@
+<!DOCTYPE html>
+<html lang="en" class="cs-dark">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>Catalog | Jx</title>
+
+<meta content="ie=edge" http-equiv="x-ua-compatible" />
+<meta name="handheldfriendly" content="true" />
+<meta name="viewport" content="initial-scale=1, width=device-width" />
+
+<script src="/0.11/assets/js/color-scheme.js?v=68e9502f"></script>
+<link rel="stylesheet" href="/0.11/assets/css/base.css?v=69837973" />
+<link rel="stylesheet" href="/0.11/assets/css/layout.css?v=69f0cd39" />
+<link rel="stylesheet" href="/0.11/assets/css/custom.css?v=6b1192da" />
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Catalog",
+  "description": "Configuring and using the Jx Catalog",
+  "url": "https://jx.scaletti.dev/0.11/0.11/docs/catalog/",
+  "image": "https://jx.scaletti.dev/0.11/assets/images/opengraph.png",
+  "datePublished": "2026-12-03",
+}
+</script>
+
+<link rel="canonical" href="https://jx.scaletti.dev/0.11/0.11/docs/catalog/" />
+<link rel="icon" href="/0.11/assets/images/favicon.svg" />
+<link rel="apple-touch-icon" href="/0.11/assets/images/apple-touch-icon.png?v=69174938" />
+<link rel="sitemap" href="https://jx.scaletti.dev/0.11/sitemap.xml" type="application/xml" title="Sitemap">
+<meta name="description" content="Configuring and using the Jx Catalog" />
+
+<meta property="og:site_name" content="Jx" />
+<meta property="og:title" content="Catalog" />
+<meta property="og:description" content="Configuring and using the Jx Catalog" />
+<meta property="og:image" content="https://jx.scaletti.dev/0.11/assets/images/opengraph.png" />
+<meta property="og:url" content="https://jx.scaletti.dev/0.11/0.11/docs/catalog/" />
+<meta property="og:type" content="website" />
+
+<meta name="twitter:title" content="Catalog" />
+<meta name="twitter:description" content="Configuring and using the Jx Catalog" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:image" content="https://jx.scaletti.dev/0.11/assets/images/opengraph.png" />
+<meta name="twitter:image:alt" content="Jx" />
+
+<script type="module" src="/0.11/assets/js/turbo.min.js?v=692bc3e0"></script>
+<script type="module" src="/0.11/assets/js/script.js?v=id-206bf819e5204c85b897de808f67b2ef"></script>
+<script src="/0.11/assets/js/lunr.min.js"></script>
+<script defer data-domain="jx.scaletti.dev" src="https://watcher.scaletti.dev/js/script.hash.outbound-links.js"></script>
+<script>window.plausible = window.plausible || function() { (window.plausible.q = window.plausible.q || []).push(arguments) }</script>
+</head>
+
+<body class="page-0.11-catalog has-sidebar">
+  <div class="layout">
+    <header class="header">
+	<nav class="wrapper">
+		<a class="header__brand" href="/" aria-label="Jx">
+			<img src="/0.11/assets/images/logo-jx.svg?v=69174a8f" alt="Jx" />
+		</a>
+		<div class="header__links">
+			<a href="/0.11/docs/">
+				<span>Documentation</span>
+			</a>
+			<a href="https://github.com/jpsca/jx/" target="_blank" rel="noopener">
+				<svg fill="currentColor" viewBox="0 0 16 16" width="16" height="16" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <path d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"></path>
+</svg>
+				<span>Code</span>
+			</a>
+			<a href="https://discord.gg/aWVP3F4abD" target="_blank" rel="noopener">
+				<svg fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg" xml:space="preserve" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"></path><path d="M8 12a1 1 0 1 0 2 0a1 1 0 0 0 -2 0"></path><path d="M14 12a1 1 0 1 0 2 0a1 1 0 0 0 -2 0"></path><path d="M15.5 17c0 1 1.5 3 2 3c1.5 0 2.833 -1.667 3.5 -3c.667 -1.667 .5 -5.833 -1.5 -11.5c-1.457 -1.015 -3 -1.34 -4.5 -1.5l-.972 1.923a11.913 11.913 0 0 0 -4.053 0l-.975 -1.923c-1.5 .16 -3.043 .485 -4.5 1.5c-2 5.667 -2.167 9.833 -1.5 11.5c.667 1.333 2 3 3.5 3c.5 0 2 -2 2 -3"></path><path d="M7 16.5c3.5 1 6.5 1 10 0"></path>
+</svg>
+				<span>Help</span>
+			</a>
+		</div>
+
+		
+		<div class="language variant-popover">
+	<button type="button" tabindex="0">
+		<svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" width="24" height="24" viewBox="0 0 24 24"><path d="m12.87 15.07-2.54-2.51.03-.03A17.52 17.52 0 0 0 14.07 6H17V4h-7V2H8v2H1v2h11.17C11.5 7.92 10.44 9.75 9 11.35 8.07 10.32 7.3 9.19 6.69 8h-2c.73 1.63 1.73 3.17 2.98 4.56l-5.09 5.02L4 19l5-5 3.11 3.11.76-2.04M18.5 10h-2L12 22h2l1.12-3h4.75L21 22h2l-4.5-12m-2.62 7 1.62-4.33L19.12 17h-3.24Z"></path></svg>
+	</button>
+	<div class="popover" role="menu">
+		<div>
+			<a href="/" class="selected" tabindex="0">English</a>
+			<a href="/es/"  tabindex="0">Español</a>
+			
+		</div>
+	</div>
+</div>
+		<a class="header__search" href="/0.11/search/">
+			<svg width="24" height="24" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+				<path stroke-linecap="round" stroke-linejoin="round" d="m21 21-5.197-5.197m0 0A7.5 7.5 0 1 0 5.196 5.196a7.5 7.5 0 0 0 10.607 10.607Z" />
+			</svg>
+		</a>
+		<div class="color-scheme" aria-label="Color scheme selector">
+  <button type="button" class="system" title="Switch to dark mode" data-next="dark">
+    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+      <path d="M3.9 12c0-1.71 1.39-3.1 3.1-3.1h4V7H7a5 5 0 0 0-5 5 5 5 0 0 0 5 5h4v-1.9H7c-1.71 0-3.1-1.39-3.1-3.1M8 13h8v-2H8zm9-6h-4v1.9h4c1.71 0 3.1 1.39 3.1 3.1s-1.39 3.1-3.1 3.1h-4V17h4a5 5 0 0 0 5-5 5 5 0 0 0-5-5"></path>
+    </svg>
+  </button>
+  <button type="button" class="dark" title="Switch to light mode" data-next="light">
+    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+      <path fill-rule="evenodd" d="M9.528 1.718a.75.75 0 01.162.819A8.97 8.97 0 009 6a9 9 0 009 9 8.97 8.97 0 003.463-.69.75.75 0 01.981.98 10.503 10.503 0 01-9.694 6.46c-5.799 0-10.5-4.701-10.5-10.5 0-4.368 2.667-8.112 6.46-9.694a.75.75 0 01.818.162z" clip-rule="evenodd"></path>
+    </svg>
+  </button>
+  <button type="button" class="light" title="Switch to system preference" data-next="system">
+    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+      <path d="M12 2.25a.75.75 0 01.75.75v2.25a.75.75 0 01-1.5 0V3a.75.75 0 01.75-.75zM7.5 12a4.5 4.5 0 119 0 4.5 4.5 0 01-9 0zM18.894 6.166a.75.75 0 00-1.06-1.06l-1.591 1.59a.75.75 0 101.06 1.061l1.591-1.59zM21.75 12a.75.75 0 01-.75.75h-2.25a.75.75 0 010-1.5H21a.75.75 0 01.75.75zM17.834 18.894a.75.75 0 001.06-1.06l-1.59-1.591a.75.75 0 10-1.061 1.06l1.59 1.591zM12 18a.75.75 0 01.75.75V21a.75.75 0 01-1.5 0v-2.25A.75.75 0 0112 18zM7.758 17.303a.75.75 0 00-1.061-1.06l-1.591 1.59a.75.75 0 001.06 1.061l1.591-1.59zM6 12a.75.75 0 01-.75.75H3a.75.75 0 010-1.5h2.25A.75.75 0 016 12zM6.697 7.757a.75.75 0 001.06-1.06l-1.59-1.591a.75.75 0 00-1.061 1.06l1.59 1.591z"></path>
+    </svg>
+  </button>
+</div>
+	</nav>
+</header>
+
+    <main class="main">
+      <aside class="sidebar" id="sidebar-popover" popover="auto">
+	<div data-preserve-scroll>
+		<div class="sidebar__variants">
+			
+			<div class="language variant-popover">
+	<button type="button" tabindex="0">
+		<svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" width="24" height="24" viewBox="0 0 24 24"><path d="m12.87 15.07-2.54-2.51.03-.03A17.52 17.52 0 0 0 14.07 6H17V4h-7V2H8v2H1v2h11.17C11.5 7.92 10.44 9.75 9 11.35 8.07 10.32 7.3 9.19 6.69 8h-2c.73 1.63 1.73 3.17 2.98 4.56l-5.09 5.02L4 19l5-5 3.11 3.11.76-2.04M18.5 10h-2L12 22h2l1.12-3h4.75L21 22h2l-4.5-12m-2.62 7 1.62-4.33L19.12 17h-3.24Z"></path></svg>
+	</button>
+	<div class="popover" role="menu">
+		<div>
+			<a href="/" class="selected" tabindex="0">English</a>
+			<a href="/es/"  tabindex="0">Español</a>
+			
+		</div>
+	</div>
+</div>
+			<div class="color-scheme" aria-label="Color scheme selector">
+  <button type="button" class="system" title="Switch to dark mode" data-next="dark">
+    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+      <path d="M3.9 12c0-1.71 1.39-3.1 3.1-3.1h4V7H7a5 5 0 0 0-5 5 5 5 0 0 0 5 5h4v-1.9H7c-1.71 0-3.1-1.39-3.1-3.1M8 13h8v-2H8zm9-6h-4v1.9h4c1.71 0 3.1 1.39 3.1 3.1s-1.39 3.1-3.1 3.1h-4V17h4a5 5 0 0 0 5-5 5 5 0 0 0-5-5"></path>
+    </svg>
+  </button>
+  <button type="button" class="dark" title="Switch to light mode" data-next="light">
+    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+      <path fill-rule="evenodd" d="M9.528 1.718a.75.75 0 01.162.819A8.97 8.97 0 009 6a9 9 0 009 9 8.97 8.97 0 003.463-.69.75.75 0 01.981.98 10.503 10.503 0 01-9.694 6.46c-5.799 0-10.5-4.701-10.5-10.5 0-4.368 2.667-8.112 6.46-9.694a.75.75 0 01.818.162z" clip-rule="evenodd"></path>
+    </svg>
+  </button>
+  <button type="button" class="light" title="Switch to system preference" data-next="system">
+    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+      <path d="M12 2.25a.75.75 0 01.75.75v2.25a.75.75 0 01-1.5 0V3a.75.75 0 01.75-.75zM7.5 12a4.5 4.5 0 119 0 4.5 4.5 0 01-9 0zM18.894 6.166a.75.75 0 00-1.06-1.06l-1.591 1.59a.75.75 0 101.06 1.061l1.591-1.59zM21.75 12a.75.75 0 01-.75.75h-2.25a.75.75 0 010-1.5H21a.75.75 0 01.75.75zM17.834 18.894a.75.75 0 001.06-1.06l-1.59-1.591a.75.75 0 10-1.061 1.06l1.59 1.591zM12 18a.75.75 0 01.75.75V21a.75.75 0 01-1.5 0v-2.25A.75.75 0 0112 18zM7.758 17.303a.75.75 0 00-1.061-1.06l-1.591 1.59a.75.75 0 001.06 1.061l1.591-1.59zM6 12a.75.75 0 01-.75.75H3a.75.75 0 010-1.5h2.25A.75.75 0 016 12zM6.697 7.757a.75.75 0 001.06-1.06l-1.59-1.591a.75.75 0 00-1.061 1.06l1.59 1.591z"></path>
+    </svg>
+  </button>
+</div>
+		</div>
+		<form class="search" action="/0.11/search/" method="get">
+			<input type="search" placeholder="Search docs…" class="search-box" name="q" />
+			<button type="submit" aria-label="Search">
+			<svg fill="none" height="24" viewBox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg">
+				<path
+				d="m16.1909 17.8535c-1.8921 1.4686-4.2727 2.161-6.65733 1.9363-2.38461-.2248-4.59395-1.3499-6.17829-3.1462-1.58433-1.7963-2.424578-4.1289-2.3497-6.5229.07489-2.39402 1.05927-4.66953 2.75277-6.36333 1.6938-1.6935 3.9693-2.67788 6.36335-2.75276 2.394-.074885 4.7266.76536 6.5229 2.3497 1.7963 1.58433 2.9214 3.79367 3.1461 6.17828.2248 2.38461-.4676 4.76531-1.9362 6.65731l4.7709 4.7709c.1549.1439.2682.3269.3278.5297.0597.2029.0635.4181.0111.6229-.0523.2048-.159.3918-.3087.5411s-.3369.2555-.5419.3073c-.2046.0524-.4195.0488-.6222-.0106s-.3857-.1723-.5297-.3268zm1.2869-7.4388c.014-.93601-.1583-1.86541-.5069-2.73418-.3485-.86877-.8663-1.65956-1.5232-2.32638-.657-.66681-1.44-1.19634-2.3034-1.55778-.8635-.36144-1.7902-.54758-2.7263-.54758-.93608 0-1.86281.18614-2.72629.54758-.86347.36144-1.64646.89097-2.30341 1.55778-.65695.66682-1.17475 1.45761-1.52327 2.32638-.34853.86877-.52083 1.79817-.50687 2.73418.02765 1.8541.78361 3.623 2.10458 4.9244 1.32096 1.3014 3.10089 2.0309 4.95526 2.0309 1.8543 0 3.6343-.7295 4.9552-2.0309 1.321-1.3014 2.077-3.0703 2.1046-4.9244z"
+				fill="currentColor"
+				></path>
+			</svg>
+			</button>
+		</form>
+		<div class="toc">
+  
+    
+<a class="toc__page " href="/0.11/docs/quickstart/" aria-label="Quickstart">
+   Quickstart
+</a>
+
+  
+    
+<a class="toc__page toc__page--selected" href="/0.11/docs/catalog/" aria-label="Catalog">
+   Catalog
+</a>
+
+  
+    
+<a class="toc__page " href="/0.11/docs/components/" aria-label="Components">
+   Components
+</a>
+
+  
+    
+<a class="toc__page " href="/0.11/docs/attrs/" aria-label="Attrs">
+   Attrs
+</a>
+
+  
+    
+<a class="toc__page " href="/0.11/docs/assets/" aria-label="Assets">
+   Assets
+</a>
+
+  <details class="toc__section" open>
+    <summary>
+<a class="toc__page " aria-label="API">
+   API
+</a>
+</summary>
+    <div>
+    
+<a class="toc__page " href="/0.11/docs/api/catalog/" aria-label="Catalog class">
+   Catalog class
+</a>
+
+  
+    
+<a class="toc__page " href="/0.11/docs/api/attrs/" aria-label="jx.Attrs class">
+   jx.Attrs class
+</a>
+
+  
+</div>
+  </details>
+  <details class="toc__section" open>
+    <summary>
+<a class="toc__page " aria-label="Recipes">
+   Recipes
+</a>
+</summary>
+    <div>
+    
+<a class="toc__page " href="/0.11/docs/recipes/layouts/" aria-label="Layout Components">
+   Layout Components
+</a>
+
+  
+    
+<a class="toc__page " href="/0.11/docs/recipes/icons/" aria-label="SVG Icons">
+   SVG Icons
+</a>
+
+  
+</div>
+  </details>
+  <details class="toc__section" open>
+    <summary>
+<a class="toc__page " aria-label="Working with">
+   Working with
+</a>
+</summary>
+    <div>
+    
+<a class="toc__page " href="/0.11/docs/working/flask/" aria-label="Working with Flask">
+   Working with Flask
+</a>
+
+  
+    
+<a class="toc__page " href="/0.11/docs/working/django/" aria-label="Working with Django">
+   Working with Django
+</a>
+
+  
+    
+<a class="toc__page " href="/0.11/docs/working/fastapi/" aria-label="Working with FastAPI">
+   Working with FastAPI
+</a>
+
+  
+    
+<a class="toc__page " href="/0.11/docs/working/htmx/" aria-label="Working with htmx">
+   Working with htmx
+</a>
+
+  
+</div>
+  </details>
+  
+    
+<a class="toc__page " href="/0.11/docs/installable/" aria-label="Installable Packages">
+  <svg fill="currentColor" width="24" height="24" viewBox="144 144 512 512" xmlns="http://www.w3.org/2000/svg"><path d="m583.15 287.38-179.48-75.57v-.003906c-2.3477-.98438-4.9922-.98438-7.3359.0l-179.48 75.57-.003906.003906c-3.5 1.4766-5.7773 4.9062-5.7773 8.7031v207.82c0 3.8008 2.2773 7.2305 5.7773 8.7109l179.48 75.57h.003906c2.3438.98047 4.9883.98047 7.3359.0l179.48-75.57c3.5-1.4805 5.7773-4.9102 5.7773-8.7109v-207.82c0-3.7969-2.2773-7.2266-5.7773-8.7031zM4e2 361.407l-70.758-29.793 154.19-64.922c.28516-.13672.55859-.28516.82812-.44922l70.875 29.84zm0-130.65 60.043 25.281-153.45 64.617c-.51562.21875-1.0117.48828-1.4766.80078l-60.254-25.371zm-170.04 79.559 160.59 67.613v187.31L229.96 497.63zm179.48 254.93v-187.31l160.59-67.613v187.32z"/></svg> Installable Packages
+</a>
+
+  <details class="toc__section" open>
+    <summary>
+<a class="toc__page " aria-label="Tools">
+   Tools
+</a>
+</summary>
+    <div>
+    
+<a class="toc__page " href="/0.11/docs/tools/skill/" aria-label="Claude Skill">
+   Claude Skill
+</a>
+
+  
+    
+<a class="toc__page " href="/0.11/docs/tools/check/" aria-label="Command line">
+   Command line
+</a>
+
+  
+    
+<a class="toc__page " href="/0.11/docs/tools/vscode/" aria-label="VSCode extension">
+   VSCode extension
+</a>
+
+  
+</div>
+  </details>
+  
+    
+<a class="toc__page " href="/0.11/docs/from-jinjax/" aria-label="Migrating from JinjaX to Jx">
+   Migrating from JinjaX to Jx
+</a>
+
+  
+
+</div>
+	</div>
+</aside>
+      <div class="page">
+        <nav class="page__nav">
+  <button class="menu-trigger" popovertarget="sidebar-popover">Menu</button>
+  <button class="toc-trigger" popovertarget="pagetoc-popover">On this page</button>
+  
+</nav>
+        <aside class="banner banner--warning">
+	<div class="wrapper">
+		<div>
+			This is not the latest version of the documentation. <a href="/"><strong>Click here to go to latest</strong>.</a>
+		</div>
+	</div>
+</aside>
+        <div class="page__wrapper">
+    <div class="page__content">
+      <h1>Catalog</h1>
+      <p>The <code>Catalog</code> is the central manager for your components. It handles loading, caching, and rendering components from one or more folders.</p>
+<h2 id="basic-setup">Basic Setup</h2>
+<div class="highlight lang-python"><pre><code><span class="kn">from</span><span class="w"> </span><span class="nn">jx</span><span class="w"> </span><span class="kn">import</span> <span class="n">Catalog</span>
+
+<span class="n">catalog</span> <span class="o">=</span> <span class="n">Catalog</span><span class="p">(</span><span class="s2">"components/"</span><span class="p">)</span>
+</code></pre></div>
+<p>This creates a catalog that loads components from the <code>components/</code> folder.</p>
+<h2 id="constructor-options">Constructor Options</h2>
+<div class="highlight lang-python"><pre><code><span class="n">catalog</span> <span class="o">=</span> <span class="n">Catalog</span><span class="p">(</span>
+    <span class="n">folder</span><span class="o">=</span><span class="s2">"components/"</span><span class="p">,</span>       <span class="c1"># Optional initial folder</span>
+    <span class="n">jinja_env</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>             <span class="c1"># Custom Jinja2 environment</span>
+    <span class="n">extensions</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>            <span class="c1"># Extra Jinja2 extensions</span>
+    <span class="n">filters</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>               <span class="c1"># Custom template filters</span>
+    <span class="n">tests</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>                 <span class="c1"># Custom template tests</span>
+    <span class="n">auto_reload</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>           <span class="c1"># Auto-detect file changes</span>
+    <span class="n">asset_resolver</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>        <span class="c1"># Asset URL resolver callback</span>
+    <span class="n">file_ext</span><span class="o">=</span><span class="s2">".jx"</span><span class="p">,</span>             <span class="c1"># Component file extension</span>
+    <span class="n">bytecode_cache</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>        <span class="c1"># Keep compiled components between runs</span>
+    <span class="o">**</span><span class="nb">globals</span>                   <span class="c1"># Global template variables</span>
+<span class="p">)</span>
+</code></pre></div>
+<h3 id="folder"><code>folder</code></h3>
+<p>Optional path to a component folder. Shortcut for calling <code>add_folder()</code>:</p>
+<div class="highlight lang-python"><pre><code><span class="c1"># These are equivalent:</span>
+<span class="n">catalog</span> <span class="o">=</span> <span class="n">Catalog</span><span class="p">(</span><span class="s2">"components/"</span><span class="p">)</span>
+
+<span class="n">catalog</span> <span class="o">=</span> <span class="n">Catalog</span><span class="p">()</span>
+<span class="n">catalog</span><span class="o">.</span><span class="n">add_folder</span><span class="p">(</span><span class="s2">"components/"</span><span class="p">)</span>
+</code></pre></div>
+<h3 id="file_ext"><code>file_ext</code></h3>
+<p>The extension Jx uses to discover component files. Defaults to <code>.jx</code>.</p>
+<p>Set it to keep a different convention (for example <code>.jinja</code> for older projects):</p>
+<div class="highlight lang-python"><pre><code><span class="n">catalog</span> <span class="o">=</span> <span class="n">Catalog</span><span class="p">(</span><span class="s2">"components/"</span><span class="p">,</span> <span class="n">file_ext</span><span class="o">=</span><span class="s2">".jinja"</span><span class="p">)</span>
+</code></pre></div>
+<h3 id="auto_reload"><code>auto_reload</code></h3>
+<p>When <code>True</code> (default), Jx checks if component files have changed and reloads them automatically. Great for development.</p>
+<p>For production, set to <code>False</code> to skip file modification checks:</p>
+<div class="highlight lang-python"><pre><code><span class="n">catalog</span> <span class="o">=</span> <span class="n">Catalog</span><span class="p">(</span><span class="s2">"components/"</span><span class="p">,</span> <span class="n">auto_reload</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+</code></pre></div>
+<h3 id="bytecode_cache"><code>bytecode_cache</code></h3>
+<p>Compiling a component is most of the cost of loading it, and Jx already keeps
+every compiled component in memory for the life of the process. Pass a
+<code>jinja2.BytecodeCache</code> to keep them <strong>between</strong> processes as well:</p>
+<div class="highlight lang-python"><pre><code><span class="kn">import</span><span class="w"> </span><span class="nn">jinja2</span>
+
+<span class="n">catalog</span> <span class="o">=</span> <span class="n">Catalog</span><span class="p">(</span>
+    <span class="s2">"components/"</span><span class="p">,</span>
+    <span class="n">auto_reload</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
+    <span class="n">bytecode_cache</span><span class="o">=</span><span class="n">jinja2</span><span class="o">.</span><span class="n">FileSystemBytecodeCache</span><span class="p">(</span><span class="s2">".jx-cache"</span><span class="p">),</span>
+<span class="p">)</span>
+</code></pre></div>
+<p>The first run compiles and writes; later runs read what is already there. On
+the 21 components of this documentation site, start-up goes from 31 ms to 4 ms.</p>
+<p>This only pays off where a process boundary is crossed:</p>
+<ul depth="0">
+<li>a development server that restarts on every change</li>
+<li>a deploy, or a worker that did not fork from an already warm parent</li>
+<li>short-lived processes: serverless, CI, a CLI that renders once</li>
+</ul>
+<p>In a long-running single process it changes nothing, because the in-memory
+cache already answers every request after the first.</p>
+<p>Any <code>jinja2.BytecodeCache</code> works, including <code>MemcachedBytecodeCache</code>, which
+lets several workers or machines share one cache.</p>
+<p>An entry is dropped when the component changes, and also when anything that
+changes generated code changes: the Jinja version, <code>autoescape</code>, the extension
+list, or the delimiters. You do not have to clear the cache by hand after an
+upgrade.</p>
+<p>Setting <code>bytecode_cache</code> on a <code>jinja_env</code> you pass in works too. Before this
+option existed it was silently ignored, because Jinja only consults it from a
+template loader and Jx does not use one.</p>
+<h3 id="globals"><code>globals</code></h3>
+<p>Variables available to all components:</p>
+<div class="highlight lang-python"><pre><code><span class="n">catalog</span> <span class="o">=</span> <span class="n">Catalog</span><span class="p">(</span>
+    <span class="s2">"components/"</span><span class="p">,</span>
+    <span class="n">site_name</span><span class="o">=</span><span class="s2">"My App"</span><span class="p">,</span>
+    <span class="n">current_year</span><span class="o">=</span><span class="mi">2026</span><span class="p">,</span>
+    <span class="n">debug</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+<span class="p">)</span>
+</code></pre></div>
+<div class="highlight lang-html+jinja"><span class="filename">components/footer.jx</span><pre><code><span class="p">&lt;</span><span class="nt">footer</span><span class="p">&gt;</span>
+  © <span class="cp">{{</span> <span class="nv">current_year</span> <span class="cp">}}</span> <span class="cp">{{</span> <span class="nv">site_name</span> <span class="cp">}}</span>
+<span class="p">&lt;/</span><span class="nt">footer</span><span class="p">&gt;</span>
+</code></pre></div>
+<h3 id="filters"><code>filters</code></h3>
+<p>Custom Jinja2 filters:</p>
+<div class="highlight lang-python"><pre><code><span class="k">def</span><span class="w"> </span><span class="nf">format_price</span><span class="p">(</span><span class="n">value</span><span class="p">):</span>
+    <span class="k">return</span> <span class="sa">f</span><span class="s2">"$</span><span class="si">{</span><span class="n">value</span><span class="si">:</span><span class="s2">,.2f</span><span class="si">}</span><span class="s2">"</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">pluralize</span><span class="p">(</span><span class="n">count</span><span class="p">,</span> <span class="n">singular</span><span class="p">,</span> <span class="n">plural</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+    <span class="n">plural</span> <span class="o">=</span> <span class="n">plural</span> <span class="ow">or</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">singular</span><span class="si">}</span><span class="s2">s"</span>
+    <span class="k">return</span> <span class="n">singular</span> <span class="k">if</span> <span class="n">count</span> <span class="o">==</span> <span class="mi">1</span> <span class="k">else</span> <span class="n">plural</span>
+
+<span class="n">catalog</span> <span class="o">=</span> <span class="n">Catalog</span><span class="p">(</span>
+    <span class="s2">"components/"</span><span class="p">,</span>
+    <span class="n">filters</span><span class="o">=</span><span class="p">{</span>
+        <span class="s2">"price"</span><span class="p">:</span> <span class="n">format_price</span><span class="p">,</span>
+        <span class="s2">"pluralize"</span><span class="p">:</span> <span class="n">pluralize</span><span class="p">,</span>
+    <span class="p">}</span>
+<span class="p">)</span>
+</code></pre></div>
+<div class="highlight lang-html+jinja"><pre><code><span class="p">&lt;</span><span class="nt">span</span><span class="p">&gt;</span><span class="cp">{{</span> <span class="nv">product.price</span> <span class="o">|</span> <span class="nf">price</span> <span class="cp">}}</span><span class="p">&lt;/</span><span class="nt">span</span><span class="p">&gt;</span>
+<span class="p">&lt;</span><span class="nt">span</span><span class="p">&gt;</span><span class="cp">{{</span> <span class="nv">count</span> <span class="cp">}}</span> <span class="cp">{{</span> <span class="nv">count</span> <span class="o">|</span> <span class="nf">pluralize</span><span class="o">(</span><span class="s2">"item"</span><span class="o">)</span> <span class="cp">}}</span><span class="p">&lt;/</span><span class="nt">span</span><span class="p">&gt;</span>
+</code></pre></div>
+<h3 id="tests"><code>tests</code></h3>
+<p>Custom Jinja2 tests:</p>
+<div class="highlight lang-python"><pre><code><span class="k">def</span><span class="w"> </span><span class="nf">is_admin</span><span class="p">(</span><span class="n">user</span><span class="p">):</span>
+    <span class="k">return</span> <span class="n">user</span><span class="o">.</span><span class="n">role</span> <span class="o">==</span> <span class="s2">"admin"</span>
+
+<span class="n">catalog</span> <span class="o">=</span> <span class="n">Catalog</span><span class="p">(</span>
+    <span class="s2">"components/"</span><span class="p">,</span>
+    <span class="n">tests</span><span class="o">=</span><span class="p">{</span><span class="s2">"admin"</span><span class="p">:</span> <span class="n">is_admin</span><span class="p">}</span>
+<span class="p">)</span>
+</code></pre></div>
+<div class="highlight lang-html+jinja"><pre><code><span class="cp">{%</span> <span class="k">if</span> <span class="nv">user</span> <span class="k">is</span> <span class="nf">admin</span> <span class="cp">%}</span>
+  <span class="p">&lt;</span><span class="nt">a</span> <span class="na">href</span><span class="o">=</span><span class="s">"/admin"</span><span class="p">&gt;</span>Admin Panel<span class="p">&lt;/</span><span class="nt">a</span><span class="p">&gt;</span>
+<span class="cp">{%</span> <span class="k">endif</span> <span class="cp">%}</span>
+</code></pre></div>
+<h3 id="extensions"><code>extensions</code></h3>
+<p>Extra Jinja2 extensions to load:</p>
+<div class="highlight lang-python"><pre><code><span class="n">catalog</span> <span class="o">=</span> <span class="n">Catalog</span><span class="p">(</span>
+    <span class="s2">"components/"</span><span class="p">,</span>
+    <span class="n">extensions</span><span class="o">=</span><span class="p">[</span><span class="s2">"jinja2.ext.i18n"</span><span class="p">,</span> <span class="s2">"jinja2.ext.loopcontrols"</span><span class="p">]</span>
+<span class="p">)</span>
+</code></pre></div>
+<p>Note: The <code>jinja2.ext.do</code> extension is always enabled (required for <code>attrs</code> manipulation).</p>
+<h3 id="jinja_env"><code>jinja_env</code></h3>
+<p>Use an existing Jinja2 environment instead of creating a new one:</p>
+<div class="highlight lang-python"><pre><code><span class="kn">from</span><span class="w"> </span><span class="nn">jinja2</span><span class="w"> </span><span class="kn">import</span> <span class="n">Environment</span>
+
+<span class="n">env</span> <span class="o">=</span> <span class="n">Environment</span><span class="p">()</span>
+<span class="n">env</span><span class="o">.</span><span class="n">globals</span><span class="p">[</span><span class="s2">"my_func"</span><span class="p">]</span> <span class="o">=</span> <span class="n">my_function</span>
+<span class="n">env</span><span class="o">.</span><span class="n">filters</span><span class="p">[</span><span class="s2">"my_filter"</span><span class="p">]</span> <span class="o">=</span> <span class="n">my_filter</span>
+
+<span class="n">catalog</span> <span class="o">=</span> <span class="n">Catalog</span><span class="p">(</span><span class="s2">"components/"</span><span class="p">,</span> <span class="n">jinja_env</span><span class="o">=</span><span class="n">env</span><span class="p">)</span>
+</code></pre></div>
+<p>This is useful when integrating with frameworks that provide their own Jinja environment.</p>
+<h3 id="asset_resolver"><code>asset_resolver</code></h3>
+<p>Optional callback for transforming component asset URLs. Receives <code>(url, prefix)</code> and returns the resolved URL string. Only invoked for components whose prefix has a registered <code>assets</code> folder (see <code>add_folder</code>).</p>
+<div class="highlight lang-python"><pre><code><span class="k">def</span><span class="w"> </span><span class="nf">my_resolver</span><span class="p">(</span><span class="n">url</span><span class="p">,</span> <span class="n">prefix</span><span class="p">):</span>
+    <span class="k">return</span> <span class="sa">f</span><span class="s2">"/static/</span><span class="si">{</span><span class="n">prefix</span><span class="si">}</span><span class="s2">/</span><span class="si">{</span><span class="n">url</span><span class="si">}</span><span class="s2">"</span>
+
+<span class="n">catalog</span> <span class="o">=</span> <span class="n">Catalog</span><span class="p">(</span><span class="s2">"components/"</span><span class="p">,</span> <span class="n">asset_resolver</span><span class="o">=</span><span class="n">my_resolver</span><span class="p">)</span>
+</code></pre></div>
+<hr/>
+<h2 id="adding-folders">Adding Folders</h2>
+<h3 id="add_folderpath-prefix-assetsnone"><code>add_folder(path, prefix=&quot;&quot;, assets=None)</code></h3>
+<p>Add a folder of components to the catalog:</p>
+<div class="highlight lang-python"><pre><code><span class="n">catalog</span> <span class="o">=</span> <span class="n">Catalog</span><span class="p">()</span>
+<span class="n">catalog</span><span class="o">.</span><span class="n">add_folder</span><span class="p">(</span><span class="s2">"components/"</span><span class="p">)</span>
+<span class="n">catalog</span><span class="o">.</span><span class="n">add_folder</span><span class="p">(</span><span class="s2">"layouts/"</span><span class="p">)</span>
+</code></pre></div>
+<p>The optional <code>assets</code> parameter specifies a folder containing CSS/JS files for components in this folder. When set, the <code>asset_resolver</code> callback is used to transform asset URLs at render time (see <a href="/0.11/docs/installable/">Installable Packages</a> for details).</p>
+<p>Components are imported by their path relative to the folder:</p>
+<div class="highlight lang-html+jinja"><pre><code><span class="c">{#import "button.jx" as Button #}</span>
+<span class="c">{#import "forms/input.jx" as Input #}</span>
+</code></pre></div>
+<h3 id="using-prefixes">Using Prefixes</h3>
+<p>Prefixes namespace components, useful for third-party libraries:</p>
+<div class="highlight lang-python"><pre><code><span class="n">catalog</span><span class="o">.</span><span class="n">add_folder</span><span class="p">(</span><span class="s2">"components/"</span><span class="p">)</span>
+<span class="n">catalog</span><span class="o">.</span><span class="n">add_folder</span><span class="p">(</span><span class="s2">"vendor/ui-kit/"</span><span class="p">,</span> <span class="n">prefix</span><span class="o">=</span><span class="s2">"ui"</span><span class="p">)</span>
+<span class="n">catalog</span><span class="o">.</span><span class="n">add_folder</span><span class="p">(</span><span class="s2">"vendor/icons/"</span><span class="p">,</span> <span class="n">prefix</span><span class="o">=</span><span class="s2">"icons"</span><span class="p">)</span>
+</code></pre></div>
+<p>Import prefixed components with <code>@prefix/</code>:</p>
+<div class="highlight lang-html+jinja"><pre><code><span class="c">{#import "button.jx" as Button #}</span>
+<span class="c">{#import "@ui/modal.jx" as Modal #}</span>
+<span class="c">{#import "@icons/check.jx" as CheckIcon #}</span>
+</code></pre></div>
+<h3 id="multiple-folders-same-prefix">Multiple Folders, Same Prefix</h3>
+<p>If you add multiple folders with the same prefix (or no prefix), they're treated as one namespace. If both contain a component with the same path, the <strong>first one added wins</strong>:</p>
+<div class="highlight lang-python"><pre><code><span class="n">catalog</span><span class="o">.</span><span class="n">add_folder</span><span class="p">(</span><span class="s2">"my-components/"</span><span class="p">)</span>      <span class="c1"># Has button.jx</span>
+<span class="n">catalog</span><span class="o">.</span><span class="n">add_folder</span><span class="p">(</span><span class="s2">"fallback-components/"</span><span class="p">)</span> <span class="c1"># Also has button.jx</span>
+
+<span class="c1"># "button.jx" resolves to my-components/button.jx</span>
+</code></pre></div>
+<hr/>
+<h2 id="rendering">Rendering</h2>
+<h3 id="renderrelpath-globalsnone-kwargs"><code>render(relpath, globals=None, **kwargs)</code></h3>
+<p>Render a component by its path:</p>
+<div class="highlight lang-python"><pre><code><span class="n">html</span> <span class="o">=</span> <span class="n">catalog</span><span class="o">.</span><span class="n">render</span><span class="p">(</span><span class="s2">"page.jx"</span><span class="p">,</span> <span class="n">title</span><span class="o">=</span><span class="s2">"Hello"</span><span class="p">,</span> <span class="n">user</span><span class="o">=</span><span class="n">current_user</span><span class="p">)</span>
+</code></pre></div>
+<p><strong>Arguments:</strong></p>
+<ul depth="0">
+<li><code>relpath</code> - Path to the component (e.g., <code>&quot;pages/home.jx&quot;</code>)</li>
+<li><code>globals</code> - Dict of variables available to this component and all its imports</li>
+<li><code>**kwargs</code> - Arguments passed directly to the component</li>
+</ul>
+<div class="highlight lang-python"><pre><code><span class="c1"># Pass data as keyword arguments</span>
+<span class="n">html</span> <span class="o">=</span> <span class="n">catalog</span><span class="o">.</span><span class="n">render</span><span class="p">(</span>
+    <span class="s2">"user-profile.jx"</span><span class="p">,</span>
+    <span class="n">user</span><span class="o">=</span><span class="n">user</span><span class="p">,</span>
+    <span class="n">posts</span><span class="o">=</span><span class="n">posts</span><span class="p">,</span>
+    <span class="n">show_email</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+<span class="p">)</span>
+
+<span class="c1"># Or use globals for values needed by child components too</span>
+<span class="n">html</span> <span class="o">=</span> <span class="n">catalog</span><span class="o">.</span><span class="n">render</span><span class="p">(</span>
+    <span class="s2">"page.jx"</span><span class="p">,</span>
+    <span class="nb">globals</span><span class="o">=</span><span class="p">{</span><span class="s2">"request"</span><span class="p">:</span> <span class="n">request</span><span class="p">,</span> <span class="s2">"csrf_token"</span><span class="p">:</span> <span class="n">token</span><span class="p">},</span>
+    <span class="n">title</span><span class="o">=</span><span class="s2">"Dashboard"</span><span class="p">,</span>
+<span class="p">)</span>
+</code></pre></div>
+<h3 id="render_stringsource-globalsnone-kwargs"><code>render_string(source, globals=None, **kwargs)</code></h3>
+<p>Render a component from a string (not a file):</p>
+<div class="highlight lang-python"><pre><code><span class="n">source</span> <span class="o">=</span> <span class="s2">"""</span>
+<span class="s2">{#def name #}</span>
+<span class="s2">&lt;h1&gt;Hello, {{ name }}!&lt;/h1&gt;</span>
+<span class="s2">"""</span>
+
+<span class="n">html</span> <span class="o">=</span> <span class="n">catalog</span><span class="o">.</span><span class="n">render_string</span><span class="p">(</span><span class="n">source</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">"World"</span><span class="p">)</span>
+<span class="c1"># &lt;h1&gt;Hello, World!&lt;/h1&gt;</span>
+</code></pre></div>
+<p>Useful for:</p>
+<ul depth="0">
+<li>Testing components</li>
+<li>Dynamic templates from a database</li>
+<li>Simple one-off renders</li>
+</ul>
+<p>Note: String components can use absolute imports but not relative imports (no file path to resolve from).</p>
+<hr/>
+<h2 id="introspection">Introspection</h2>
+<h3 id="list_components"><code>list_components()</code></h3>
+<p>Returns a list of all registered component paths:</p>
+<div class="highlight lang-python"><pre><code><span class="n">paths</span> <span class="o">=</span> <span class="n">catalog</span><span class="o">.</span><span class="n">list_components</span><span class="p">()</span>
+<span class="c1"># ["button.jx", "card.jx", "forms/input.jx"]</span>
+</code></pre></div>
+<h3 id="get_signaturerelpath"><code>get_signature(relpath)</code></h3>
+<p>Returns a component's signature, including its arguments and metadata:</p>
+<div class="highlight lang-python"><pre><code><span class="n">sig</span> <span class="o">=</span> <span class="n">catalog</span><span class="o">.</span><span class="n">get_signature</span><span class="p">(</span><span class="s2">"button.jx"</span><span class="p">)</span>
+</code></pre></div>
+<p>Returns a dictionary with:</p>
+<ul depth="0">
+<li><code>required</code> - dict of required argument names mapped to their type (or <code>None</code>)</li>
+<li><code>optional</code> - dict of optional arguments mapped to <code>(default_value, type or None)</code></li>
+<li><code>slots</code> - tuple of slot names</li>
+<li><code>css</code> - tuple of CSS file URLs</li>
+<li><code>js</code> - tuple of JS file URLs</li>
+</ul>
+<div class="highlight lang-python"><pre><code><span class="n">sig</span> <span class="o">=</span> <span class="n">catalog</span><span class="o">.</span><span class="n">get_signature</span><span class="p">(</span><span class="s2">"modal.jx"</span><span class="p">)</span>
+<span class="c1"># {</span>
+<span class="c1">#     "required": {"title": str},</span>
+<span class="c1">#     "optional": {"size": ("md", str)},</span>
+<span class="c1">#     "slots": ("header", "footer"),</span>
+<span class="c1">#     "css": ("modal.css",),</span>
+<span class="c1">#     "js": ("modal.js",),</span>
+<span class="c1"># }</span>
+</code></pre></div>
+<h3 id="collect_assetsoutput"><code>collect_assets(output)</code></h3>
+<p>Copies all registered package assets to an output folder. For each prefix that has a registered assets folder (see <code>add_folder</code>), files are copied to <code>&lt;output&gt;/&lt;prefix&gt;/</code>:</p>
+<div class="highlight lang-python"><pre><code><span class="n">copied</span> <span class="o">=</span> <span class="n">catalog</span><span class="o">.</span><span class="n">collect_assets</span><span class="p">(</span><span class="s2">"static/vendor"</span><span class="p">)</span>
+<span class="c1"># [("ui", Path("button.css")), ("ui", Path("button.js")), ...]</span>
+</code></pre></div>
+<p>Returns a list of <code>(prefix, relative_path)</code> tuples for every file copied.</p>
+<hr/>
+<h2 id="framework-integration">Framework Integration</h2>
+<h3 id="flask">Flask</h3>
+<div class="highlight lang-python"><pre><code><span class="kn">from</span><span class="w"> </span><span class="nn">flask</span><span class="w"> </span><span class="kn">import</span> <span class="n">Flask</span><span class="p">,</span> <span class="n">url_for</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">jx</span><span class="w"> </span><span class="kn">import</span> <span class="n">Catalog</span>
+
+<span class="n">app</span> <span class="o">=</span> <span class="n">Flask</span><span class="p">(</span><span class="vm">__name__</span><span class="p">)</span>
+<span class="n">catalog</span> <span class="o">=</span> <span class="n">Catalog</span><span class="p">(</span>
+    <span class="s2">"components/"</span><span class="p">,</span>
+    <span class="n">auto_reload</span><span class="o">=</span><span class="n">app</span><span class="o">.</span><span class="n">debug</span><span class="p">,</span>
+    <span class="n">url_for</span><span class="o">=</span><span class="n">url_for</span><span class="p">,</span>  <span class="c1"># Make url_for available in components</span>
+<span class="p">)</span>
+
+<span class="nd">@app</span><span class="o">.</span><span class="n">route</span><span class="p">(</span><span class="s2">"/"</span><span class="p">)</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">home</span><span class="p">():</span>
+    <span class="k">return</span> <span class="n">catalog</span><span class="o">.</span><span class="n">render</span><span class="p">(</span><span class="s2">"pages/home.jx"</span><span class="p">,</span> <span class="n">products</span><span class="o">=</span><span class="n">get_products</span><span class="p">())</span>
+</code></pre></div>
+<h3 id="fastapi">FastAPI</h3>
+<div class="highlight lang-python"><pre><code><span class="kn">from</span><span class="w"> </span><span class="nn">fastapi</span><span class="w"> </span><span class="kn">import</span> <span class="n">FastAPI</span><span class="p">,</span> <span class="n">Request</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">fastapi.responses</span><span class="w"> </span><span class="kn">import</span> <span class="n">HTMLResponse</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">jx</span><span class="w"> </span><span class="kn">import</span> <span class="n">Catalog</span>
+
+<span class="n">app</span> <span class="o">=</span> <span class="n">FastAPI</span><span class="p">()</span>
+<span class="n">catalog</span> <span class="o">=</span> <span class="n">Catalog</span><span class="p">(</span><span class="s2">"components/"</span><span class="p">,</span> <span class="n">auto_reload</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+
+<span class="nd">@app</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"/"</span><span class="p">,</span> <span class="n">response_class</span><span class="o">=</span><span class="n">HTMLResponse</span><span class="p">)</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">home</span><span class="p">(</span><span class="n">request</span><span class="p">:</span> <span class="n">Request</span><span class="p">):</span>
+    <span class="k">return</span> <span class="n">catalog</span><span class="o">.</span><span class="n">render</span><span class="p">(</span>
+        <span class="s2">"pages/home.jx"</span><span class="p">,</span>
+        <span class="nb">globals</span><span class="o">=</span><span class="p">{</span><span class="s2">"request"</span><span class="p">:</span> <span class="n">request</span><span class="p">},</span>
+        <span class="n">products</span><span class="o">=</span><span class="n">get_products</span><span class="p">(),</span>
+    <span class="p">)</span>
+</code></pre></div>
+<h3 id="sharing-jinja-environment">Sharing Jinja Environment</h3>
+<p>If your framework has its own Jinja environment with filters, globals, etc., pass it to the catalog:</p>
+<div class="highlight lang-python"><pre><code><span class="c1"># Flask example</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">flask</span><span class="w"> </span><span class="kn">import</span> <span class="n">Flask</span>
+
+<span class="n">app</span> <span class="o">=</span> <span class="n">Flask</span><span class="p">(</span><span class="vm">__name__</span><span class="p">)</span>
+<span class="n">app</span><span class="o">.</span><span class="n">jinja_env</span><span class="o">.</span><span class="n">filters</span><span class="p">[</span><span class="s2">"my_filter"</span><span class="p">]</span> <span class="o">=</span> <span class="n">my_filter</span>
+<span class="n">app</span><span class="o">.</span><span class="n">jinja_env</span><span class="o">.</span><span class="n">globals</span><span class="p">[</span><span class="s2">"my_global"</span><span class="p">]</span> <span class="o">=</span> <span class="n">my_global</span>
+
+<span class="n">catalog</span> <span class="o">=</span> <span class="n">Catalog</span><span class="p">(</span><span class="s2">"components/"</span><span class="p">,</span> <span class="n">jinja_env</span><span class="o">=</span><span class="n">app</span><span class="o">.</span><span class="n">jinja_env</span><span class="p">)</span>
+</code></pre></div>
+<p>Now your components have access to everything registered in Flask's environment.</p>
+<hr/>
+<h2 id="production-settings">Production Settings</h2>
+<p>For production, disable auto-reload.</p>
+<div class="highlight lang-python"><pre><code><span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
+
+<span class="n">catalog</span> <span class="o">=</span> <span class="n">Catalog</span><span class="p">(</span>
+    <span class="s2">"components/"</span><span class="p">,</span>
+    <span class="n">auto_reload</span><span class="o">=</span><span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"DEBUG"</span><span class="p">,</span> <span class="s2">"false"</span><span class="p">)</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span> <span class="o">==</span> <span class="s2">"true"</span><span class="p">,</span>
+<span class="p">)</span>
+</code></pre></div>
+<p>Or based on your framework's debug setting:</p>
+<div class="highlight lang-python"><pre><code><span class="c1"># Flask</span>
+<span class="n">catalog</span> <span class="o">=</span> <span class="n">Catalog</span><span class="p">(</span><span class="s2">"components/"</span><span class="p">,</span> <span class="n">auto_reload</span><span class="o">=</span><span class="n">app</span><span class="o">.</span><span class="n">debug</span><span class="p">)</span>
+
+<span class="c1"># FastAPI</span>
+<span class="n">catalog</span> <span class="o">=</span> <span class="n">Catalog</span><span class="p">(</span><span class="s2">"components/"</span><span class="p">,</span> <span class="n">auto_reload</span><span class="o">=</span><span class="n">settings</span><span class="o">.</span><span class="n">debug</span><span class="p">)</span>
+</code></pre></div>
+<hr/>
+<h2 id="built-in-template-globals">Built-in Template Globals</h2>
+<p>In addition to any globals you pass to the constructor, Jx automatically provides these functions to all components:</p>
+<h3 id="_get_random_idprefixid"><code>_get_random_id(prefix=&quot;id&quot;)</code></h3>
+<p>Generates a unique string suitable for HTML element IDs. Useful for form elements, popovers, and other components that require unique IDs to function correctly:</p>
+<div class="highlight lang-html+jinja"><span class="filename">components/popover.jx</span><pre><code><span class="c">{#def label, content #}</span>
+
+<span class="cp">{%</span> <span class="k">set</span> <span class="nv">popover_id</span> <span class="o">=</span> <span class="nv">_get_random_id</span><span class="o">(</span><span class="s2">"popover"</span><span class="o">)</span> <span class="cp">%}</span>
+
+<span class="p">&lt;</span><span class="nt">button</span> <span class="na">popovertarget</span><span class="o">=</span><span class="s">"</span><span class="cp">{{</span> <span class="nv">popover_id</span> <span class="cp">}}</span><span class="s">"</span><span class="p">&gt;</span><span class="cp">{{</span> <span class="nv">label</span> <span class="cp">}}</span><span class="p">&lt;/</span><span class="nt">button</span><span class="p">&gt;</span>
+<span class="p">&lt;</span><span class="nt">div</span> <span class="na">id</span><span class="o">=</span><span class="s">"</span><span class="cp">{{</span> <span class="nv">popover_id</span> <span class="cp">}}</span><span class="s">"</span> <span class="na">popover</span><span class="p">&gt;</span><span class="cp">{{</span> <span class="nv">content</span> <span class="cp">}}</span><span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
+</code></pre></div>
+<p>Each call returns a different ID like <code>popover-a1b2c3d4e5f6...</code>, so you can use it as a default without requiring the caller to pass an explicit ID:</p>
+<div class="highlight lang-html+jinja"><span class="filename">components/input.jx</span><pre><code><span class="c">{#def name, label="", id="" #}</span>
+
+<span class="cp">{%</span> <span class="k">set</span> <span class="nv">input_id</span> <span class="o">=</span> <span class="nv">id</span> <span class="k">or</span> <span class="nv">_get_random_id</span><span class="o">(</span><span class="nv">name</span><span class="o">)</span> <span class="cp">%}</span>
+
+<span class="cp">{%</span> <span class="k">if</span> <span class="nv">label</span> <span class="cp">%}</span>
+  <span class="p">&lt;</span><span class="nt">label</span> <span class="na">for</span><span class="o">=</span><span class="s">"</span><span class="cp">{{</span> <span class="nv">input_id</span> <span class="cp">}}</span><span class="s">"</span><span class="p">&gt;</span><span class="cp">{{</span> <span class="nv">label</span> <span class="cp">}}</span><span class="p">&lt;/</span><span class="nt">label</span><span class="p">&gt;</span>
+<span class="cp">{%</span> <span class="k">endif</span> <span class="cp">%}</span>
+<span class="p">&lt;</span><span class="nt">input</span> <span class="na">id</span><span class="o">=</span><span class="s">"</span><span class="cp">{{</span> <span class="nv">input_id</span> <span class="cp">}}</span><span class="s">"</span> <span class="na">name</span><span class="o">=</span><span class="s">"</span><span class="cp">{{</span> <span class="nv">name</span> <span class="cp">}}</span><span class="s">"</span> <span class="cp">{{</span> <span class="nv">attrs.render</span><span class="o">()</span> <span class="cp">}}</span> <span class="p">/&gt;</span>
+</code></pre></div>
+
+      <nav class="page__pager">
+  <a href="/0.11/docs/quickstart/" aria-label="Quickstart" class="prev">
+    <dl>
+      <dt>Previous</dt>
+      <dd>Quickstart</dd>
+    </dl>
+  </a>
+  <a href="/0.11/docs/components/" aria-label="Components" class="next">
+    <dl>
+      <dt>Next</dt>
+      <dd>Components</dd>
+    </dl>
+  </a>
+</nav>
+    </div>
+    <nav class="page__toc" id="pagetoc-popover" popover="auto">
+<a class="top-link" href="#">Back to top</a>
+<h4><a href="#">On this page</a></h4>
+
+	<ul>
+	<li class="level--2"><a href="#basic-setup">Basic Setup</a></li>
+	<li class="level--2"><a href="#constructor-options">Constructor Options</a></li>
+	<li class="level--3"><a href="#folder">folder</a></li>
+	<li class="level--3"><a href="#file_ext">file_ext</a></li>
+	<li class="level--3"><a href="#auto_reload">auto_reload</a></li>
+	<li class="level--3"><a href="#bytecode_cache">bytecode_cache</a></li>
+	<li class="level--3"><a href="#globals">globals</a></li>
+	<li class="level--3"><a href="#filters">filters</a></li>
+	<li class="level--3"><a href="#tests">tests</a></li>
+	<li class="level--3"><a href="#extensions">extensions</a></li>
+	<li class="level--3"><a href="#jinja_env">jinja_env</a></li>
+	<li class="level--3"><a href="#asset_resolver">asset_resolver</a></li>
+	<li class="level--2"><a href="#adding-folders">Adding Folders</a></li>
+	<li class="level--3"><a href="#add_folderpath-prefix-assetsnone">add_folder(path, prefix=&quot;&quot;, assets=None)</a></li>
+	<li class="level--3"><a href="#using-prefixes">Using Prefixes</a></li>
+	<li class="level--3"><a href="#multiple-folders-same-prefix">Multiple Folders, Same Prefix</a></li>
+	<li class="level--2"><a href="#rendering">Rendering</a></li>
+	<li class="level--3"><a href="#renderrelpath-globalsnone-kwargs">render(relpath, globals=None, **kwargs)</a></li>
+	<li class="level--3"><a href="#render_stringsource-globalsnone-kwargs">render_string(source, globals=None, **kwargs)</a></li>
+	<li class="level--2"><a href="#introspection">Introspection</a></li>
+	<li class="level--3"><a href="#list_components">list_components()</a></li>
+	<li class="level--3"><a href="#get_signaturerelpath">get_signature(relpath)</a></li>
+	<li class="level--3"><a href="#collect_assetsoutput">collect_assets(output)</a></li>
+	<li class="level--2"><a href="#framework-integration">Framework Integration</a></li>
+	<li class="level--3"><a href="#flask">Flask</a></li>
+	<li class="level--3"><a href="#fastapi">FastAPI</a></li>
+	<li class="level--3"><a href="#sharing-jinja-environment">Sharing Jinja Environment</a></li>
+	<li class="level--2"><a href="#production-settings">Production Settings</a></li>
+	<li class="level--2"><a href="#built-in-template-globals">Built-in Template Globals</a></li>
+	<li class="level--3"><a href="#_get_random_idprefixid">_get_random_id(prefix=&quot;id&quot;)</a></li>
+	
+	</ul>
+
+</nav>
+  </div>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    window.strings = {
+      COPY: "Copy",
+      COPIED: "Copied",
+      NO_RESULTS_FOUND: "No results found",
+    };
+  </script>
+</body>
+</html>

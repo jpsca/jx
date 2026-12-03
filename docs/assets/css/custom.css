@@ -40,6 +40,7 @@
         background: linear-gradient(to bottom right, #34d399, #3b82f6);
       }
       .g1, .g2 {
+        display: block;
         background-clip: text;
         color: transparent;
       }
@@ -70,6 +71,11 @@
     margin-right: auto;
     padding: 2rem;
     font-size: 1.1rem;
+
+    .caption {
+      height: 2rem;
+      white-space: nowrap;
+    }
 
     h2 {
       font-size: 2em;

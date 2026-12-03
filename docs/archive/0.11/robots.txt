@@ -1,0 +1,5 @@
+User-Agent: *
+Allow: /
+Allow: /humans.txt
+Disallow: /search/
+Sitemap: https://jx.scaletti.dev/0.11/sitemap.xml
