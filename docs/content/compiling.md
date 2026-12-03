@@ -90,6 +90,8 @@ These are some of the mistakes Jx finds this way:
 - A component that is used but was not imported.
 - A component used without an argument it requires.
 - A tag or a block that was never closed.
+- A filter that doesn't exist.
+- A variable named with a word that Python reserves, like `class` or `return`.
 
 Jx raises two errors of its own. Both can be imported from `jx`:
 

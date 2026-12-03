@@ -40,6 +40,7 @@ RX_ERROR = re.compile(r"^(?P<path>.+?):(?P<line>\d+):(?P<col>\d+): (?P<message>.
 RX_FILE_ERROR = re.compile(r"^(?P<path>.+?\.jx): (?P<message>.*)$")
 RX_NOT_FOUND = re.compile(r"^Cannot find `(?P<path>[^`]+)`(?: \(looked for (?P<looked>.+)\))?")
 RX_NOT_IMPORTED = re.compile(r"^Component `(?P<tag>[^`]+)` is not imported")
+RX_NO_FILTER = re.compile(r"^No filter named `(?P<name>[^`]+)`")
 
 
 @dataclass
@@ -207,6 +208,11 @@ def suggest(catalog: Catalog, error: CheckError, components: dict[str, Path]) ->
         source = Path(error.abs_path).read_text(encoding="utf-8", errors="replace")
         imported = [imp["name"] for imp in parse_source(error.file, source)["imports"]]
         return suggest_tag(m.group("tag"), imported, components)
+
+    m = RX_NO_FILTER.match(error.message)
+    if m:
+        matches = get_close_matches(m.group("name"), catalog.filter_names, n=1, cutoff=0.6)
+        return matches[0] if matches else None
     return None
 
 

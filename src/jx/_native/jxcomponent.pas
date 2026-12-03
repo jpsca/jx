@@ -42,6 +42,9 @@ type
     (* the globals whose calls are cached in the module (`--pure`); the
        compiler's list *)
     Pure: TStringList;
+    (* the names of the filters of the catalog (`--filters`), the compiler's
+       list; nil when it was not given *)
+    Filters: TStringList;
     destructor Destroy; override;
     function FindDep(const Alias: string): TComponent;
   end;

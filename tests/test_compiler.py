@@ -163,3 +163,18 @@ def test_unknown_option(tmp_path):
     result = run_jxc("--package", f"ui={tmp_path}")
     assert result.returncode == 2
     assert "unknown option --package" in result.stderr
+
+
+def test_without_the_filters_option_any_filter_compiles(tmp_path):
+    (tmp_path / "a.jx").write_text("{{ 1 | whatever }}")
+    result = run_jxc(tmp_path)
+    assert result.returncode == 0, result.stderr
+
+
+def test_the_filters_option_lists_the_filters_that_exist(tmp_path):
+    (tmp_path / "a.jx").write_text("{{ 1 | one }}{{ 1 | two }}")
+    result = run_jxc("--filters=one", tmp_path)
+    assert result.returncode == 1
+    assert "a.jx:1:21: No filter named `two`" in result.stderr
+    assert run_jxc("--filters=one,two", tmp_path).returncode == 0
+    assert run_jxc("--filters=", tmp_path).returncode == 1

@@ -532,3 +532,25 @@ def test_parse_source_empty():
 def test_parse_source_compiler_refuses():
     with pytest.raises(RuntimeError, match="cannot be a tag"):
         parse_source("page.jx", "<div></div>", tags=["if"])
+
+
+def test_unknown_filter_with_a_suggestion(tmp_path):
+    write(tmp_path, {"card.jx": "{#def items #}\n{{ items | lenght }}"})
+    errors, _ = check_all(Catalog(tmp_path))
+    assert len(errors) == 1
+    assert (errors[0].line, errors[0].col) == (2, 11)
+    assert errors[0].message == "No filter named `lenght`"
+    assert errors[0].suggestion == "len"
+
+
+def test_unknown_filter_suggests_a_custom_one(tmp_path):
+    write(tmp_path, {"card.jx": "{{ 1 | prise }}"})
+    errors, _ = check_all(Catalog(tmp_path, filters={"price": str}))
+    assert errors[0].suggestion == "price"
+
+
+def test_unknown_filter_without_a_suggestion(tmp_path):
+    write(tmp_path, {"card.jx": "{{ 1 | xyz123 }}"})
+    errors, _ = check_all(Catalog(tmp_path))
+    assert errors[0].message == "No filter named `xyz123`"
+    assert errors[0].suggestion is None

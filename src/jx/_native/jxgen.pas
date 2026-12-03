@@ -72,6 +72,7 @@ begin
   Result := TExprTranslator.Create(FDoc.FileName, FDoc.Source, Src, Pos, Scope);
   Result.Autoescape := FComp.Autoescape;
   Result.Pure := FComp.Pure;
+  Result.Filters := FComp.Filters;
   Result.Counter := FCounter;
 end;
 
