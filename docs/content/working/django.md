@@ -3,92 +3,31 @@ title: Working with Django
 description: Integrating Jx components with Django applications
 ---
 
-[Django](https://www.djangoproject.com/){target=_blank} is a full-featured Python web framework. While Django has its own template engine, it also supports Jinja2 as an alternative backend. This guide shows how to integrate Jx with Django using Jinja2.
-
-## Overview
-
-The integration involves three steps:
-
-1. Configure Django to use Jinja2
-2. Create a Jinja2 environment with Django utilities
-3. Create a Jx catalog that uses this environment
+[Django](https://www.djangoproject.com/){target=_blank} is a full-featured Python web framework. Jx doesn't use Django's template engine, nor Jinja2: you create a catalog, and render your components from your views. Django's templates keep working for the admin and for the apps that use them.
 
 ## Basic Setup
 
-### Step 1: Configure Jinja2 Backend
+### Step 1: Create the Catalog
 
-Add Jinja2 to your `TEMPLATES` setting:
+Create a module with the catalog. Give it the Django utilities your components will use, as globals:
 
-```python title="settings.py"
-TEMPLATES = [
-    # Keep Django's template engine for admin, etc.
-    {
-        "BACKEND": "django.template.backends.django.DjangoTemplates",
-        "DIRS": [],
-        "APP_DIRS": True,
-        "OPTIONS": {
-            "context_processors": [
-                "django.template.context_processors.debug",
-                "django.template.context_processors.request",
-                "django.contrib.auth.context_processors.auth",
-                "django.contrib.messages.context_processors.messages",
-            ],
-        },
-    },
-    # Add Jinja2 for Jx components
-    {
-        "BACKEND": "django.template.backends.jinja2.Jinja2",
-        "DIRS": [BASE_DIR / "components"],
-        "APP_DIRS": False,
-        "OPTIONS": {
-            "environment": "myproject.jinja2.environment",
-        },
-    },
-]
-```
-
-### Step 2: Create the Jinja2 Environment
-
-Create a module that builds the Jinja2 environment with Django utilities:
-
-```python title="myproject/jinja2.py"
+```python {title="myproject/components.py"}
+from django.conf import settings
 from django.templatetags.static import static
 from django.urls import reverse
-from jinja2 import Environment
-
-
-def environment(**options):
-    env = Environment(**options)
-    env.globals.update({
-        "static": static,
-        "url": reverse,
-    })
-    return env
-```
-
-### Step 3: Create the Jx Catalog
-
-Create a catalog module that uses the Jinja2 environment:
-
-```python title="myproject/components.py"
-from django.conf import settings
-from django.template import engines
 from jx import Catalog
 
-# Get the Jinja2 environment from Django's template engines
-_jinja2_env = engines["jinja2"].env
-
-# Create the catalog
 catalog = Catalog(
-    jinja_env=_jinja2_env,
+    settings.BASE_DIR / "components",
     auto_reload=settings.DEBUG,
+    static=static,
+    url=reverse,
 )
-catalog.add_folder(settings.BASE_DIR / "components")
 ```
 
-### Step 4: Use in Views
+### Step 2: Use It in Your Views
 
-```python title="views.py"
+```python {title="views.py"}
 from django.http import HttpResponse
 from myproject.components import catalog
 
@@ -104,54 +43,50 @@ def product_list(request):
     )
 ```
 
+```html+jinja {title="components/pages/home.jx"}
+<a href="{{ url('product_list') }}">Products</a>
+<img src="{{ static('img/logo.png') }}" alt="Logo">
+```
+
 ## Adding Django Utilities
 
-### Essential Globals
+### Globals
 
-Extend your Jinja2 environment with commonly needed Django utilities:
+Add to the catalog any other utility your components need:
 
-```python title="myproject/jinja2.py"
+```python {title="myproject/components.py"}
 from django.conf import settings
-from django.contrib import messages
-from django.middleware.csrf import get_token
 from django.templatetags.static import static
 from django.urls import reverse
 from django.utils.timezone import now
-from jinja2 import Environment
+from jx import Catalog
 
+catalog = Catalog(
+    settings.BASE_DIR / "components",
+    auto_reload=settings.DEBUG,
 
-def csrf_token(request):
-    """Get CSRF token for the current request."""
-    return get_token(request)
+    # URL helpers
+    static=static,
+    url=reverse,
 
+    # Settings access
+    settings=settings,
+    DEBUG=settings.DEBUG,
 
-def get_messages(request):
-    """Get messages for the current request."""
-    return messages.get_messages(request)
-
-
-def environment(**options):
-    env = Environment(**options)
-    env.globals.update({
-        # URL helpers
-        "static": static,
-        "url": reverse,
-
-        # Settings access
-        "settings": settings,
-        "DEBUG": settings.DEBUG,
-
-        # Utilities
-        "now": now,
-    })
-    return env
+    # Utilities
+    now=now,
+)
 ```
+
+:::note
+`url` is Django's `reverse`, so the arguments of a URL are passed as `args` or `kwargs`: `{{ url('product', args=[product.pk]) }}`.
+:::
 
 ### Request-Specific Context
 
 For request-specific data like `csrf_token`, `user`, and `messages`, pass them when rendering:
 
-```python title="views.py"
+```python {title="views.py"}
 from django.middleware.csrf import get_token
 from django.contrib import messages as django_messages
 from myproject.components import catalog
@@ -181,7 +116,7 @@ def dashboard(request):
 
 For convenience, create a response helper similar to Django's `render()`:
 
-```python title="myproject/shortcuts.py"
+```python {title="myproject/shortcuts.py"}
 from django.http import HttpResponse
 from django.middleware.csrf import get_token
 from django.contrib import messages as django_messages
@@ -211,7 +146,7 @@ def render(request, component, context=None, status=200, content_type=None):
     return HttpResponse(html, status=status, content_type=content_type)
 ```
 
-```python title="views.py"
+```python {title="views.py"}
 from myproject.shortcuts import render
 
 
@@ -224,14 +159,14 @@ def product_detail(request, pk):
 
 Create a CSRF input component:
 
-```html+jinja title="components/csrf-input.jx"
+```html+jinja {title="components/csrf-input.jx"}
 <input type="hidden" name="csrfmiddlewaretoken" value="{{ csrf_token }}">
 ```
 
 Use it in form components:
 
-```html+jinja title="components/form.jx"
-{#import "./csrf-input.jx" as CsrfInput #}
+```html+jinja {title="components/form.jx"}
+{#import "./csrf-input.jx" #}
 {#def action, method="post" #}
 
 <form action="{{ action }}" method="{{ method }}" {{ attrs.render() }}>
@@ -246,7 +181,7 @@ Use it in form components:
 
 Create a component to display Django messages:
 
-```html+jinja title="components/messages.jx"
+```html+jinja {title="components/messages.jx"}
 {#css messages.css #}
 
 {% if messages %}
@@ -261,8 +196,8 @@ Create a component to display Django messages:
 {% endif %}
 ```
 
-```html+jinja title="components/layout.jx"
-{#import "./messages.jx" as Messages #}
+```html+jinja {title="components/layout.jx"}
+{#import "./messages.jx" #}
 {#def title #}
 
 <!DOCTYPE html>
@@ -281,7 +216,7 @@ Create a component to display Django messages:
 </html>
 ```
 
-```python title="views.py"
+```python {title="views.py"}
 from django.contrib import messages
 
 def save_item(request):
@@ -294,7 +229,7 @@ def save_item(request):
 
 Access user and permissions in components:
 
-```html+jinja title="components/nav.jx"
+```html+jinja {title="components/nav.jx"}
 <nav>
   <a href="{{ url('home') }}">Home</a>
 
@@ -318,7 +253,7 @@ Access user and permissions in components:
 
 ### Permission Checks
 
-```html+jinja title="components/admin-panel.jx"
+```html+jinja {title="components/admin-panel.jx"}
 {#def user #}
 
 {% if user.is_authenticated and user.has_perm('myapp.change_product') %}
@@ -333,9 +268,9 @@ Access user and permissions in components:
 
 ### Using Django's Static Helper
 
-The `static` function is available in your environment:
+The `static` function is one of the globals of the catalog:
 
-```html+jinja title="components/layout.jx"
+```html+jinja {title="components/layout.jx"}
 {#def title #}
 
 <!DOCTYPE html>
@@ -356,7 +291,7 @@ The `static` function is available in your environment:
 
 For component CSS and JS, use paths relative to your static folder:
 
-```html+jinja title="components/card.jx"
+```html+jinja {title="components/card.jx"}
 {#css css/components/card.css #}
 {#def title #}
 
@@ -368,7 +303,7 @@ For component CSS and JS, use paths relative to your static folder:
 
 Then render them using the `static` helper:
 
-```html+jinja title="components/layout.jx"
+```html+jinja {title="components/layout.jx"}
 <head>
   {% for css_file in assets.collect_css() %}
     <link rel="stylesheet" href="{{ static(css_file) }}">
@@ -386,8 +321,8 @@ Then render them using the `static` helper:
 
 Create a mixin for class-based views:
 
-```python title="myproject/mixins.py"
-from django.http import HttpResponse
+```python {title="myproject/mixins.py"}
+from django.views import View
 from myproject.shortcuts import render
 
 
@@ -401,7 +336,7 @@ class JxMixin:
         return render(self.request, self.component_name, context, **kwargs)
 
 
-class JxTemplateView(JxMixin):
+class JxTemplateView(JxMixin, View):
     """A view that renders a Jx component."""
 
     def get(self, request, *args, **kwargs):
@@ -412,7 +347,7 @@ class JxTemplateView(JxMixin):
         return kwargs
 ```
 
-```python title="views.py"
+```python {title="views.py"}
 from django.views import View
 from myproject.mixins import JxMixin, JxTemplateView
 
@@ -429,7 +364,7 @@ class ProductListView(JxMixin, View):
         return self.render_component({"products": products})
 ```
 
-```python title="urls.py"
+```python {title="urls.py"}
 from django.urls import path
 from . import views
 
@@ -441,32 +376,40 @@ urlpatterns = [
 
 ## Multi-App Setup
 
-Organize components across Django apps:
+Each Django app can keep its components in its own folder. Add each folder to the catalog:
 
-```python title="myproject/components.py"
-from django.conf import settings
-from django.template import engines
-from jx import Catalog
-
-_jinja2_env = engines["jinja2"].env
-
+```python {title="myproject/components.py"}
 catalog = Catalog(
-    jinja_env=_jinja2_env,
     auto_reload=settings.DEBUG,
+    static=static,
+    url=reverse,
 )
 
 # Shared components
 catalog.add_folder(settings.BASE_DIR / "components")
 
-# App-specific components with prefixes
-catalog.add_folder(settings.BASE_DIR / "blog" / "components", prefix="blog")
-catalog.add_folder(settings.BASE_DIR / "shop" / "components", prefix="shop")
+# Components of each app
+catalog.add_folder(settings.BASE_DIR / "blog" / "components")
+catalog.add_folder(settings.BASE_DIR / "shop" / "components")
 ```
 
-```html+jinja title="usage"
-{#import "layout.jx" as Layout #}
-{#import "@blog/post-card.jx" as PostCard #}
-{#import "@shop/product-card.jx" as ProductCard #}
+All the folders share the same paths, so put the components of each app in a subfolder with its name, as Django does with the templates of an app:
+
+```
+blog/
+  components/
+    blog/
+      post-card.jx        → "blog/post-card.jx"
+shop/
+  components/
+    shop/
+      product-card.jx     → "shop/product-card.jx"
+```
+
+```html+jinja {title="usage"}
+{#import "layout.jx" #}
+{#import "blog/post-card.jx" #}
+{#import "shop/product-card.jx" #}
 
 <Layout title="Home">
   <section>
@@ -489,31 +432,31 @@ catalog.add_folder(settings.BASE_DIR / "shop" / "components", prefix="shop")
 
 Create custom error handlers:
 
-```python title="myproject/views.py"
-from myproject.components import catalog
+```python {title="myproject/views.py"}
 from django.http import HttpResponse
+from myproject.components import catalog
+from myproject.shortcuts import render
 
 
 def handler404(request, exception):
-    html = catalog.render(
-        "errors/404.jx",
-        globals={"request": request},
-    )
-    return HttpResponse(html, status=404)
+    return render(request, "errors/404.jx", status=404)
 
 
 def handler500(request):
-    html = catalog.render("errors/500.jx")
-    return HttpResponse(html, status=500)
+    return HttpResponse(catalog.render("errors/500.jx"), status=500)
 ```
 
-```python title="urls.py"
+:::warning
+The 500 page is rendered after something failed, maybe the database. Don't use in it a layout that needs `user` or `messages`: write it as a component that needs nothing.
+:::
+
+```python {title="urls.py"}
 handler404 = "myproject.views.handler404"
 handler500 = "myproject.views.handler500"
 ```
 
-```html+jinja title="components/errors/404.jx"
-{#import "../layout.jx" as Layout #}
+```html+jinja {title="components/errors/404.jx"}
+{#import "../layout.jx" #}
 
 <Layout title="Page Not Found">
   <div class="error-page">
@@ -528,38 +471,22 @@ handler500 = "myproject.views.handler500"
 
 Here's a complete setup:
 
-```python title="myproject/jinja2.py"
+```python {title="myproject/components.py"}
 from django.conf import settings
 from django.templatetags.static import static
 from django.urls import reverse
-from jinja2 import Environment
-
-
-def environment(**options):
-    env = Environment(**options)
-    env.globals.update({
-        "static": static,
-        "url": reverse,
-        "DEBUG": settings.DEBUG,
-    })
-    return env
-```
-
-```python title="myproject/components.py"
-from django.conf import settings
-from django.template import engines
 from jx import Catalog
 
-_jinja2_env = engines["jinja2"].env
-
 catalog = Catalog(
-    jinja_env=_jinja2_env,
+    settings.BASE_DIR / "components",
     auto_reload=settings.DEBUG,
+    static=static,
+    url=reverse,
+    DEBUG=settings.DEBUG,
 )
-catalog.add_folder(settings.BASE_DIR / "components")
 ```
 
-```python title="myproject/shortcuts.py"
+```python {title="myproject/shortcuts.py"}
 from django.http import HttpResponse
 from django.middleware.csrf import get_token
 from django.contrib import messages as django_messages
@@ -581,7 +508,7 @@ def render(request, component, context=None, status=200):
     return HttpResponse(html, status=status)
 ```
 
-```python title="views.py"
+```python {title="views.py"}
 from django.shortcuts import redirect, get_object_or_404
 from django.contrib import messages
 from myproject.shortcuts import render
@@ -608,23 +535,21 @@ def product_create(request):
 
 ## Production Settings
 
-For production, disable auto-reload:
+In production, `auto_reload` is off because `DEBUG` is `False`. Compile the components before the app starts handling requests, for example in the `ready()` of an app:
 
-```python title="settings.py"
-# settings.py
-DEBUG = False
-```
-
-```python title="myproject/components.py"
+```python {title="myproject/apps.py"}
+from django.apps import AppConfig
 from django.conf import settings
-from django.template import engines
-from jx import Catalog
 
-_jinja2_env = engines["jinja2"].env
 
-catalog = Catalog(
-    jinja_env=_jinja2_env,
-    auto_reload=settings.DEBUG,  # False in production
-)
-catalog.add_folder(settings.BASE_DIR / "components")
+class MyProjectConfig(AppConfig):
+    name = "myproject"
+
+    def ready(self):
+        from .components import catalog
+
+        if not settings.DEBUG:
+            catalog.compile()
 ```
+
+See [Compiling components](/docs/compiling/) for what this does, and for the generated files to add to your `.gitignore`.
