@@ -26,7 +26,7 @@ The extension provides full syntax highlighting for `.jx` files, including:
 - **The name** — click on `Card` in `{#import "card.jx" as Card #}`
 - **A component tag** — click on `<Card>` or `</Card>` anywhere in the template
 
-The extension resolves paths using your catalog folders (auto-detected from Python files) and relative paths (`./`, `../`).
+The extension resolves paths using your catalog folders (see [Auto-Detection](#auto-detection)) and relative paths (`./`, `../`).
 
 
 ## Diagnostics
@@ -51,6 +51,7 @@ Type a prefix and press <kbd>Tab</kbd> to expand:
 Prefix     | Expands to
 ---------- | -----------------------------
 `jximport` | `{#import "..." #}`
+`jximportas` | `{#import "..." as ... #}`
 `jxdef`    | `{#def ... #}`
 `jxcss`    | `{#css ... #}`
 `jxjs`     | `{#js ... #}`
@@ -71,7 +72,7 @@ work it out from your Python source.
 
 It scans the workspace for a `... = Catalog(...)` assignment to find candidate
 catalogs, then runs [`jx info`](/docs/tools/check/#inspecting-a-catalog) on each one and
-uses what the catalog reports: its folders and its components. So however the
+uses what the catalog reports: its folders and its [custom tags](/docs/catalog/#custom-tags). So however the
 folders were added — a literal string, a `Path`,
 `settings.BASE_DIR / "components"` — they are found.
 

@@ -156,13 +156,14 @@ Repo: https://github.com/jpsca/jx-vscode
 ### Features
 
 - **Syntax highlighting** for Jx pragmas (`{#import #}`, `{#def #}`, `{#css #}`, `{#js #}`), PascalCase component tags, expressions/statements/comments, and inherited HTML.
-- **Go-to-Definition**: `Ctrl/Cmd+click` on an import path, an alias name, or a component tag (`<Card>` / `</Card>`) jumps to the file.
+- **Go-to-Definition**: `Ctrl/Cmd+click` on an import path, the name after `as`, or a component tag (`<Card>` / `</Card>`) jumps to the file. Folders and custom tags come from `jx info`; imports and tags from `jx parse`.
 - **Diagnostics**: runs `jx check` on save and on open. Errors show in the **Problems** panel and as red underlines, with "did you mean?" suggestions for typos.
 - **Snippets**:
 
 | Prefix | Expands to |
 |---|---|
-| `jximport` | `{#import "..." as ... #}` |
+| `jximport` | `{#import "..." #}` |
+| `jximportas` | `{#import "..." as ... #}` |
 | `jxdef` | `{#def ... #}` |
 | `jxcss` | `{#css ... #}` |
 | `jxjs` | `{#js ... #}` |
