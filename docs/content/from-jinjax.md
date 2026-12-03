@@ -31,9 +31,9 @@ The biggest change in Jx is requiring **explicit imports**. While JinjaX's auto-
 
 **Jx:**
 ```html+jinja
-{#import "layout.jx" as Layout #}
-{#import "common/ui/card.jx" as Card #}
-{#import "common/ui/product-card.jx" as ProductCard #}
+{#import "layout.jx" #}
+{#import "common/ui/card.jx" #}
+{#import "common/ui/product-card.jx" #}
 {#def products #}
 
 <Layout title="Products">
@@ -48,12 +48,12 @@ The biggest change in Jx is requiring **explicit imports**. While JinjaX's auto-
 **Why this is better:**
 
 - **Clear Dependencies**: You can see at a glance which components a file uses; no hunting through the template to find component references
-- **No Namespace Pollution**: You control the names. A deeply nested `common/forms/inputs/text-input.jx` can be imported as simply `TextInput`
-- **Better Error Messages**: Missing imports fail immediately at load time, not at render time
+- **No Namespace Pollution**: A deeply nested `common/forms/inputs/text-input.jx` is simply `<TextInput>`, and you can choose another name with `as`
+- **Better Error Messages**: A missing import is an error when the component is compiled, before anything is rendered
 - **Standard Practice**: Follows the same pattern as Python modules, JavaScript imports, and virtually every modern language
 - **Better IDE Support**: Your editor can autocomplete imports, jump to definitions, and aid in refactoring
 
-**Note on file naming:** Component files can use any naming convention you prefer (kebab-case, snake_case, PascalCase). Only the import alias (the `as ComponentName` part) must be PascalCase to distinguish components from HTML tags.
+**Note on file naming:** Component files can use any naming convention you prefer (kebab-case, snake_case, PascalCase). The name of the tag is made from the name of the file: `product-card.jx` is `<ProductCard>`. To choose another name, add `as`: `{#import "common/ui/card.jx" as UICard #}`.
 
 #### Relative Imports: Even Better
 
@@ -61,9 +61,9 @@ Jx also supports **relative imports**, which JinjaX doesn't have at all. This is
 
 ```html+jinja
 {# components/user/profile-card.jx #}
-{#import "./avatar.jx" as Avatar #}
-{#import "./bio.jx" as Bio #}
-{#import "../common/card.jx" as Card #}
+{#import "./avatar.jx" #}
+{#import "./bio.jx" #}
+{#import "../common/card.jx" #}
 
 <Card class="profile-card">
   <Avatar user={{ user }} />
@@ -84,8 +84,8 @@ Jx also supports **relative imports**, which JinjaX doesn't have at all. This is
 ```
 components/
   modal/
-    modal.jx          {#import "./header.jx" as Header #}
-    header.jx         {#import "./close-button.jx" as CloseButton #}
+    modal.jx          {#import "./header.jx" #}
+    header.jx         {#import "./close-button.jx" #}
     body.jx
     footer.jx
     close-button.jx
@@ -184,7 +184,7 @@ app.wsgi_app = catalog.get_middleware(
 - **Less Magic**: No checking `_slot` variables; slots and fills are explicit
 - **Cleaner Nesting**: Mix regular content with named slots naturally
 
-### 4. Simpler Prefix System
+### 4. No Prefixes
 
 **JinjaX:**
 ```python
@@ -199,23 +199,33 @@ catalog.add_folder("vendor/ui", prefix="ui")  # Prefix with colon
 **Jx:**
 ```python
 catalog.add_folder("components")
-catalog.add_folder("vendor/ui", prefix="ui")
+catalog.add_folder("vendor")
 ```
 ```html+jinja
-{#import "common/card.jx" as Card #}
-{#import "@ui/button.jx" as Button #}
+{#import "common/card.jx" #}
+{#import "ui/button.jx" #}
 
 <Card />
 <Button />
 ```
 
-Note: Component **files** can be named with any convention (kebab-case, snake_case, etc.). Only the import **alias** needs to be PascalCase.
-
 **Why this is better:**
 
-- **Consistent Syntax**: All prefixes use `@prefix/` notation; no mixing dots and colons
-- **Import Once, Use Anywhere**: The import handles the prefix, component usage stays clean
-- **Clear Ownership**: `@ui/` immediately signals this is from a prefixed folder
+- **One Way to Name a Component**: Its path. No mixing dots and colons
+- **Import Once, Use Anywhere**: The import says where the component is, and its use stays clean
+
+### 5. Components Are Not Jinja Templates
+
+In JinjaX a component is a Jinja template. In Jx it is compiled to a Python function by Jx's own compiler. The syntax is the one you know, but only a part of Jinja exists:
+
+- There is no Jinja environment to share with your framework, and Jinja extensions don't work.
+- `{% include %}`, `{% extends %}`, `{% call %}` and Jinja's tests (`x is defined`) are gone.
+- A name that doesn't exist is an error, not an empty value.
+- Some filters have other names: `len` instead of `length`.
+
+In exchange, components render much faster, and mistakes like a missing argument are found before anything is rendered.
+
+See [Differences with Jinja](/docs/syntax/#differences-with-jinja) for the complete list.
 
 ## What Stays the Same
 
@@ -234,7 +244,7 @@ All the great parts of JinjaX remain:
 Jx trades a small amount of upfront convenience (auto-discovery) for significant long-term benefits:
 
 - **Clearer code** (explicit dependencies, no magic)
-- **Easier debugging** (import errors vs runtime errors)
+- **Easier debugging** (mistakes are found when compiling, not when rendering)
 - **More flexibility** (especially for assets)
 - **Familiar patterns** (imports work like Python, JavaScript, etc.)
 - **Relative imports** (portability and encapsulation that JinjaX can't match)
@@ -267,11 +277,11 @@ If you're building anything beyond a toy project, these benefits compound quickl
 
 **Jx approach:**
 ```html+jinja
-{#import "layouts/app.jx" as App #}
-{#import "components/user/profile-card.jx" as ProfileCard #}
-{#import "components/user/avatar.jx" as Avatar #}
-{#import "components/feed/post-list.jx" as PostList #}
-{#import "components/feed/post-card.jx" as PostCard #}
+{#import "layouts/app.jx" #}
+{#import "components/user/profile-card.jx" #}
+{#import "components/user/avatar.jx" #}
+{#import "components/feed/post-list.jx" #}
+{#import "components/feed/post-card.jx" #}
 {#def user, posts #}
 
 <App title="User Profile">
@@ -289,18 +299,18 @@ If you're building anything beyond a toy project, these benefits compound quickl
 
 - Clear dependencies listed at the top
 - Clean component names without repetitive namespacing
-- Import errors fail fast at load time
+- Import errors are found when the components are compiled
 
 **Even better with relative imports:**
 
 If your user components are organized in `components/user/`, you can make them more portable:
 
 ```html+jinja
-{#import "layouts/app.jx" as App #}
-{#import "./profile-card.jx" as ProfileCard #}
-{#import "./avatar.jx" as Avatar #}
-{#import "components/feed/post-list.jx" as PostList #}
-{#import "components/feed/post-card.jx" as PostCard #}
+{#import "layouts/app.jx" #}
+{#import "./profile-card.jx" #}
+{#import "./avatar.jx" #}
+{#import "components/feed/post-list.jx" #}
+{#import "components/feed/post-card.jx" #}
 {#def user, posts #}
 
 <App title="User Profile">
@@ -328,27 +338,24 @@ The script [jx-migrate](https://github.com/jpsca/jx-migrate) can scan your folde
 
 You are still going to do the migration of the Python code manually. [See the instructions below](#migrating-python-code).
 
+The tool doesn't change the parts of Jinja that Jx doesn't have. After it, run [`jx check`](/docs/tools/check/) to find them.
+
 Run `uvx https://raw.githubusercontent.com/jpsca/jx-migrate/main/migrate.py` and follow the instructions.
 :::
 
 If you prefer doing the component migration by hand, follow these steps.
 
-#### Step 1: Change the extension of the templaet files
+#### Step 1: Change the extension of the template files
 
-Jx uses the `.jx` extension by default so, ideally, you should change the names of your template files from `name.jinja` to `name.jx`.
+Jx components use the `.jx` extension, so change the names of your template files from `name.jinja` to `name.jx`.
 
-Alternativly, you can keep using `.jinja` by declaring it in the catalog:
-
-```python
-catalog = Catalog(..., file_ext=".jinja")
-```
 #### Step 2: Add Imports
 
 Go through each component and add explicit imports at the top:
 
 ```diff
-+ {#import "components/card.jx" as Card #}
-+ {#import "components/button.jx" as Button #}
++ {#import "components/card.jx" #}
++ {#import "components/button.jx" #}
 
   <Card>
     <Button>Click me</Button>
@@ -359,13 +366,13 @@ Go through each component and add explicit imports at the top:
 
 ```html+jinja
 {# For siblings in the same folder #}
-{#import "./sibling.jx" as Sibling #}
+{#import "./sibling.jx" #}
 
 {# For components in a parent folder #}
-{#import "../common/helper.jx" as Helper #}
+{#import "../common/helper.jx" #}
 
 {# For components in a subfolder #}
-{#import "./parts/detail.jx" as Detail #}
+{#import "./parts/detail.jx" #}
 ```
 
 This makes your components more portable and easier to reorganize.
@@ -422,6 +429,23 @@ Replace `_slot` conditionals with `{% fill %}` blocks:
   </div>
 ```
 
+#### Step 6: Replace the Parts of Jinja That Jx Doesn't Have
+
+Run `jx check` on your catalog and fix what it lists. The most common changes:
+
+```diff
+- {{ items | length }}
++ {{ items | len }}
+
+- {% if subtitle is defined %}
++ {% if is_defined(subtitle) %}
+
+- {% for user in users | selectattr("active") %}
++ {% for user in users if user.active %}
+```
+
+See [Differences with Jinja](/docs/syntax/#differences-with-jinja).
+
 ### Migrating Python code
 
 After running the migration script, you need to update your Python integration code. Here's what changes for each framework.
@@ -432,6 +456,8 @@ After running the migration script, you need to update your Python integration c
 pip uninstall jinjax
 pip install jx
 ```
+
+Jx needs Linux (or WSL, or a container) and Python 3.14 or later.
 
 #### 2. Update imports
 
@@ -468,6 +494,7 @@ catalog = jx.Catalog(
 Key differences:
 - `globals={"key": val}` dict → pass as `**kwargs` directly: `key=val`
 - `root_url`, `file_ext`, `use_cache`, `fingerprint` → removed (Jx doesn't serve assets)
+- `jinja_env`, `extensions`, `tests` → removed (Jx doesn't use Jinja). Pass what your components use as globals and `filters`
 - `folder` → optional first positional argument (shortcut for `add_folder`)
 
 #### 4. Update `render` calls
@@ -539,9 +566,10 @@ def index():
 
 # After
 import jx
+from flask import url_for
 
 app = Flask(__name__)
-catalog = jx.Catalog("components", jinja_env=app.jinja_env)
+catalog = jx.Catalog("components", auto_reload=app.debug, url_for=url_for)
 
 @app.route("/")
 def index():
@@ -560,8 +588,10 @@ catalog.add_folder("components")
 
 # After
 import jx
+from django.templatetags.static import static
+from django.urls import reverse
 
-catalog = jx.Catalog("components", jinja_env=env)
+catalog = jx.Catalog("components", url=reverse, static=static)
 ```
 
 ##### FastAPI
@@ -578,8 +608,14 @@ catalog.add_folder("templates/components")
 # After
 import jx
 
-catalog = jx.Catalog("templates/components", jinja_env=templates.env)
+catalog = jx.Catalog("templates/components", url_for=app.url_path_for)
 ```
+
+There is no Jinja environment to share. Pass the functions your components use, like `url_for`, as globals. See the guides for [Flask](/docs/working/flask/), [Django](/docs/working/django/) and [FastAPI](/docs/working/fastapi/).
+
+#### 7. Compile the components
+
+Jx writes a `.py` file next to each component. Add them to your `.gitignore`, and compile everything when you deploy. See [Compiling components](/docs/compiling/).
 
 #### Summary Checklist
 
@@ -587,7 +623,9 @@ catalog = jx.Catalog("templates/components", jinja_env=templates.env)
 - [ ] `import jinjax` → `import jx`
 - [ ] `jinjax.Catalog(...)` → `jx.Catalog(...)` with updated args
 - [ ] `globals={...}` dict → `**kwargs`
-- [ ] Remove `root_url`, `file_ext`, `use_cache`, `fingerprint` params
+- [ ] Remove `root_url`, `file_ext`, `use_cache`, `fingerprint`, `jinja_env` params
 - [ ] `catalog.render("ComponentName", ...)` → `catalog.render("component-name.jx", ...)`
 - [ ] Remove `catalog.get_middleware(...)` call
 - [ ] Configure your static file server to serve the migrated assets
+- [ ] Run `jx check` and fix what it finds
+- [ ] Ignore the generated `.py` files and compile when you deploy
