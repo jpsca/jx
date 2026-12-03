@@ -1,0 +1,5 @@
+{#import "ui/card.jx" #}
+
+<div>
+  <Card title="Hi">
+</div>
