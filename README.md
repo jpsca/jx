@@ -78,9 +78,9 @@ If you are coming from JinjaX, `jx migrate` turns your components into Jx compon
 
 ## Visual Studio Code Extension
 
-If you are using Visual Studio Code, install the [Jx extension](https://github.com/jpsca/jx-vscode).
+If you are using Visual Studio Code, install the [Jx Components extension](https://marketplace.visualstudio.com/items?itemName=jpscaletti.jx).
 
-![Jx extension](https://raw.githubusercontent.com/jpsca/jx-vscode/main/demo.png)
+![Jx Components extension](https://raw.githubusercontent.com/jpsca/jx/main/vscode/demo.png)
 
 This extension offers:
 
