@@ -48,7 +48,7 @@ dev = [
     "tox-uv",
 ]
 docs = [
-    "writeadoc>=0.19",
+    "writeadoc>=0.29",
 ]
 test = [
     "pytest >= 7.2",
