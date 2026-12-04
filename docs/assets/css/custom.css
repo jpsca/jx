@@ -73,8 +73,8 @@
     font-size: 1.1rem;
 
     .caption {
-      height: 2rem;
-      white-space: nowrap;
+      height: 1.8rem;
+      font-size: 0.8em !important;
     }
 
     h2 {

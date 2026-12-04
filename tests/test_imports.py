@@ -4,7 +4,8 @@
 
 import pytest
 
-from jx import Catalog, CompileError
+from jx import Catalog
+from jx.errors import CompileError
 from jx.tools import parse_source, relpath_to_tag
 
 

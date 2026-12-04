@@ -6,7 +6,8 @@
 import pytest
 from markupsafe import Markup
 
-from jx import Catalog, CompileError
+from jx import Catalog
+from jx.errors import CompileError
 
 
 @pytest.mark.parametrize("source, kwargs, expected, escaped", [

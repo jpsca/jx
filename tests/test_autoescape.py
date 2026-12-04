@@ -7,9 +7,10 @@ import subprocess
 import pytest
 from markupsafe import Markup
 
-from jx import Catalog, ComponentNotCompiledError
+from jx import Catalog
 from jx.attrs import Attrs
 from jx.catalog import normalize_autoescape
+from jx.errors import ComponentNotCompiledError
 from jx.runtime import escape_output, mconcat
 
 from .helpers import BIN, Project, load_module, run_jxc

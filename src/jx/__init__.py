@@ -10,13 +10,9 @@ loads them.
 from importlib.metadata import PackageNotFoundError, version
 
 from .attrs import Attrs
-from .catalog import (
-    Catalog,
-    CompileError,
-    Component,
-    ComponentNotCompiledError,
-    ComponentNotFoundError,
-)
+from .catalog import Catalog
+from .component import Component
+from .errors import CompileError, ComponentNotCompiledError, ComponentNotFoundError
 from .helpers import dom_id
 from .loop import Loop
 from .runtime import (
@@ -39,6 +35,7 @@ __all__ = [
     "Component",
     "ComponentNotCompiledError",
     "ComponentNotFoundError",
+    "errors",
     "CompileError",
     "Attrs",
     "InvalidPropType",

@@ -101,7 +101,7 @@ def test_the_error_points_to_the_def_line(tmp_path):
 
 
 def compile_error(tmp_path, page, card="{# def title: str, count: int = 0, tags: list = [], on: bool = False #}x"):
-    from jx import CompileError
+    from jx.errors import CompileError
 
     (tmp_path / "card.jx").write_text(card)
     (tmp_path / "page.jx").write_text('{# import "card.jx" as Card #}{# def v #}' + page)
@@ -146,7 +146,7 @@ def test_content_counts_as_given(tmp_path):
     (tmp_path / "page.jx").write_text('{# import "box.jx" as Box #}<Box>x</Box>')
     assert Catalog(tmp_path).render("page.jx") == "<div>x</div>"
     (tmp_path / "page.jx").write_text('{# import "box.jx" as Box #}<Box />')
-    from jx import CompileError
+    from jx.errors import CompileError
 
     with pytest.raises(CompileError, match="needs the argument `content`"):
         Catalog(tmp_path).compile()
@@ -161,7 +161,7 @@ def test_dashes_in_names(tmp_path):
 def test_every_error_of_a_component_call_in_a_file(tmp_path):
     """The errors after which the code is still valid don't stop the file:
     the others are reported too, each once, and the module isn't written."""
-    from jx import CompileError
+    from jx.errors import CompileError
 
     (tmp_path / "card.jx").write_text("{# def title: str, count: int = 0 #}x")
     (tmp_path / "page.jx").write_text(
@@ -186,7 +186,7 @@ def test_every_error_of_a_component_call_in_a_file(tmp_path):
 def test_a_component_used_twice_reports_its_errors_once_per_file(tmp_path):
     """Once for the module of the component, and once for the page that
     uses it twice."""
-    from jx import CompileError
+    from jx.errors import CompileError
 
     (tmp_path / "card.jx").write_text("{# def title: str #}<Missing />")
     (tmp_path / "page.jx").write_text(
@@ -201,7 +201,7 @@ def test_a_component_used_twice_reports_its_errors_once_per_file(tmp_path):
 
 
 def test_deferred_errors_come_before_the_one_that_stops_the_file(tmp_path):
-    from jx import CompileError
+    from jx.errors import CompileError
 
     (tmp_path / "card.jx").write_text("{# def title: str #}x")
     (tmp_path / "page.jx").write_text(

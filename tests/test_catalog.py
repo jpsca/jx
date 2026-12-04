@@ -8,13 +8,9 @@ import traceback
 
 import pytest
 
-from jx import (
-    Catalog,
-    CompileError,
-    ComponentNotCompiledError,
-    ComponentNotFoundError,
-)
+from jx import Catalog
 from jx.catalog import module_path
+from jx.errors import CompileError, ComponentNotCompiledError, ComponentNotFoundError
 from jx.filters import FILTERS
 
 from .helpers import BIN, collapse, fake_compiler, run_jxc

@@ -11,8 +11,9 @@ from concurrent.futures import ThreadPoolExecutor
 import pytest
 from markupsafe import Markup
 
-from jx import Catalog, ComponentNotCompiledError
+from jx import Catalog
 from jx.catalog import output_names
+from jx.errors import ComponentNotCompiledError
 
 from .helpers import BIN
 
@@ -233,7 +234,7 @@ def test_render_string_follows_its_imports(tmp_path):
 
 
 def test_render_string_errors(tmp_path):
-    from jx import CompileError
+    from jx.errors import CompileError
 
     catalog = Catalog(tmp_path)
     with pytest.raises(CompileError, match=r"^<string>:1:8: Unexpected end of expression"):

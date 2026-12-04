@@ -9,7 +9,8 @@ import subprocess
 import pytest
 from markupsafe import Markup
 
-from jx import Catalog, CompileError, ComponentNotCompiledError
+from jx import Catalog
+from jx.errors import CompileError, ComponentNotCompiledError
 
 from .helpers import BIN, load_module, run_jxc
 
