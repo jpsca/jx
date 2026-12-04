@@ -35,9 +35,11 @@ def dom_id(*parts: t.Any, random: bool = False) -> str:
     dom_id(Post())  # => "new_post"
     ```
 
-    The key of an object is what its `to_key()` method returns, if it has
-    one. Otherwise, it is the first of its `_pk`, `pk` or `id` attributes that
-    is not `None`. A key that is a tuple has its parts joined with underscores.
+    The key of an object is what its `to_key()` method returns, if it has one.
+    Otherwise, what its `get_id()` method returns, if it has one.
+    If it has neither, on it is the first of its `_pk`, `pk` or `id`
+    attributes that is not `None`.
+    A key that is a tuple has its parts joined with underscores.
 
     A class, instead of an instance, gives only its name:
 
@@ -90,17 +92,25 @@ def _underscore(name: str) -> str:
     return name.lower()
 
 
-def _key(obj: t.Any) -> str:
+def _extract_key(obj: t.Any) -> t.Any:
     to_key = getattr(obj, "to_key", None)
-    if callable(to_key):
-        key = to_key()
-    else:
-        key = None
-        for attr in ("_pk", "pk", "id"):
-            key = getattr(obj, attr, None)
-            if key is not None:
-                break
+    if to_key is not None and callable(to_key):
+        return to_key()
 
+    get_id = getattr(obj, "get_id", None)
+    if get_id is not None and callable(get_id):
+        return get_id()
+
+    key = None
+    for attr in ("_pk", "pk", "id"):
+        key = getattr(obj, attr, None)
+        if key is not None:
+            break
+    return key
+
+
+def _key(obj: t.Any) -> str:
+    key = _extract_key(obj)
     if not key and str(key) != "0":
         return ""
     if isinstance(key, tuple):

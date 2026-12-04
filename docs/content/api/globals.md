@@ -2,6 +2,23 @@
 title: Builtin Globals
 ---
 
+These variables and functions are globally available in your components.
+
+## Python builtins
+
+`range` and `pow` are available by default. You can also use them as defaults for a component argument:
+
+```html+jinja
+{# def max_value: int = pow(9) #}
+
+Numbers: {{ range(6) | join(", ") }}
+Result: {{ pow(4) }}
+```
+
+---
+
+## Helpers
+
 ### dom_id
 {#dom_id}
 
@@ -67,3 +84,24 @@ A random id changes every time the component is rendered. Don't use it for an el
 :::
 
 You can also use it in Python: `from jx import dom_id`.
+
+
+### is_defined
+
+Returns `True` if a variable is available in the component, without an error if it doesn't.
+
+
+### slot_filled
+
+Asks the component whether that slot was filled.
+
+```html+jinja
+<div class="card">
+  {% if slot_filled("title") %}
+    <h2 class="card-title">{% slot title %}{% endslot %}</h2>
+  {% endif %}
+  {{ content }}
+</div>
+```
+
+`slot_filled` is true when the caller wrote a `{% fill %}` for that slot, even an empty one. For the implicit `content` slot, test the variable: `{% if content %}`.
