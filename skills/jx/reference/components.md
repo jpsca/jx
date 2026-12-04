@@ -44,7 +44,7 @@ The uppercase first letter is how Jx tells `<Card />` (component) from `<div />`
 {#import "nav/button.jx" as NavButton #}
 ```
 
-Use `as` only when two imports would get the same name, or when the file name can't become a name (`2fa.jx`). The name must start with an uppercase letter and have only letters and numbers. Prefer the short form otherwise.
+Use `as` when the file name is not the tag you want (a page imports its layout `as Layout`), when two imports would get the same name (`Two imports are named ...` is a compile error), or when the file name can't become a name (`2fa.jx`, `404.jx`). The name must start with an uppercase letter and have only letters and numbers. Prefer the short form otherwise.
 
 ### Two import styles
 
@@ -55,7 +55,7 @@ Use `as` only when two imports would get the same name, or when the file name ca
 
 There are no prefixed imports: `{#import "@ui/button.jx" #}` is an error.
 
-Use **relative imports** for tightly coupled groups — moving the folder doesn't break the imports.
+Use **relative imports** for tightly coupled groups — moving the folder doesn't break the imports. A relative import can't go outside of the catalog folder (a compile error).
 
 ```
 components/
@@ -72,8 +72,31 @@ components/
 ```
 
 - **No default → required.** A tag without it is a compile error (`` `<Card>` needs the argument `title` ``).
-- **Default → optional.** Any Python literal works (strings, numbers, lists, dicts, etc.). A default can't use a global or another prop.
-- **Type annotations are runtime-checked for primitives** (`int`, `str`, `bool`, `list`, `dict`, `tuple`). Containers are checked at the outer level only — `list[str]` checks "is a list", not "all elements are str". Union types and your own classes are not checked. A literal of the wrong type written in a tag (`count="3"` for `count: int`) is a compile error; a value from an expression is checked at render and raises `jx.InvalidPropType`.
+- **Default → optional.** Any Python literal works (strings, numbers, lists, dicts, etc.). A default can't use a global or another prop, only `range` and `pow` (anything else is a compile error).
+- **A default that is not a plain literal is evaluated again at every render** (`tags=[]`, `config={"a": [1]}`), so it is never shared between renders, nested values included.
+- **Type annotations are runtime-checked for Python built-ins**: `int`, `str`, `bool`, `float`, `list`, `dict`, `tuple`, `set`, `frozenset`, `complex`, `bytes`, `bytearray`, `memoryview`, `range`, `slice`, `type`. The check is `isinstance(value, expected_type)`, on the default value too. Containers are checked at the outer level only — `list[str]` checks "is a list", not "all elements are str".
+- **Other annotations are not checked, nor evaluated**: your own classes, unions (`int | str`), `Optional[int]`, `typing.Iterable[str]`. They are kept as text in the signature of the compiled function. Drop the annotation when you need a permissive shape.
+
+A long `{#def}` can span several lines:
+
+```html+jinja
+{#def
+    title: str,
+    count: int = 0,
+    items: list = [],
+    config: dict = {}
+#}
+```
+
+### What is checked, and when
+
+Each tag is checked against the component's signature when it compiles:
+
+- A missing required prop (`<Card />`) is a compile error.
+- A literal of the wrong type (`<Card count="3" />` for `count: int`) is a compile error. A flag like `<Card open />` is `True`.
+- A value from an expression is checked at render, and raises `jx.InvalidPropType` (a `TypeError`).
+
+These errors don't stop the file: every one of them is reported, with file, line and column, and the module isn't written. A syntax error, or an import that doesn't resolve, stops the file there.
 
 ### Passing props at call sites
 
@@ -161,7 +184,11 @@ Unfilled slots use their default content. An *empty* fill is not the same as no 
 {% endif %}
 ```
 
-For the main content, use `{% if content %}`.
+- The name is any expression: `slot_filled(kind)`.
+- A `{% fill footer %}{% endfill %}` with nothing in it counts as filled.
+- Inside a `{% fill %}` or a macro, it is about the slots of the component the code is written in.
+- It is part of the syntax, not a global: it has to be called, with one positional argument (anything else is a compile error), and a name the template binds itself (`{% set slot_filled = ... %}`, a prop) replaces it.
+- For the main content there is no need: `{% if content %}`.
 
 ### Choosing between props, `content`, and slots
 
@@ -195,6 +222,4 @@ This makes class names self-documenting in DevTools without forcing CamelCase ac
 
 ## Template syntax
 
-Inside the template: `{{ expr }}`, `{% if %}` / `{% elif %}` / `{% else %}`, `{% for x in items if cond %}` (with `{% else %}` and `loop.index`, `loop.first`, `loop.last`, `loop.length`, `loop.cycle(...)`, `loop.previtem`, `loop.nextitem`), `{% set x = value %}`, `{% do expr %}`, `{% raw %}`, `{% filter name %}`, `{% macro name(args) %}`, and `{%- -%}` whitespace control. Expressions are Python's plus `~` (join as text), filters (`x | name(arg)`), and `.` for both attributes and dict items.
-
-It is not Jinja: read the "Not Jinja" list in `SKILL.md` before using anything else.
+Statements, expressions, names, filters and escaping are in `syntax.md`. It is not Jinja: read the "Not Jinja" list in `SKILL.md` before writing template code from memory.

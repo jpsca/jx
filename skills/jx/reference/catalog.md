@@ -71,6 +71,8 @@ html = catalog.render(
 - **`globals`**: dict of variables for this render only, available to this component and every component it uses. Use this for per-request context (request, current user, CSRF tokens).
 - **`**kwargs`**: the props of the root component. Not visible inside children unless re-passed.
 
+It returns `Markup` for a component that is escaped, `str` otherwise. An error while rendering has a traceback that points to the `.jx` file, line and expression.
+
 Because an unknown name is an error, every global a layout uses must be passed on **every** render. Do it in one helper function.
 
 ### `render_string(source, globals=None, **kwargs)`
@@ -82,7 +84,7 @@ source = "{#def name #}\n<h1>Hello, {{ name }}!</h1>"
 html = catalog.render_string(source, name="World")
 ```
 
-Useful for tests and small snippets. Each different string is compiled the first time it is rendered (a few milliseconds), so don't use it for text that differs on every call. Relative imports (`./sibling.jx`) don't work — there's no folder to resolve from. Absolute imports do.
+Useful for tests and small snippets. Each different string is compiled the first time it is rendered (a few milliseconds), so don't use it for text that differs on every call. The catalog keeps the last `catalog.max_strings` (256) sources compiled. Relative imports (`./sibling.jx`) don't work — there's no folder to resolve from. Absolute imports do.
 
 ## Compiling for production
 
@@ -95,13 +97,38 @@ catalog.compile()
 
 `compile()` compiles every component and reports all the errors at once (`CompileError`), with file, line and column. Without it, a component is compiled the first time it is rendered.
 
+A compiled module is checked the first time it is loaded, with or without `auto_reload`, and compiled again if it is missing or out of date.
+
 ## Other members
 
 - **`catalog.has_component(relpath)`** → `bool`.
 - **`catalog.globals`** — the dict of globals.
-- **`catalog.tracer`** — `None`, or a function `tracer(relpath, render, kwargs)` every component is rendered through; it must return `render(**kwargs)`. For dev tools (timing, listing what a page is made of).
+- **`catalog.tracer`** — `None`, or a function every component is rendered through. See "Tracing".
 
 To list the components of a catalog, use `jx info --format json` or `jx.tools.catalog_info(catalog)` (see `reference/tools.md`). There is no `list_components`, `get_signature` or `collect_assets`.
+
+## Tracing
+
+`catalog.tracer` is a function that every component is rendered through, or `None` (the default). It is for development tools: timing each component, listing the ones a page is made of.
+
+```python
+def tracer(relpath, render, kwargs):
+    start = time.perf_counter()
+    try:
+        return render(**kwargs)
+    finally:
+        print(relpath, time.perf_counter() - start)
+
+catalog.tracer = tracer
+```
+
+- `relpath` — the component's path, e.g. `"layouts/base.jx"`.
+- `render` — the function that renders it.
+- `kwargs` — what it was called with: the arguments of `catalog.render()`, or the attributes of its tag in another component (dashes as underscores: `data_id`); plus `_globals`, `content` when the tag has content, and `_fills` when it fills slots.
+
+It must return what `render(**kwargs)` returns. The components a component uses are rendered inside its `render(**kwargs)`, so their calls to the tracer are nested in it. The content of a component (`{{ content }}`) is rendered before it, by the component that uses it.
+
+Setting `catalog.tracer` forgets the loaded components: each is loaded again on its next render. Without a tracer, nothing is added to a render.
 
 ## Errors
 

@@ -80,6 +80,7 @@ The syntax is Jinja's, with these differences. Most are compile errors, so run `
 - **An unknown name is an error** (`KeyError`), not an empty value. A name must be a prop, a `{% set %}`/`{% for %}` variable, or a catalog global. For a name that may not exist: `{{ x | default("") }}` or `{% if is_defined(x) %}`.
 - **No tests**: `x is defined`, `x is odd`, `x is string`... don't exist. `is` is Python's (`x is none`, `x is not none`). Write the condition: `is_defined(x)`, `loop.index % 2 == 1`.
 - **Filter names are Python's**: `len` (not `length`/`count`), `str` (not `string`). No `selectattr`/`rejectattr`/`select`/`reject`: use `{% for x in items if x.ok %}`. An unknown filter is a compile error.
+- `d` is `default`; `attr` reads `a.b` paths and maps over lists; `map` has no `attribute=`. The full list of filters is in `reference/syntax.md`.
 - **Not available**: `{% include %}`, `{% extends %}`, `{% block %}`, `{% call %}`, `{% with %}`, `{% set x %}...{% endset %}`, `namespace()`, `{% break %}`/`{% continue %}`, Jinja extensions, list comprehensions. Use components, slots, `{% set x = ... %}` and loop conditions.
 - **A `{% set %}` inside a loop changes the outer variable** (no `namespace()` needed).
 - **Python builtins are not names**: no `len(x)`, `str(x)`; only `range()` and `pow()`. Use filters or add the function as a global.
@@ -93,8 +94,9 @@ The compact summary above is enough for many tasks. Pull a reference file when t
 | If the user is asking about… | Read |
 |---|---|
 | **Building a UI component** (button, card, modal, dropdown, form, table, layout, navigation, accordion, toast, etc.) — design choices, accessibility, native-HTML-first, color mode, when to use JS, the authoring checklist | `reference/authoring.md` (always pair with `reference/patterns.md` if the user asks for a specific category we already have a recipe for) |
-| **Copy-paste recipes** for buttons, modals (`<dialog>`), dropdowns (Popover API), form inputs, data tables, sidebar layouts | `reference/patterns.md` |
+| **Copy-paste recipes** for buttons, modals (`<dialog>`), dropdowns (Popover API), form inputs, data tables, sidebar layouts, SVG icons | `reference/patterns.md` |
 | Catalog options (`filters`, `tags`, `autoescape`, `output`, `pure`, globals), folders, `render` vs `render_string`, compiling for production, `tracer` | `reference/catalog.md` |
+| Template syntax in depth: statements, `is` and `is_defined`, names and the scope of `{% set %}`, the list of filters and how they differ from Jinja's, escaping | `reference/syntax.md` |
 | Component anatomy in depth, import names, prop types and defaults, slot vs `content` vs prop tradeoffs, naming conventions, the dash-to-underscore rule | `reference/components.md` |
 | `attrs.render` / `set` / `setdefault` / `add_class` / `prepend_class` / `remove_class`, class merging rules, forwarding `attrs` to a child component, conditional attributes | `reference/attrs.md` |
 | Declaring CSS/JS, asset URL strategies (relative, absolute, build-tool), collection order, deduplication | `reference/assets.md` |

@@ -262,3 +262,50 @@ The mobile drawer uses `<dialog>` with `showModal()`. The `closedby="any"` attri
 Note: Opening a dialog still requires a small `onclick` to call `.showModal()` — there's no declarative way to open a dialog, unlike popovers which have `popovertarget`.
 
 --
+
+## SVG Icons
+
+A base icon that takes the paths as content. `currentColor` makes it take the text color of its parent.
+
+```html+jinja title="icon.jx"
+{#def size=24 #}
+
+<svg {{ attrs.render(
+  class="Icon",
+  xmlns="http://www.w3.org/2000/svg",
+  width=size,
+  height=size,
+  viewBox="0 0 24 24",
+  fill="none",
+  stroke="currentColor",
+  stroke_width="2",
+  stroke_linecap="round",
+  stroke_linejoin="round",
+  aria_hidden="true",
+) }}>
+  {{ content }}
+</svg>
+```
+
+An icon-only button needs a label for screen readers:
+
+```html+jinja title="icon-button.jx"
+{#def label #}
+
+{% do attrs.setdefault(type="button") %}
+<button {{ attrs.render(class="IconButton", aria_label=label) }}>
+  {{ content }}
+</button>
+```
+
+```html+jinja
+{#import "./icon.jx" #}
+{#import "./icon-button.jx" #}
+
+<IconButton label="Close">
+  <Icon size={{ 16 }}><path d="M18 6 6 18M6 6l12 12" /></Icon>
+</IconButton>
+```
+
+- `aria-hidden="true"` is right for a decorative icon; an icon that stands alone as the only content needs a label on its button or link.
+- Set a default size (24) and let the caller change it.

@@ -21,6 +21,8 @@ Attributes are rendered in alphabetical order, with the ones without a value (`d
 
 `text` was declared, so it's a regular variable. Everything else flowed into `attrs`.
 
+Values are always quoted and escaped, except `Markup`. An attribute name with a space, a quote, `<`, `>`, `/`, `=` or a control character raises `ValueError` (from `Attrs(...)`, `set()`, `setdefault()` and `render()`), so a name that comes from data (`attrs={{ {key: value} }}`) can't break out of the tag.
+
 ## Methods
 
 ### `attrs.render(**kwargs)`
@@ -67,7 +69,7 @@ Render every attribute as an HTML string. The kwargs are applied first, per thes
 
 ### `attrs.set(**kwargs)`
 
-Modify before rendering. Useful inside `{% if %}` / `{% for %}` blocks where you can't easily inline expressions in `render()`.
+Modify before rendering. Classes are added after the existing ones, not replaced; other attributes override. Useful inside `{% if %}` / `{% for %}` blocks where you can't easily inline expressions in `render()`.
 
 ```html+jinja
 {#def title, highlighted=false #}

@@ -38,6 +38,6 @@ docs-build:
 docs-deploy:
 	rm -rf docs/build
 	cd docs && uv run python docs.py build --llm
-	zip -r docs/build/skill.zip skills/jx
+	cd skills && zip -r ../docs/build/skill.zip jx -x "*.DS_Store"
 	cp -r docs/archive/* docs/build/
 	rsync --recursive --delete --progress docs/build code:/var/www/jx/
