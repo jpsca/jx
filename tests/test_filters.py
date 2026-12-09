@@ -12,6 +12,7 @@ import types
 import pytest
 
 from jx import filters as F
+from jx.attrs import Attrs
 
 
 def same(a, b):
@@ -152,6 +153,75 @@ def test_attr(value, args, kwargs, expected):
     actual = F.do_attr(value, *args, **kwargs)
     assert type(actual) is type(expected)
     assert actual == expected
+
+
+ATTRS = {"id": "x", "class": "b a", "data-id": 3, "hidden": True, "@click.prevent": "go()"}
+
+
+@pytest.mark.parametrize(
+    "name, expected",
+    [
+        ("id", "x"),
+        ("class", "b a"),
+        ("classes", "b a"),
+        ("data-id", 3),
+        ("data_id", 3),
+        ("hidden", True),
+        ("@click.prevent", "go()"),  # the whole name: dots don't go deeper
+        ("missing", "DEF"),
+        ("get", "DEF"),  # a method of Attrs is not an attribute
+        ("keys", "DEF"),
+    ],
+)
+def test_attr_of_attrs(name, expected):
+    assert F.do_attr(Attrs(ATTRS), name, default="DEF") == expected
+
+
+def test_attr_of_attrs_without_default_or_classes():
+    assert F.do_attr(Attrs(ATTRS), "missing") is None
+    assert F.do_attr(Attrs({"id": "x"}), "class", default="DEF") == "DEF"
+
+
+def test_dictsort_of_attrs():
+    attrs = Attrs({"id": "x", "class": "b a", "data_id": "3", "hidden": True, "Title": "T"})
+    assert F.do_dictsort(attrs) == [
+        ("class", "b a"), ("data-id", "3"), ("hidden", True), ("id", "x"), ("Title", "T"),
+    ]
+    assert F.do_dictsort(attrs, True)[0] == ("Title", "T")
+    assert F.do_dictsort(attrs, reverse=True)[0] == ("Title", "T")
+    assert F.do_dictsort(Attrs({"b": "1", "a": "2"}), by="value") == [("b", "1"), ("a", "2")]
+    assert F.do_dictsort(Attrs()) == []
+
+
+def test_urlencode_and_tojson_of_attrs():
+    attrs = Attrs({"id": "x", "class": "b a", "data_id": 3, "hidden": True})
+    assert F.do_urlencode(attrs) == F.do_urlencode(attrs.as_dict) == "class=b+a&data-id=3&id=x&hidden=True"
+    assert F.do_tojson(attrs) == F.do_tojson(attrs.as_dict)
+    assert F.do_tojson({"a": [attrs]}) == F.do_tojson({"a": [attrs.as_dict]})
+    with pytest.raises(TypeError, match="object is not JSON serializable"):
+        F.do_tojson(object())
+
+
+def test_attribute_of_a_list_of_attrs():
+    """As with a list of dicts: the default is for the ones without it."""
+    items = [Attrs({"id": "b", "n": 2}), Attrs({"id": "a", "n": 1}), Attrs({"n": 3})]
+    dicts = [item.as_dict for item in items]
+    assert F.do_attr(items, "id", default="-") == F.do_attr(dicts, "id", default="-") == ["b", "a", "-"]
+    assert F.do_attr(items, "get", default="-") == ["-", "-", "-"]
+    groups = [(key, [item["n"] for item in group]) for key, group in F.do_groupby(items, "id", default="-")]
+    assert groups == [("-", [3]), ("a", [1]), ("b", [2])]
+    assert F.do_sum(items, "n") == 6
+    assert [item["n"] for item in F.do_sort(items, attribute="n")] == [1, 2, 3]
+    assert F.do_join(items, ",", attribute="n") == "2,1,3"
+
+
+@pytest.mark.parametrize(
+    "name", ["list", "first", "last", "join", "sort", "reverse", "unique", "min", "max", "enumerate", "random"]
+)
+def test_attrs_is_not_a_list(name):
+    with pytest.raises(TypeError, match="iterable|reversible|the name of an attribute is a string"):
+        result = getattr(F, f"do_{name}")(Attrs(ATTRS))
+        list(result)
 
 
 def test_attr_of_a_generator_is_a_list():

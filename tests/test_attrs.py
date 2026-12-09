@@ -79,3 +79,46 @@ def test_valid_names_kept_up_to_a_limit(monkeypatch):
     assert attrs_module._VALID_NAMES == {"a"}
     with pytest.raises(ValueError):
         check_name("c d")
+
+
+def test_len_and_in():
+    attrs = Attrs({"id": "x", "class": "a b", "data-id": 3, "hidden": True})
+    assert len(attrs) == 4
+    for name in ("id", "class", "classes", "data-id", "data_id", "hidden"):
+        assert name in attrs
+    for name in ("title", "get", "keys", 0, None):
+        assert name not in attrs
+
+    empty = Attrs()
+    assert len(empty) == 0
+    assert not empty
+    assert "class" not in empty
+    assert len(Attrs({"class": "a"})) == 1
+
+
+def test_is_not_iterable():
+    """Its names are the ones of `keys()` or the ones of `as_dict`: it has
+    to be said which."""
+    attrs = Attrs({"id": "x"})
+    with pytest.raises(TypeError, match="'Attrs' object is not iterable"):
+        list(attrs)
+    with pytest.raises(TypeError, match="'Attrs' object is not iterable"):
+        for _ in attrs:
+            pass
+    with pytest.raises(TypeError, match="'Attrs' object is not reversible"):
+        reversed(attrs)
+    with pytest.raises(TypeError, match="the name of an attribute is a string, not 0"):
+        attrs[0]
+    assert dict(attrs) == {"id": "x"}
+
+
+def test_unpack_as_keyword_arguments():
+    def func(data_id, classes="", hidden=False, **kw):
+        return data_id, classes, hidden, kw
+
+    attrs = Attrs({"data-id": 3, "class": "a b", "hidden": True, "title": "hi"})
+
+    assert attrs.keys() == ["data_id", "title", "classes", "hidden"]
+    assert func(**attrs) == (3, "a b", True, {"title": "hi"})
+    assert Attrs().keys() == []
+    assert Attrs(dict(**attrs)).as_dict == attrs.as_dict

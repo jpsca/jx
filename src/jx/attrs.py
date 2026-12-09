@@ -114,7 +114,36 @@ class Attrs:
             out[name] = True
         return out
 
+    def keys(self) -> list[str]:
+        """The names to use as Python keyword arguments, so that
+        `func(**attrs)` works: with underscores instead of dashes, and
+        `classes` instead of `class`.
+        """
+        names = [name.replace("-", "_") for name in sorted(self._attributes)]
+        if self._classes:
+            names.append(CLASS_ALT_KEY)
+        names.extend(name.replace("-", "_") for name in sorted(self._properties))
+        return names
+
+    # Without this, Python would loop over it with `attrs[0]`, `attrs[1]`...
+    # To loop over the attributes use `attrs.as_dict` or `attrs | dictsort`.
+    __iter__ = None
+    __reversed__ = None
+
+    def __len__(self) -> int:
+        return len(self._attributes) + len(self._properties) + bool(self._classes)
+
+    def __contains__(self, name: object) -> bool:
+        if not isinstance(name, str):
+            return False
+        name = name.replace("_", "-")
+        if name in CLASS_KEYS:
+            return bool(self._classes)
+        return name in self._attributes or name in self._properties
+
     def __getitem__(self, name: str) -> t.Any:
+        if not isinstance(name, str):
+            raise TypeError(f"the name of an attribute is a string, not {name!r}")
         return self.get(name)
 
     def __delitem__(self, name: str) -> None:

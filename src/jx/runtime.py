@@ -176,14 +176,17 @@ def merge_attrs(attrs: t.Any, explicit: dict[str, t.Any]) -> dict[str, t.Any]:
     `<Comp attrs={{ attrs }} x=1 />`, as Jx: the forwarded attributes
     (`Attrs` or a dict) and the explicit ones, which win. The component
     takes the ones it declares as arguments; the rest are its `attrs`.
+
+    The forwarded names get underscores instead of dashes, as the compiler
+    does with the explicit ones: `data-id` is the argument `data_id`.
     """
     if isinstance(attrs, Attrs):
-        base = attrs.as_dict
-    elif attrs:
-        base = dict(attrs)
-    else:
-        base = {}
-    return {**base, **explicit}
+        attrs = attrs.as_dict
+    if not attrs:
+        return explicit
+    merged = {name.replace("-", "_"): value for name, value in attrs.items()}
+    merged.update(explicit)
+    return merged
 
 
 def invalid_prop(component: str, arg: str, expected: type, value: t.Any) -> t.NoReturn:

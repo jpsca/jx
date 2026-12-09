@@ -160,6 +160,50 @@ def test_forwarded_dict(project):
     assert project.render("page.jx", extra={"title": "T", "data-id": "7"}) == '<b data-id="7">T</b>'
 
 
+DASHED_CARD = "{# def data_id='none' #}<b {{ attrs.render() }}>{{ data_id }}</b>"
+
+
+def test_forwarded_name_with_dashes_is_the_argument(project):
+    """`data-id` is the argument `data_id` when it comes in `attrs`, the same
+    as when it is written in the tag."""
+    project.write({
+        "card.jx": DASHED_CARD,
+        "direct.jx": '{# import "card.jx" as Card #}<Card data-id="7" aria-label="x" />',
+        "wrap.jx": '{# import "card.jx" as Card #}<Card attrs={{ attrs }} />',
+        "page.jx": '{# import "wrap.jx" as Wrap #}<Wrap data-id="7" aria-label="x" />',
+    })
+    assert project.render("direct.jx") == '<b aria-label="x">7</b>'
+    assert project.render("page.jx") == '<b aria-label="x">7</b>'
+
+
+@pytest.mark.parametrize("name", ["data-id", "data_id"])
+def test_forwarded_dict_name_with_dashes_is_the_argument(project, name):
+    project.write({
+        "card.jx": DASHED_CARD,
+        "page.jx": '{# import "card.jx" as Card #}{# def extra #}<Card attrs={{ extra }} />',
+    })
+    assert project.render("page.jx", extra={name: "7", "aria-label": "x"}) == '<b aria-label="x">7</b>'
+
+
+def test_explicit_name_with_dashes_replaces_the_forwarded_one(project):
+    """The forwarded `data-id` is not left in `attrs` next to the explicit one."""
+    project.write({
+        "card.jx": DASHED_CARD,
+        "plain.jx": "<b {{ attrs.render() }}></b>",
+        "wrap.jx": '{# import "card.jx" as Card #}{# import "plain.jx" as Plain #}'
+        '<Card attrs={{ attrs }} data-id="explicit" /><Plain attrs={{ attrs }} data-id="explicit" />',
+        "page.jx": '{# import "wrap.jx" as Wrap #}<Wrap data-id="7" />',
+    })
+    assert project.render("page.jx") == '<b >explicit</b><b data-id="explicit"></b>'
+
+
+def test_catalog_render_attrs_name_with_dashes_is_the_argument(project):
+    project.write({"card.jx": DASHED_CARD})
+    assert project.compile().returncode == 0
+    catalog = Catalog(project.mini, compiler=False, autoescape=project.autoescape)
+    assert catalog.render("card.jx", attrs={"data-id": "7", "aria-label": "x"}) == '<b aria-label="x">7</b>'
+
+
 def test_attrs_given_to_catalog_render(project):
     project.write({"card.jx": "{# def title #}<b {{ attrs.render() }}>{{ title }}</b>"})
     assert project.compile().returncode == 0

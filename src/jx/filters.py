@@ -13,6 +13,7 @@ from collections import abc
 from itertools import groupby as _groupby
 from urllib.parse import quote
 
+from .attrs import Attrs
 from .runtime import UNDEFINED, Markup, escape, getattr_, soft_str
 
 
@@ -77,13 +78,24 @@ def _prepare_attribute_parts(attr):
     return [attr]
 
 
+def _attrs_get(attrs: Attrs, name: t.Any, default: t.Any) -> t.Any:
+    """The HTML attribute `name` of an `Attrs`, or the default if it doesn't
+    have it. Not `getattr_`, that finds the methods of `Attrs` and gets
+    `None` for an attribute that is not there."""
+    return attrs.get(name) if name in attrs else default
+
+
 def _make_attrgetter(attribute, postprocess=None, default=None):
-    """Same as jinja2.filters.make_attrgetter, using getattr_ for lookups."""
+    """Same as jinja2.filters.make_attrgetter, using getattr_ for lookups.
+    Of an `Attrs` it gets the HTML attribute, with the whole name."""
     parts = _prepare_attribute_parts(attribute)
 
     def attrgetter(item):
-        for part in parts:
-            item = getattr_(item, part, default)
+        if isinstance(item, Attrs):
+            item = _attrs_get(item, attribute, default)
+        else:
+            for part in parts:
+                item = getattr_(item, part, default)
         if postprocess is not None:
             item = postprocess(item)
         return item
@@ -160,6 +172,14 @@ def do_attr(value: t.Any, name: t.Any, default: t.Any = None) -> t.Any:
     Total: {{ order.lines | attr("price") | sum }}
     ```
 
+    It also reads the `attrs` of a component. The name is the one of the
+    HTML attribute, whole (dots don't go deeper), with dashes or underscores:
+
+    ```html+jinja
+    {{ attrs | attr("data-id", default="-") }}
+    {{ attrs | attr("class", default="no classes") }}
+    ```
+
     Arguments:
         value:
             An object, a dict, or a list of them. A string or a dict is
@@ -174,7 +194,7 @@ def do_attr(value: t.Any, name: t.Any, default: t.Any = None) -> t.Any:
         The value, or a list of values if `value` is a list.
     """
     get = _make_attrgetter(name, default=default)
-    if isinstance(value, (str, bytes, abc.Mapping)) or not isinstance(
+    if isinstance(value, (str, bytes, abc.Mapping, Attrs)) or not isinstance(
         value, abc.Iterable
     ):
         return get(value)
@@ -299,11 +319,14 @@ def do_dictsort(
 
     {# sort the dict by value, case insensitive #}
     {% for key, value in mydict|dictsort(false, 'value') %}
+
+    {# the `attrs` of a component, with the names of the HTML attributes #}
+    {% for name, value in attrs|dictsort %}
     ```
 
     Arguments:
         value:
-            The dictionary to sort.
+            The dictionary to sort, or the `attrs` of a component.
         case_sensitive:
             Whether the sorting should be case-sensitive. Defaults to False.
         by:
@@ -314,6 +337,8 @@ def do_dictsort(
     Returns:
         A list of tuples representing the sorted dictionary items.
     """
+    if isinstance(value, Attrs):
+        value = value.as_dict
     if by == "key":
         pos = 0
     elif by == "value":
@@ -1083,6 +1108,12 @@ def do_title(s: str) -> str:
     )
 
 
+def _json_default(obj: t.Any) -> t.Any:
+    if isinstance(obj, Attrs):
+        return obj.as_dict
+    raise TypeError(f"Object of type {type(obj).__name__} is not JSON serializable")
+
+
 def do_tojson(value, indent=None) -> str:
     """
     Convert a value to a JSON string, encoding potentially
@@ -1090,14 +1121,15 @@ def do_tojson(value, indent=None) -> str:
 
     Arguments:
         value:
-            The value to convert to JSON.
+            The value to convert to JSON. The `attrs` of a component
+            are converted as a dict, with the names of the HTML attributes.
         indent:
             The indentation level for pretty-printing the JSON.
             Defaults to `None`.
 
     """
     return Markup(
-        _json.dumps(value, indent=indent, sort_keys=True)
+        _json.dumps(value, indent=indent, sort_keys=True, default=_json_default)
         .replace("<", "\\u003c")
         .replace(">", "\\u003e")
         .replace("&", "\\u0026")
@@ -1258,9 +1290,12 @@ def do_urlencode(value: str | abc.Iterable) -> str:
 
     Arguments:
         value:
-            The string or iterable to encode.
+            The string or iterable to encode. A dict, or the `attrs` of a
+            component, is encoded as a query string.
 
     """
+    if isinstance(value, Attrs):
+        value = value.as_dict
     if isinstance(value, str) or not isinstance(value, abc.Iterable):
         return _url_quote(value)
     if isinstance(value, dict):
