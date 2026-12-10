@@ -1,7 +1,20 @@
 <footer class="footer">
 	<div>
+		Brought to you by the maker of:
+		<p class="logos">
+			<a href="https://jinjax.scaletti.dev/" target="_blank">
+				{{ _insert_asset("images/logo-jinjax.svg") }}
+			</a>
+			<span aria-hidden="true">·</span>
+			<a href="https://properproject.org/" target="_blank">
+				{{ _insert_asset("images/logo-proper.svg") }}
+			</a>
+		</p>
 		<p class="license">Released under the MIT License.</p>
-		<p class="madeby">© {{ _now.year }} <a href="https://jpscaletti.com" target="_blank" rel="noopener">Juan-Pablo Scaletti</a></p>
-		<p class="madewith">Documentation made with <a href="https://writeadoc.scaletti.dev/" target="_blank" rel="noopener">WriteADoc</a></p>
+		<p class="copy">© {{ _now.year }} <a href="https://jpscaletti.com/" target="_blank">Juan-Pablo Scaletti</a> - Lima, Perú 🇵🇪</p>
+		<p class="madewith">
+			Documentation made with <a href="https://writeadoc.scaletti.dev/" target="_blank">WriteADoc</a><br>
+			and released under <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">Creative Commons Attribution-ShareAlike</a>.
+		</p>
 	</div>
 </footer>
