@@ -49,6 +49,8 @@ Layouts are components that wrap entire pages, providing consistent structure li
 </Layout>
 ```
 
+----
+
 ## Layout with Slots
 
 Use named slots for customizable sections:
@@ -109,6 +111,8 @@ Use named slots for customizable sections:
   {% endfill %}
 </Layout>
 ```
+
+----
 
 ## Nested Layouts
 
@@ -178,6 +182,8 @@ Create specialized layouts that extend a base:
 </Auth>
 ```
 
+----
+
 ## Layout with Navigation Highlighting
 
 Pass the current page to highlight active nav items:
@@ -212,6 +218,8 @@ Pass the current page to highlight active nav items:
   <h1>About Us</h1>
 </Layout>
 ```
+
+----
 
 ## Conditional Layout Sections
 

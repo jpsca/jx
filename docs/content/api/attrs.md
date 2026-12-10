@@ -2,5 +2,4 @@
 title: jx.Attrs class
 ---
 
-::: api jx.attrs.Attrs
-:::
+<Autodoc src="jx.attrs.Attrs" />

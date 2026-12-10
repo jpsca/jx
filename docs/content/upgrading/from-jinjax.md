@@ -336,7 +336,7 @@ Now if you reorganize the user components, only this file's imports need updatin
 
 ### Migrating Components
 
-:::tip | Use the migration tool
+<Tip title="Use the migration tool">
 The command `jx migrate` scans your folders of components, shows what changes are needed, and makes them for you.
 
 ```sh
@@ -354,7 +354,7 @@ It asks where your components and your static files are, and then:
 Before changing anything, it copies your files to a `jx-backups` folder. Use `--no-backup` to skip it.
 
 You are still going to do the migration of the Python code manually. [See the instructions below](#migrating-python-code).
-:::
+</Tip>
 
 If you prefer doing the component migration by hand, follow these steps.
 

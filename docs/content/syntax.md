@@ -74,9 +74,9 @@ To use a name that may not exist, give it a default value or ask first:
 {% endif %}
 ```
 
-:::note
+<Note>
 The functions of Python, like `len()` or `str()`, are not available as names. Use a filter (`items | len`, `value | str`) or add the function to the globals of the catalog. The exceptions are `range()` and `pow()`, that you can always use.
-:::
+</Note>
 
 ### Filters
 

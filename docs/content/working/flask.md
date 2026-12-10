@@ -61,9 +61,9 @@ Now your components can use them:
 </nav>
 ```
 
-:::note
+<Note>
 You only do this once. `request`, `session` and `g` always point to the request that is being handled, so there is no need to pass them again on each render.
-:::
+</Note>
 
 A Flask extension that adds a function to Flask's templates, adds it to `app.jinja_env.globals`. To use it in your components, pass it to the catalog too:
 

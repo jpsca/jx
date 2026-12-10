@@ -119,9 +119,9 @@ def product_detail(product_id: int, templates: Templates = Depends()):
     return templates.render("pages/product.jx", product=product)
 ```
 
-:::note
+<Note>
 A component can only use the globals it is given. If a component of your layout uses `user`, every render has to pass it: using a name that was not passed is an error, not an empty value. Doing it in one place, like this class, makes sure they are always there.
-:::
+</Note>
 
 ## URL Generation
 
@@ -433,9 +433,9 @@ def server_error(request: Request, exc: Exception):
     return HTMLResponse(html, status_code=500)
 ```
 
-:::warning
+<Warning>
 These handlers call `catalog.render()` without the globals the `Templates` class adds. If the error pages use your layout, pass them the same globals, or write them as components that need nothing.
-:::
+</Warning>
 
 ## Complete Example
 

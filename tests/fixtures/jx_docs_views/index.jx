@@ -20,7 +20,7 @@
   <div class="page page--docs">
     <div class="page__wrapper">
       <div class="page__content">
-      {{ page.content }}
+      {{ content }}
       </div>
     </div>
   </div>

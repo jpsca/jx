@@ -64,9 +64,9 @@ catalog.compile()
 
 `compile()` compiles every component of the catalog. If any of them has an error, it tells you all of them at once, so a mistake stops the deploy instead of a page.
 
-:::tip
+<Tip>
 If you forget the deploy step, your site still works: a component that isn't compiled yet is compiled the first time it is rendered. Compiling ahead only moves that work, and its errors, to the deploy.
-:::
+</Tip>
 
 If you want to be sure that nothing is ever compiled in production, create the catalog with `compiler=False`. Then rendering a component that wasn't compiled is an error:
 

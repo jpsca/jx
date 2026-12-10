@@ -1,14 +1,15 @@
 ---
 title: Home
+imports:
+  Div: "div.jx"
 ---
 
-::::::: div home__section home__code
-::::: div
+<Div class="home__section home__code">
+<Div>
 **Before**: strongly coupled, verbose, chaotic&nbsp;😵.
 {.caption}
 
-::: tab | view.html
-
+<Tab title="view.html">
 ```html+jinja
 {% extends "layout.html" %}
 {% block title %}My title{% endblock %}
@@ -34,16 +35,14 @@ title: Home
   {% endwith %}
 {% endblock %}
 ```
+</Tab>
+</Div>
 
-:::
-:::::
-
-::::: div
+<Div>
 **After**: decoupled, reusable, clean&nbsp;✨.
 {.caption}
 
-::: tab | view.jx
-
+<Tab title="view.jx">
 ```html+jinja
 {#import "layout.jx" #}
 {#import "product.jx" #}
@@ -57,11 +56,9 @@ title: Home
   <Pagination items={{ products }} />
 </Layout>
 ```
+</Tab>
 
-:::
-
-::: tab | product.jx
-
+<Tab title="product.jx">
 ```html+jinja
 {#import "card.jx" #}
 {#def product #}
@@ -74,11 +71,9 @@ title: Home
   {{ product.description }}
 </Card>
 ```
+</Tab>
 
-:::
-
-::: tab | card.jx
-
+<Tab title="card.jx">
 ```html+jinja
 {#def title, img_url #}
 
@@ -92,17 +87,17 @@ title: Home
   </div>
 </div>
 ```
+</Tab>
+</Div>
 
-:::
-:::::
-:::::::
+</Div>
 
-::::: div home__section home__actions
+<Div class="home__section home__actions">
 [Get started »](/docs/){ .btn .btn--primary }
-:::::
+</Div>
 
-:::::: div bg
-::::: div home__section home__spaghetti
+<Div class="bg">
+<Div class="home__section home__spaghetti">
 ## Say no to spaghetti templates
 
 ![Spaghetti code](/assets/images/spaghetti_code.png){ .left width="300" }
@@ -114,10 +109,10 @@ Yet, template code often breaks even **the most basic standards**: long methods,
 With components, **everything is clear**: you know where each piece lives, what states it can be in, and exactly what data it needs.
 
 Try replacing all your templates with components, or just start with one page.
-:::::
-::::::
+</Div>
+</Div>
 
-::::: div home__section home__better
+<Div class="home__section home__better">
 ## Why are components better?
 
 Compared to Jinja's `{% include %}` or macros:
@@ -145,6 +140,4 @@ With relative imports, you can move entire folders of related components without
 ### ✅ Encapsulated Assets
 
 Each component can declare its own CSS and JS files, which are automatically collected and rendered.
-:::::
-
-----
+</Div>

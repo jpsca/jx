@@ -37,9 +37,9 @@ Jx 1.0 needs:
 | `bytecode_cache` | Not needed: the components are compiled to Python files |
 | `asset_resolver` | Asset URLs are rendered as you write them |
 
-:::warning
+<Warning>
 Passing one of these options is **not an error**. Any argument the catalog doesn't know becomes a global, so `Catalog("components/", jinja_env=env)` runs and does nothing with it. Remove them by hand.
-:::
+</Warning>
 
 ### Methods That Are Gone or Renamed
 

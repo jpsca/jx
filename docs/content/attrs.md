@@ -92,9 +92,9 @@ You can give `attrs.render()` more attributes to render:
 
 These are added to the ones the component received. If the component received an attribute with the same name, the value you give here replaces it. The exception is `class`, which is merged, as explained next.
 
-:::tip
+<Tip>
 For a value that whoever uses the component can change, like the `type` of a button, use [`attrs.setdefault()`](#attrssetdefaultkwargs) instead.
-:::
+</Tip>
 
 ### Class Merging
 
@@ -257,6 +257,51 @@ Returns all attributes as a dictionary:
 {% endfor %}
 ```
 
+The names are the ones of the HTML attributes (`data-id`, `class`).
+
+`attrs` itself is not a list: `{% for name in attrs %}` is an error. Loop over `attrs.as_dict`, or over `attrs | dictsort` to get them sorted.
+
+### `len` and `in`
+
+`attrs | len` is the number of attributes, and `in` tells if it has one. The name can have dashes or underscores:
+
+```html+jinja
+{% if "data-id" in attrs %}...{% endif %}
+{% if attrs %}it has at least one attribute{% endif %}
+```
+
+### With filters
+
+These filters take `attrs` as they take a dict, with the names of the HTML attributes:
+
+```html+jinja
+{{ attrs | attr("data-id", default="-") }}
+{% for name, value in attrs | dictsort %}...{% endfor %}
+{{ attrs | tojson }}
+{{ attrs | urlencode }}
+```
+
+Unlike `attrs.get()`, `attr` returns the default also when there are no classes: `attrs | attr("class", default="none")`.
+
+### As the arguments of a function
+
+`**attrs` gives the attributes to a Python function as keyword arguments, and `dict(attrs)` makes a dict of them. The names have underscores instead of dashes, and the classes are in `classes`, since `class` and `data-id` can't be the names of arguments:
+
+```python
+def icon(name, size="md", classes="", **rest):
+    ...
+```
+
+```html+jinja
+{{ icon(**attrs) }}
+```
+
+```python
+attrs = Attrs({"data-id": 3, "class": "a b", "hidden": True})
+dict(attrs)    # {"data_id": 3, "classes": "a b", "hidden": True}
+attrs.as_dict  # {"class": "a b", "data-id": 3, "hidden": True}
+```
+
 ## Common Patterns
 
 ### Button Component
@@ -377,6 +422,8 @@ Now all extra attributes are forwarded:
 {# ✅ CORRECT #}
 <Button attrs={{ attrs }} />
 ```
+
+The child takes, from the forwarded attributes, the ones it declares as arguments, the same as if they were written in its tag: a forwarded `data-id` is its argument `data_id`. The rest are its `attrs`. An attribute written in the tag wins over a forwarded one with the same name.
 
 ## Underscore to Dash Conversion
 

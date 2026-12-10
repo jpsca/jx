@@ -79,9 +79,9 @@ html = catalog.render_string(
 
 It is useful for tests and small snippets. The string can import components of the catalog by their path, but not with a relative path (`./card.jx`), because it has no folder.
 
-:::note
+<Note>
 Each different string is compiled the first time it is rendered, which takes a few milliseconds. Don't use it for text that is different on every call.
-:::
+</Note>
 
 ## Globals
 
@@ -109,9 +109,9 @@ catalog.globals["current_year"] = 2026
 
 For values that change with each request, like the current user, use the `globals` argument of [`render()`](#rendering).
 
-:::warning
+<Warning>
 Using a name that is not an argument or a global is an error. It is not an empty value, as in Jinja.
-:::
+</Warning>
 
 Jx adds one global of its own: [dom_id](/docs/api/globals#dom_id)
 
@@ -219,13 +219,15 @@ catalog = Catalog(
 
 A result is remembered for each different set of arguments, when they are text, whole numbers or `None`. A call with anything else is made every time.
 
-:::note
+<Note>
 With `auto_reload` on, nothing is remembered, so this only makes a difference in production.
-:::
+</Note>
 
-:::warning
+<Warning>
 Only list functions whose result doesn't depend on the request or the user. A function that reads the current user must not be in `pure`.
-:::
+</Warning>
+
+----
 
 ## Seeing what is rendered
 

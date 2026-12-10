@@ -307,9 +307,7 @@ h3 {
 }
 ```
 
-:::note CSS nesting
-:open: false
-
+<Note title="CSS nesting" closed>
 Modern browsers support [CSS nesting](https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_nesting):
 
 ```css
@@ -321,7 +319,7 @@ Modern browsers support [CSS nesting](https://developer.mozilla.org/en-US/docs/W
   }
 }
 ```
-:::
+</Note>
 
 A good idea is to also use [layers](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@layer). Styles declared inside a `@layer` have lower specifity than those declared outside, so you can overwrite the default styles by adding your classes. e.g.:
 

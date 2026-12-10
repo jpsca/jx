@@ -8,21 +8,17 @@ Jx runs on **Linux**, **macOS** and **Windows**, with **Python 3.14** or newer.
 
 ## Install Jx
 
-::: tab | Using "**uv**"
-
+<Tab title="Using **uv**">
 ```bash
 uv add jx
 ```
+</Tab>
 
-:::
-
-::: tab | Using "**pip**"
-
+<Tab title="Using **pip**">
 ```bash
 pip install jx
 ```
-
-:::
+</Tab>
 
 ## Create a catalog
 
@@ -91,6 +87,6 @@ def dashboard_view():
 </div>
 ```
 
-:::note | Where did those `.py` files come from?
+<Note title="Where did those `.py` files come from?">
 After the first render, you will find a `card.py` and a `dashboard.py` next to your components. Jx turns each component into Python code to render it fast. You never edit those files. [Compiling components](/docs/compiling/) explains what to do with them.
-:::
+</Note>

@@ -57,7 +57,8 @@ pages = [
             "upgrading/from-jx0.md",
             "upgrading/from-jinjax.md",
         ]
-    }
+    },
+    "changelog.md",
 ]
 
 # docs_es = Docs(

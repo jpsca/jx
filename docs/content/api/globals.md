@@ -79,9 +79,9 @@ renders to something like
 <input id="input_email_3f2a9c1b04d7" name="email" />
 ```
 
-:::note
+<Note>
 A random id changes every time the component is rendered. Don't use it for an element that other code has to find later.
-:::
+</Note>
 
 You can also use it in Python: `from jx import dom_id`.
 

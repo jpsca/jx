@@ -25,15 +25,11 @@ You can also use the alias `e` instead.
 
 ### indent
 
-::: api jx.filters.do_indent
-:show_name: false
-:::
+<Autodoc src="jx.filters.do_indent" hide_name />
 
 ### replace
 
-::: api jx.filters.do_replace
-:show_name: false
-:::
+<Autodoc src="jx.filters.do_replace" hide_name />
 
 ### safe
 
@@ -56,9 +52,7 @@ Convert a string to title case.
 
 ### tojson
 
-::: api jx.filters.do_tojson
-:show_name: false
-:::
+<Autodoc src="jx.filters.do_tojson" hide_name />
 
 ### trim
 
@@ -66,9 +60,7 @@ Trim leading and trailing characters from a string.
 
 ### truncate
 
-::: api jx.filters.do_truncate
-:show_name: false
-:::
+<Autodoc src="jx.filters.do_truncate" hide_name />
 
 ### lower
 
@@ -88,9 +80,7 @@ Count the number of words in a string.
 
 ### wordwrap
 
-::: api jx.filters.do_wordwrap
-:show_name: false
-:::
+<Autodoc src="jx.filters.do_wordwrap" hide_name />
 
 ---
 
@@ -102,45 +92,31 @@ Return the absolute value of the argument.
 
 ### float
 
-::: api jx.filters.do_float
-:show_name: false
-:::
+<Autodoc src="jx.filters.do_float" hide_name />
 
 ### int
 
-::: api jx.filters.do_int
-:show_name: false
-:::
+<Autodoc src="jx.filters.do_int" hide_name />
 
 ### max
 
-::: api jx.filters.do_max
-:show_name: false
-:::
+<Autodoc src="jx.filters.do_max" hide_name />
 
 ### min
 
-::: api jx.filters.do_min
-:show_name: false
-:::
+<Autodoc src="jx.filters.do_min" hide_name />
 
 ### round
 
-::: api jx.filters.do_round
-:show_name: false
-:::
+<Autodoc src="jx.filters.do_round" hide_name />
 
 ### range
 
-::: api jx.filters.do_range
-:show_name: false
-:::
+<Autodoc src="jx.filters.do_range" hide_name />
 
 ### sum
 
-::: api jx.filters.do_sum
-:show_name: false
-:::
+<Autodoc src="jx.filters.do_sum" hide_name />
 
 ---
 
@@ -148,27 +124,19 @@ Return the absolute value of the argument.
 
 ### attr
 
-::: api jx.filters.do_attr
-:show_name: false
-:::
+<Autodoc src="jx.filters.do_attr" hide_name />
 
 ### batch
 
-::: api jx.filters.do_batch
-:show_name: false
-:::
+<Autodoc src="jx.filters.do_batch" hide_name />
 
 ### default
 
-::: api jx.filters.do_default
-:show_name: false
-:::
+<Autodoc src="jx.filters.do_default" hide_name />
 
 ### dictsort
 
-::: api jx.filters.do_dictsort
-:show_name: false
-:::
+<Autodoc src="jx.filters.do_dictsort" hide_name />
 
 ### enumerate
 
@@ -185,21 +153,15 @@ Return the first item of the given iterable, or `None` if it is empty.
 
 ### groupby
 
-::: api jx.filters.do_groupby
-:show_name: false
-:::
+<Autodoc src="jx.filters.do_groupby" hide_name />
 
 ### join
 
-::: api jx.filters.do_join
-:show_name: false
-:::
+<Autodoc src="jx.filters.do_join" hide_name />
 
 ### last
 
-::: api jx.filters.do_last
-:show_name: false
-:::
+<Autodoc src="jx.filters.do_last" hide_name />
 
 ### len
 
@@ -207,9 +169,7 @@ Return the length of the given value.
 
 ### list
 
-::: api jx.filters.do_list
-:show_name: false
-:::
+<Autodoc src="jx.filters.do_list" hide_name />
 
 ### map
 
@@ -243,24 +203,16 @@ Reverse an iterable.
 
 ### slice
 
-::: api jx.filters.do_slice
-:show_name: false
-:::
+<Autodoc src="jx.filters.do_slice" hide_name />
 
 ### sort
 
-::: api jx.filters.do_sort
-:show_name: false
-:::
+<Autodoc src="jx.filters.do_sort" hide_name />
 
 ### unique
 
-::: api jx.filters.do_unique
-:show_name: false
-:::
+<Autodoc src="jx.filters.do_unique" hide_name />
 
 ### zip
 
-::: api jx.filters.do_zip
-:show_name: false
-:::
+<Autodoc src="jx.filters.do_zip" hide_name />

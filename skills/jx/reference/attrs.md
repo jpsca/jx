@@ -127,6 +127,18 @@ Returns every attribute as a dict — for iteration, debugging, or forwarding to
 {% endfor %}
 ```
 
+### As a dict
+
+| Use | Result |
+|---|---|
+| `attrs \| len`, `{% if attrs %}` | Number of attributes; an `attrs` without attributes is false. |
+| `"data-id" in attrs` | Whether it has the attribute (dashes or underscores). |
+| `attrs \| attr("data-id", default="-")` | The attribute, or the default if it is missing (also for `class` without classes). |
+| `attrs \| dictsort`, `attrs \| tojson`, `attrs \| urlencode` | As with `attrs.as_dict`: HTML names (`data-id`, `class`). |
+| `func(**attrs)`, `dict(attrs)` | Python names: `data_id`, and `classes` for the classes. |
+
+`attrs` is not iterable: `{% for x in attrs %}` and `attrs | list` raise `TypeError`. Loop over `attrs.as_dict` or `attrs | dictsort`.
+
 ## Forwarding to a child component
 
 `{{ attrs.render() }}` inside a component tag is a compile error. Pass `attrs` as an explicit argument instead:
@@ -148,7 +160,7 @@ Returns every attribute as a dict — for iteration, debugging, or forwarding to
 <Button attrs={{ attrs }} />
 ```
 
-The child component receives the parent's `attrs` and can call `attrs.render()` on a real HTML element inside it.
+The child component receives the parent's `attrs` and can call `attrs.render()` on a real HTML element inside it. From the forwarded attributes it takes the ones it declares as arguments (a forwarded `data-id` is its argument `data_id`); an attribute written in the tag wins over a forwarded one.
 
 ## Common patterns
 

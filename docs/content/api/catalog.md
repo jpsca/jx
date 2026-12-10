@@ -2,5 +2,4 @@
 title: Catalog class
 ---
 
-::: api jx.Catalog
-:::
+<Autodoc src="jx.Catalog" />

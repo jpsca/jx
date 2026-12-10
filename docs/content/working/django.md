@@ -78,9 +78,9 @@ catalog = Catalog(
 )
 ```
 
-:::note
+<Note>
 `url` is Django's `reverse`, so the arguments of a URL are passed as `args` or `kwargs`: `{{ url('product', args=[product.pk]) }}`.
-:::
+</Note>
 
 ### Request-Specific Context
 
@@ -446,9 +446,9 @@ def handler500(request):
     return HttpResponse(catalog.render("errors/500.jx"), status=500)
 ```
 
-:::warning
+<Warning>
 The 500 page is rendered after something failed, maybe the database. Don't use in it a layout that needs `user` or `messages`: write it as a component that needs nothing.
-:::
+</Warning>
 
 ```python {title="urls.py"}
 handler404 = "myproject.views.handler404"

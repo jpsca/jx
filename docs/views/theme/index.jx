@@ -1,5 +1,6 @@
-{# import "./layout.jx" as Layout #}
-{# import "./footer.jx" as Footer #}
+{# import "./layout.jx" #}
+{# import "./footer.jx" #}
+{# import "./sponsors.jx" #}
 
 <Layout>
   <svg id="index-bg">
@@ -20,9 +21,10 @@
   <div class="page page--docs">
     <div class="page__wrapper">
       <div class="page__content">
-      {{ page.content }}
+      {{ content }}
       </div>
     </div>
   </div>
+  <Sponsors />
   <Footer />
 </Layout>

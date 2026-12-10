@@ -27,14 +27,14 @@ Components are perfect for SVG icons - encapsulate the SVG code once, reuse it e
 ```
 
 ```html+jinja title="usage"
-{#import "icons/icon-check.jx" as IconCheck #}
+{#import "icons/icon-check.jx" #}
 
 <IconCheck />
 <IconCheck size="32" />
 <IconCheck class="text-green" />
 ```
 
-::: tab | Preview
+<Tab title="Preview">
 <p class="preview">
 <svg
   xmlns="http://www.w3.org/2000/svg"
@@ -79,7 +79,9 @@ Components are perfect for SVG icons - encapsulate the SVG code once, reuse it e
   <polyline points="20 6 9 17 4 12"></polyline>
 </svg>
 </p>
-:::
+</Tab>
+
+----
 
 ## Generic Icon Wrapper
 
@@ -105,7 +107,7 @@ Create a base component that other icons extend:
 ```
 
 ```html+jinja title="components/icons/icon-x.jx"
-{#import "./icon.jx" as Icon #}
+{#import "./icon.jx" #}
 {#def size=24 #}
 
 {% do attrs.set(size=size) %}
@@ -117,7 +119,7 @@ Create a base component that other icons extend:
 ```
 
 ```html+jinja title="components/icons/icon-menu.jx"
-{#import "./icon.jx" as Icon #}
+{#import "./icon.jx" #}
 {#def size=24 #}
 
 {% do attrs.set(size=size) %}
@@ -129,7 +131,7 @@ Create a base component that other icons extend:
 </Icon>
 ```
 
-::: tab | Preview
+<Tab title="Preview">
 <p class="preview">
 <svg
   xmlns="http://www.w3.org/2000/svg"
@@ -163,7 +165,9 @@ Create a base component that other icons extend:
   <line x1="3" y1="18" x2="21" y2="18"></line>
 </svg>
 </p>
-:::
+</Tab>
+
+----
 
 ## Dynamic Icon Component
 
@@ -197,14 +201,14 @@ Load icons by name:
 ```
 
 ```html+jinja title="usage"
-{#import "icon.jx" as Icon #}
+{#import "icon.jx" #}
 
 <Icon name="x" size="16" />
 <Icon name="menu" class="text-gray-600" />
 <Icon name="search" />
 ```
 
-::: tab | Preview
+<Tab title="Preview">
 <p class="preview">
 <svg
   xmlns="http://www.w3.org/2000/svg"
@@ -253,7 +257,9 @@ Load icons by name:
 <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
 </svg>
 </p>
-:::
+</Tab>
+
+----
 
 ## Icon Button
 
@@ -272,15 +278,15 @@ Combine icons with buttons:
 ```
 
 ```html+jinja title="usage"
-{#import "icon-button.jx" as IconButton #}
-{#import "icons/icon-x.jx" as IconX #}
+{#import "icon-button.jx" #}
+{#import "icons/icon-x.jx" #}
 
 <IconButton label="Close" @click="close()">
   <IconX size={{ 20 }} />
 </IconButton>
 ```
 
-::: tab | Preview
+<Tab title="Preview">
 <p class="preview">
 <button class="btn btn--icon" type="button" aria-label="Close">
 <svg
@@ -300,7 +306,9 @@ Combine icons with buttons:
 </svg>
 </button>
 </p>
-:::
+</Tab>
+
+----
 
 ## Button with Icon and Text
 
@@ -321,8 +329,8 @@ Combine icons with buttons:
 ```
 
 ```html+jinja title="usage"
-{#import "button.jx" as Button #}
-{#import "icons/icon-check.jx" as IconCheck #}
+{#import "button.jx" #}
+{#import "icons/icon-check.jx" #}
 
 <Button text="Save">
   {% fill icon %}
@@ -331,8 +339,7 @@ Combine icons with buttons:
 </Button>
 ```
 
-
-::: tab | Preview
+<Tab title="Preview">
 <p class="preview">
 <button class="btn" type="button">
 <svg
@@ -352,7 +359,9 @@ Combine icons with buttons:
 <span>Save</span>
 </button>
 </p>
-:::
+</Tab>
+
+----
 
 ## Filled vs Stroke Icons
 
@@ -379,7 +388,7 @@ Combine icons with buttons:
 <IconHeart filled class="text-red-500" />
 ```
 
-::: tab | Preview
+<Tab title="Preview">
 <p class="preview">
 <svg
   xmlns="http://www.w3.org/2000/svg"
@@ -418,7 +427,9 @@ Combine icons with buttons:
   <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
 </svg>
 </p>
-:::
+</Tab>
+
+----
 
 ## Spinner Icon
 
@@ -452,7 +463,7 @@ Combine icons with buttons:
 }
 ```
 
-::: tab | Preview
+<Tab title="Preview">
 <p class="preview">
 <svg
   xmlns="http://www.w3.org/2000/svg"
@@ -468,7 +479,9 @@ Combine icons with buttons:
   <path d="M12 2a10 10 0 0 1 10 10" stroke-linecap="round"></path>
 </svg>
 </p>
-:::
+</Tab>
+
+----
 
 ## Icon with Badge
 
@@ -504,15 +517,15 @@ Combine icons with buttons:
 ```
 
 ```html+jinja title="usage"
-{#import "icon-badge.jx" as IconBadge #}
-{#import "icons/icon-bell.jx" as IconBell #}
+{#import "icon-badge.jx" #}
+{#import "icons/icon-bell.jx" #}
 
 <IconBadge count={{ notifications_count }}>
   <IconBell />
 </IconBadge>
 ```
 
-::: tab | Preview
+<Tab title="Preview">
 <p class="preview">
 <span class="icon-badge-wrapper">
 <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" width="24" height="24">
@@ -521,7 +534,7 @@ Combine icons with buttons:
 <span class="icon-badge">42</span>
 </span>
 </p>
-:::
+</Tab>
 
 ## Tips
 

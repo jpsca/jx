@@ -620,6 +620,16 @@ class Catalog:
             self._cache[relpath] = co
             return co
 
+    def get_source(self, relpath: str) -> str:
+        """Return the source code of the component at the given relative path."""
+        found = self._find(self._normalize(relpath))
+        if found is None:
+            raise ComponentNotFoundError(relpath)
+        jx, _ = found
+        if not jx.is_file():
+            raise ComponentNotFoundError(relpath)
+        return jx.read_text()
+
     # Private
 
     @staticmethod
