@@ -87,6 +87,14 @@ docs = Docs(
         "lang": "en",
         "version": "1.x",
         "source_code": "https://github.com/jpsca/jx/",
+        "sponsors": {
+            "gold": [
+                {
+                    "name": "Mercedes-Benz Group",
+                    "handler": "mercedes-benz",
+                }
+            ]
+        },
     },
 )
 docs.catalog.add_folder(Path(__file__).parent / "demos")

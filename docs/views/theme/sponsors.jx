@@ -1,0 +1,76 @@
+{#css css/sponsors.css #}
+
+<section class="sponsors">
+  <div class="page__content">
+    <h2>Sponsored by</h2>
+    <p>
+      {{ site.name }} is open source, licensed under MIT, and completely free to&nbsp;use.
+    </p>
+    <p>
+      If you’d like to support my work, consider becoming a
+      <a href="https://github.com/sponsors/jpsca" target="_blank" rel="noopener">GitHub Sponsor</a>.
+    </p>
+
+    {%- if "platinum" in site.sponsors %}
+    <div class="sponsors-section">
+      <h3>Platinum Sponsors 💎</h3>
+      <ul class="sponsors-list sponsors-list--platinum">
+        {% for sponsor in site.sponsors["platinum"] %}
+          <li>
+            <a href="https://github.com/{{ sponsor.handler }}" target="_blank" rel="noopener" title="{{ sponsor.name }}">
+              <img src="/assets/sponsors/{{ sponsor.handler }}.png" alt="{{ sponsor.name }}" width="60" height="60" />
+              <h4>{{ sponsor.name }}</h4>
+            </a>
+          </li>
+        {% endfor %}
+      </ul>
+    </div>
+    {% endif -%}
+
+    {%- if "gold" in site.sponsors %}
+    <div class="sponsors-section">
+      <h3>Gold Sponsors 🥇</h3>
+      <ul class="sponsors-list sponsors-list--gold">
+        {% for sponsor in site.sponsors["gold"] %}
+          <li>
+            <a href="https://github.com/{{ sponsor.handler }}" target="_blank" rel="noopener" title="{{ sponsor.name }}">
+              <img src="/assets/sponsors/{{ sponsor.handler }}.png" alt="{{ sponsor.name }}" width="60" height="60" />
+              <h4>{{ sponsor.name }}</h4>
+            </a>
+          </li>
+        {% endfor %}
+      </ul>
+    </div>
+    {% endif -%}
+
+    {%- if "sponsors" in site.sponsors %}
+    <div class="sponsors-section">
+      <h3>Sponsors</h3>
+      <ul class="sponsors-list sponsors-list--sponsors">
+        {% for sponsor in site.sponsors["sponsors"] %}
+          <li>
+            <a href="https://github.com/{{ sponsor.handler }}" target="_blank" rel="noopener" title="{{ sponsor.name }}">
+              <img src="/assets/sponsors/{{ sponsor.handler }}.png" alt="{{ sponsor.name }}" width="60" height="60" />
+            </a>
+          </li>
+        {% endfor %}
+      </ul>
+    </div>
+    {% endif -%}
+
+    {%- if "backers" in site.sponsors %}
+    <div class="sponsors-section">
+      <h3>Backers</h3>
+      <ul class="sponsors-list sponsors-list--backers">
+        {% for sponsor in site.sponsors["backers"] %}
+          <li>
+            <a href="https://github.com/{{ sponsor.handler }}" target="_blank" rel="noopener" title="{{ sponsor.name }}">
+              <img src="/assets/sponsors/{{ sponsor.handler }}.png" alt="{{ sponsor.name }}" width="60" height="60" />
+            </a>
+          </li>
+        {% endfor %}
+      </ul>
+    </div>
+    {% endif -%}
+  </div>
+</section>

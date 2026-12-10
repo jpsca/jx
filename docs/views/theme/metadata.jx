@@ -36,3 +36,6 @@
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:image" content="{{ image }}" />
 <meta name="twitter:image:alt" content="{{ site_name }}" />
+
+<script defer data-domain="jx.scaletti.dev" src="https://watcher.scaletti.dev/js/script.hash.outbound-links.js"></script>
+<script>window.plausible = window.plausible || function() { (window.plausible.q = window.plausible.q || []).push(arguments) }</script>

@@ -1,3 +1,22 @@
+:root {
+  --rgb-accent: 95,152,241;
+}
+
+@media (min-width: 36rem) {
+  .header__links {
+    margin-right: auto;
+    justify-content: center;
+  }
+}
+
+@media (min-width: 64rem) {
+  .page__content {
+    margin-left: auto;
+    margin-right: auto;
+  }
+}
+
+
 #index-bg {
   position: fixed;
   top: 0;
@@ -106,7 +125,7 @@
     display: flex;
     flex-direction: column;
     flex-wrap: nowrap;
-    gap: 2em;
+    gap: 1em;
     padding-left: 0;
     padding-right: 0;
 
@@ -116,7 +135,7 @@
     }
 
     @media (min-width: 58rem) {
-      gap: 1em;
+      gap: 0.5rem;
       flex-direction: row;
       justify-content: stretch;
     }
@@ -128,12 +147,9 @@
       font-size: 1.1em;
       text-align: center;
     }
-    .tabbed-set {
+    .tabs-set {
       box-shadow: 0 0 20px 0 rgba(var(--rgb-black), 0.2);
       border-radius: 0.5rem;
-    }
-    .tabbed-block {
-      padding-top: 0;
     }
     pre {
       height: 510px;
