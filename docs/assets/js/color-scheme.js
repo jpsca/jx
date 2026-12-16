@@ -1,22 +1,22 @@
-if ('colorScheme' in localStorage) {
-  document.documentElement.classList.remove('cs-light', 'cs-dark', 'cs-system');
-  document.documentElement.classList.add('cs-' + localStorage.colorScheme);
+if ("colorScheme" in localStorage) {
+  document.documentElement.classList.remove("light", "dark", "system");
+  document.documentElement.classList.add(localStorage.colorScheme);
 }
 function ready() {
-  const currentScheme = document.documentElement.classList.contains('cs-dark')
-    ? 'dark' : (document.documentElement.classList.contains('cs-light') ? 'light' : 'system');
+  const currentScheme = document.documentElement.classList.contains("dark")
+    ? "dark" : (document.documentElement.classList.contains("light") ? "light" : "system");
 
-  document.querySelectorAll('.color-scheme button').forEach(button => {
-    button.addEventListener('click', function (e) {
+  document.querySelectorAll(".color-scheme button").forEach(button => {
+    button.addEventListener("click", function (e) {
       e.preventDefault();
       const next = button.dataset.next;
-      document.documentElement.classList.remove('cs-light', 'cs-dark', 'cs-system');
-      document.documentElement.classList.add('cs-' + next);
+      document.documentElement.classList.remove("light", "dark", "system");
+      document.documentElement.classList.add(next);
       localStorage.colorScheme = next;
     });
   });
 }
 
-document.addEventListener('DOMContentLoaded', () => {
+document.addEventListener("DOMContentLoaded", () => {
   ready();
 });

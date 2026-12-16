@@ -1,5 +1,5 @@
 :root {
-  --rgb-accent: 95,152,241;
+  --color-accent: rgb(95,152,241);
 }
 
 @media (min-width: 36rem) {
@@ -25,7 +25,7 @@
   z-index: -1;
   touch-action: none;
   user-select: none;
-  color: rgba(var(--rgb-black), 0.02);
+  color: color-mix(in srgb, var(--color-black) 2%, transparent);
 }
 
 .page-index .headline {
@@ -142,7 +142,7 @@
   text-align: center;
 }
 .page-index .home__code .tabs-set {
-  box-shadow: 0 0 20px 0 rgba(var(--rgb-black), 0.2);
+  box-shadow: 0 0 20px 0 color-mix(in srgb, var(--color-black) 2%, transparent);
   border-radius: 0.5rem;
 }
 .page-index .home__code pre {
@@ -354,11 +354,6 @@
 }
 .footer .logos a {
   color: var(--color-gray);
-}
-@media (prefers-color-scheme: dark) {
-  html:not(.cs-light) .footer img  {
-    filter: invert(100%);
-  }
 }
 .footer div p {
   padding: 0;

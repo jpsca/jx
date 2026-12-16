@@ -1,5 +1,5 @@
 version = 1
-revision = 3
+revision = 5
 requires-python = ">=3.14, <4"
 
 [[package]]
@@ -218,7 +218,7 @@ dev = [
     { name = "pytest", specifier = ">=9.0.2" },
     { name = "tox-uv" },
 ]
-docs = [{ name = "writeadoc", specifier = ">=0.31" }]
+docs = [{ name = "writeadoc", specifier = ">=0.34" }]
 test = [
     { name = "pytest", specifier = ">=7.2" },
     { name = "pytest-cov" },
@@ -632,7 +632,7 @@ wheels = [
 
 [[package]]
 name = "writeadoc"
-version = "0.32.0"
+version = "0.34.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "docstring-parser" },
@@ -643,7 +643,7 @@ dependencies = [
     { name = "strictyaml" },
     { name = "watchdog" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/33/43/9ac40fc49daf1af633b39b55f52d076da5544831ef99056fccdbb623ade7/writeadoc-0.32.0.tar.gz", hash = "sha256:5c879521534d679f72b05c699097ddd136ae66ec59e170659cab03bdadfc0399", size = 428245, upload-time = "2026-12-09T22:10:41.678Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/8a/66/c5830cf2d2ca068fca3dee0ad2216916a2e17c440e1e0e3fb4b0ed55a8ff/writeadoc-0.34.0.tar.gz", hash = "sha256:87764c2a898f3e21fbb615a01f9227cd85b51abfc10679ae16f015bc92a4ae83", size = 425495, upload-time = "2026-12-14T21:56:00.583Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/f8/e1/6026627e83b04d8614a554fc680e40745c03d6ce28109f2426ad53fa5614/writeadoc-0.32.0-py3-none-any.whl", hash = "sha256:506e5628c8ce7f6389a88e322f6e776467fba52a877458fc17318d8111fe7dc7", size = 429068, upload-time = "2026-12-09T22:10:40.413Z" },
+    { url = "https://files.pythonhosted.org/packages/43/34/b9253f7ece26e8e4727fbf38b6b43caa071c515ec1df4c069cbb8f702544/writeadoc-0.34.0-py3-none-any.whl", hash = "sha256:8fc90e122d616d17ed053e6f2f56822202600aa6c5200f01b6169bddd44dcd37", size = 429031, upload-time = "2026-12-14T21:55:59.447Z" },
 ]

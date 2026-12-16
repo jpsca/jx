@@ -1,164 +1,87 @@
-@layer base, layout, components;
+@layer properties;
+@layer theme, base, components, utilities;
 
-@font-face {
-  font-family: "Inter";
-  src: url("../fonts/Inter-Variable.woff2") format("woff2");
-  font-display: swap
-}
-
-@layer base {
-  html.cs-light {
-    color-scheme: light;
-  }
-  html.cs-dark {
-    color-scheme: dark;
+@layer theme {
+  @font-face {
+    font-family: "Inter";
+    src: url("../fonts/Inter-Variable.woff2") format("woff2");
+    font-display: swap
   }
 
-  html {
-    --rgb-base: 247, 249, 251;
-    --rgb-base-dark: 241, 243, 245;
-    --rgb-base-darker: 235, 237, 239;
-    --rgb-base-darkest: 229, 231, 233;
-    --rgb-black: 0, 0, 0;
-    --rgb-white: 255, 255, 255;
-    --rgb-gray: 40, 50, 60;
-    --rgb-gray-light: 105, 115, 125;
-    --rgb-gray-lighter: 170, 180, 190;
+  :root, :host {
+    --font-sans: "Inter", sans-serif;
+    --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New',
+    monospace;
+    --color-accent: light-dark(rgb(73,149,247), rgb(104, 167, 249));
+    --color-base: light-dark(rgb(247, 249, 251), rgb(4, 5, 6));
+    --color-base-dark: light-dark(rgb(241, 243, 245), rgb(28, 28, 28));
+    --color-base-darker: light-dark(rgb(235, 237, 239), rgb(49, 49, 49));
+    --color-base-darkest: light-dark(rgb(229, 231, 233), rgb(49, 49, 49));
+    --color-black: light-dark(#000, rgb(255, 255, 255));
+    --color-white: light-dark(#fff, rgb(4, 5, 6));
+    --color-gray: light-dark(rgb(40, 50, 60), rgb(236, 239, 244));
+    --color-gray-light: light-dark(rgb(105, 115, 125), rgb(241, 244, 249));
+    --color-gray-lighter: light-dark(rgb(170, 180, 190), rgb(236, 239, 244));
 
-    --rgb-accent: 73,149,247;
-
-    --color-base: rgb(var(--rgb-base));
-    --color-base-dark: rgb(var(--rgb-base-dark));
-    --color-base-darker: rgb(var(--rgb-base-darker));
-    --color-base-darkest: rgb(var(--rgb-base-darkest));
-    --color-black: rgb(var(--rgb-black));
-    --color-white: rgb(var(--rgb-white));
-    --color-gray: rgb(var(--rgb-gray));
-    --color-gray-light: rgb(var(--rgb-gray-light));
-    --color-gray-lighter: rgb(var(--rgb-gray-lighter));
-
-    --color-accent: rgb(var(--rgb-accent));
-
-    --font-family: Inter, sans-serif;
-    --font-family-mono: ui-monospace, "SFMono-Regular", "SF Mono", Menlo, Consolas, monospace;
     --font-size: min(calc(1.6em + 1vw), 2.3rem);
-    --space-small: 0.5em;
-    --space-medium: 1em;
-    --space-large: 2em;
-    --space-x-large: 3em;
-    --space-xx-large: 4em;
     --transition-slow: 0.15s ease;
   }
 
+  html {
+    color-scheme: light dark;
+  }
+  html.light {
+    color-scheme: light;
+  }
+  html.dark {
+    color-scheme: dark;
+  }
+  html.light .only-dark,
+  html.dark .only-light {
+    display: none !important;
+  }
+  @media (prefers-color-scheme: light) {
+    html:not(.dark) .only-dark {
+      display: none !important;
+    }
+  }
   @media (prefers-color-scheme: dark) {
-    html:not(.cs-light) {
-      --rgb-base: 4, 5, 6;
-      --rgb-base-dark: 28, 28, 28;
-      --rgb-base-darker: 49, 49, 49;
-      --rgb-base-darkest: var(--rgb-base-darker);
-      --rgb-gray: 236, 239, 244;
-      --rgb-gray-light: 241, 244, 249;
-      --color-base-dark: var(--color-base);
-      --rgb-white: var(--rgb-base-dark);
-      --rgb-black: 255, 255, 255;
-      --rgb-accent: 104, 167, 249;
-    }
-  }
-  html.cs-dark {
-    --rgb-base: 4, 5, 6;
-    --rgb-base-dark: 28, 28, 28;
-    --rgb-base-darker: 49, 49, 49;
-    --rgb-base-darkest: var(--rgb-base-darker);
-    --rgb-gray: 236, 239, 244;
-    --rgb-gray-light: 241, 244, 249;
-    --color-base-dark: var(--color-base);
-    --rgb-white: var(--rgb-base-dark);
-    --rgb-black: 255, 255, 255;
-    --rgb-accent: 104, 167, 249;
-  }
-
-  html {
-    --font-size-xx-small: 0.5rem;
-    --font-size-x-small: 0.6rem;
-    --font-size-small: 0.75rem;
-    --font-size-medium: 1rem;
-    --font-size-large: 1rem;
-    --font-size-x-large: 1.2rem;
-    --font-size-xx-large: 1.3rem;
-    --font-size-xxx-large: 1.8rem;
-  }
-  @media (min-width: 64rem) {
-    html {
-      --font-size-xx-small: 0.5rem;
-      --font-size-x-small: 0.6rem;
-      --font-size-small: 0.75rem;
-      --font-size-medium: 1rem;
-      --font-size-large: 1.15rem;
-      --font-size-x-large: 1.5rem;
-      --font-size-xx-large: 1.8rem;
-      --font-size-xxx-large: 2.5rem;
+    html:not(.light) .only-light {
+      display: none !important;
     }
   }
 }
 
 @layer base {
-  *, *::before, *::after {
-    box-sizing: border-box
-  }
-  html, body, div, span, applet, button, input, select, textarea, object, iframe, h1, h2, h3, h4, h5, h6, hr, p, blockquote, pre, a, abbr, acronym, address, big, cite, code, del, dfn, em, img, ins, kbd, q, s, samp, small, strike, strong, sub, sup, tt, var, b, u, i, center, dl, dt, dd, ol, ul, li, fieldset, form, label, legend, table, caption, tbody, tfoot, thead, tr, th, td, article, aside, canvas, details, embed, figure, figcaption, footer, header, hgroup, main, menu, nav, output, ruby, section, summary, time, mark, audio, video {
-    background: transparent;
-    border: 0;
-    font: inherit;
-    font-size: 100%;
+  *, ::after, ::before, ::backdrop, ::file-selector-button {
+    box-sizing: border-box;
     margin: 0;
-    min-width: 0;
-    outline: 0;
     padding: 0;
-    vertical-align: baseline
+    border: 0 solid;
   }
-  article, aside, details, figcaption, figure, footer, header, hgroup, main, menu, nav, section {
-    display: block
-  }
-  body {
-    line-height: 1
-  }
-  ol, ul, menu {
-    list-style: none
-  }
-  blockquote, q {
-    quotes: none
-  }
-  blockquote:before, blockquote:after,
-  q:before, q:after {
-    content: none
-  }
-  table {
-    border-collapse: collapse;
-    border-spacing: 0
-  }
-}
-
-@layer base {
-  html {
+  html, :host {
+    line-height: 1.5;
+    -webkit-text-size-adjust: 100%;
+    tab-size: 4;
+    font-family: var(--default-font-family, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', 'Noto Sans', Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji');
+    font-feature-settings: var(--default-font-feature-settings, normal);
+    font-variation-settings: var(--default-font-variation-settings, normal);
+    -webkit-tap-highlight-color: transparent;
     scroll-padding-top: 4rem;
     font-size: 16px;
   }
 
   body {
-    background: var(--color-white);
+    background: var(--color-base);
     color: var(--color-gray);
-    -webkit-tap-highlight-color: rgba(var(--rgb-black), 0);
     accent-color: var(--color-accent);
-
-    font-family: var(--font-family);
-
+    font-family: var(--font-sans);
     line-height: 1;
     font-style: normal;
     font-weight: 400;
     font-synthesis: style;
     text-rendering: optimizeLegibility;
     -webkit-font-smoothing: antialiased;
-
     margin: 0;
     width: 100%;
     min-width: 320px;
@@ -170,12 +93,139 @@
       min-height: -webkit-fill-available
     }
   }
-
-  ::selection {
-    background: rgba(var(--rgb-accent), 0.5);
-    color: var(--color-white)
+  abbr:where([title]) {
+    -webkit-text-decoration: underline dotted;
+    text-decoration: underline dotted;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    font-size: inherit;
+    font-weight: inherit;
+  }
+  a {
+    color: inherit;
+    -webkit-text-decoration: inherit;
+    text-decoration: inherit;
+  }
+  b, strong {
+    font-weight: bolder;
+  }
+  code, kbd, samp, pre {
+    font-family: var(--default-mono-font-family, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace);
+    font-feature-settings: var(--default-mono-font-feature-settings, normal);
+    font-variation-settings: var(--default-mono-font-variation-settings, normal);
+    font-size: 1em;
+  }
+  small {
+    font-size: 80%;
+  }
+  sub, sup {
+    font-size: 75%;
+    line-height: 0;
+    position: relative;
+    vertical-align: baseline;
+  }
+  sub {
+    bottom: -0.25em;
+  }
+  sup {
+    top: -0.5em;
+  }
+  table {
+    text-indent: 0;
+    border-color: inherit;
+    border-collapse: collapse;
+  }
+  :-moz-focusring:where(:not(iframe)) {
+    outline: auto;
+  }
+  progress {
+    vertical-align: baseline;
+  }
+  summary {
+    display: list-item;
+  }
+  ol, ul, menu {
+    list-style: none;
+  }
+  img, svg, video, canvas, audio, iframe, embed, object {
+    display: block;
+    vertical-align: middle;
+  }
+  img, video {
+    max-width: 100%;
+    height: auto;
+  }
+  button, input, select, optgroup, textarea, ::file-selector-button {
+    font: inherit;
+    font-feature-settings: inherit;
+    font-variation-settings: inherit;
+    letter-spacing: inherit;
+    color: inherit;
+    border-radius: 0;
+    background-color: transparent;
+    opacity: 1;
+  }
+  :where(select:is([multiple], [size])) optgroup {
+    font-weight: bolder;
+  }
+  :where(select:is([multiple], [size])) optgroup option {
+    padding-inline-start: 20px;
+  }
+  ::file-selector-button {
+    margin-inline-end: 4px;
+  }
+  ::placeholder {
+    opacity: 1;
+  }
+  @supports (not (-webkit-appearance: -apple-pay-button))  or (contain-intrinsic-size: 1px) {
+    ::placeholder {
+      color: currentcolor;
+      @supports (color: color-mix(in lab, red, red)) {
+        color: color-mix(in oklab, currentcolor 50%, transparent);
+      }
+    }
+  }
+  textarea {
+    resize: vertical;
+  }
+  ::-webkit-search-decoration {
+    -webkit-appearance: none;
+  }
+  ::-webkit-date-and-time-value {
+    min-height: 1lh;
+    text-align: inherit;
+  }
+  ::-webkit-datetime-edit {
+    display: inline-flex;
+  }
+  ::-webkit-datetime-edit-fields-wrapper {
+    padding: 0;
+  }
+  ::-webkit-datetime-edit, ::-webkit-datetime-edit-year-field, ::-webkit-datetime-edit-month-field, ::-webkit-datetime-edit-day-field, ::-webkit-datetime-edit-hour-field, ::-webkit-datetime-edit-minute-field, ::-webkit-datetime-edit-second-field, ::-webkit-datetime-edit-millisecond-field, ::-webkit-datetime-edit-meridiem-field {
+    padding-block: 0;
+  }
+  ::-webkit-calendar-picker-indicator {
+    line-height: 1;
+  }
+  :-moz-ui-invalid {
+    box-shadow: none;
+  }
+  button, input:where([type='button'], [type='reset'], [type='submit']), ::file-selector-button {
+    appearance: button;
+  }
+  ::-webkit-inner-spin-button, ::-webkit-outer-spin-button {
+    height: auto;
+  }
+  [hidden]:where(:not([hidden='until-found'])) {
+    display: none !important;
   }
 
+  ::selection {
+    background: color-mix(in srgb, var(--color-accent) 25%, transparent);
+  }
+}
+
+@layer base {
   h1, h2, h3, h4, h5, h6 {
     font-weight: 700;
     line-height: 1.3;
@@ -188,26 +238,26 @@
   }
 
   h1 {
-    font-size: var(--font-size-xxx-large);
+    font-size: 2rem;
     letter-spacing: -0.03em;
     line-height: 1.2
   }
 
   h2 {
-    font-size: var(--font-size-xx-large);
+    font-size: 1.5rem;
     letter-spacing: -0.015em
   }
 
   h3 {
-    font-size: var(--font-size-x-large)
+    font-size: 1.3rem;
   }
 
   h4 {
-    font-size: var(--font-size-large)
+    font-size: 1.15rem;
   }
 
   h4, h5, h6 {
-    font-size: var(--font-size-medium)
+    font-size: 1rem;
   }
 
   ol, ul {
@@ -278,7 +328,7 @@
   }
 
   video::cue {
-    font-family: var(--font-family);
+    font-family: var(--font-sans);
     font-size: 0.9em;
     font-weight: 500;
     line-height: 1
@@ -289,25 +339,6 @@
     a:hover {
       color: var(--color-gray)
     }
-  }
-
-  @media (prefers-color-scheme: light) {
-    html:not(.cs-dark) .only-dark {
-      display: none !important;
-    }
-  }
-  @media (prefers-color-scheme: dark) {
-    html:not(.cs-light) .only-light {
-      display: none !important;
-    }
-  }
-  html.cs-dark .only-light,
-  html.cs-light .only-dark {
-    display: none !important;
-  }
-
-  .hidden {
-    display: none !important;
   }
 }
 
@@ -353,7 +384,6 @@
   .page__content hr+* {
     --flow-space: 0;
   }
-
   .page__content hr {
     display: flex;
     flex-direction: column;
@@ -361,7 +391,6 @@
     margin-bottom: 2.4em;
     margin-top: 2.4em;
   }
-
   .page__content hr:before {
     color: var(--color-base-darkest);
     content: '-+-+-+-+-';
@@ -404,7 +433,7 @@
   .page__content .highlight pre code {
     background: none;
     border-radius: initial;
-    font-family: var(--font-family-mono);
+    font-family: var(--font-mono);
     font-size: 0.9em;
     font-style: normal;
     font-weight: 400;
@@ -531,13 +560,13 @@
     margin: 1em auto;
   }
 
+  html.dark img.invert {
+    filter: invert(100%);
+  }
   @media (prefers-color-scheme: dark) {
-    html:not(.cs-light) img.invert {
+    html:not(.light) img.invert {
       filter: invert(100%);
     }
-  }
-  html.cs-dark img.invert {
-    filter: invert(100%);
   }
 
   .page__content table {
@@ -552,7 +581,7 @@
     color: var(--color-gray-light);
     font-weight: 600;
     white-space: nowrap;
-    background-color: rgba(var(--rgb-base-darkest), 0.4);
+    background-color: color-mix(in srgb, var(--color-base-darkest) 40%, transparent);
     font-size: 0.9em;
   }
   .page__content table thead {
@@ -573,6 +602,6 @@
   }
 
   .page__content table tbody tr:nth-child(even) {
-    background-color: rgba(var(--rgb-base-darkest), 0.1);
+    background-color: color-mix(in srgb, var(--color-base-darkest) 10%, transparent);
   }
 }

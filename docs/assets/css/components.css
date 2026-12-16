@@ -8,7 +8,7 @@
     border-radius: 0 0.3rem 0.3rem 0;
     border: 0;
     border-left: 5px solid rgb(var(--admonition-rgb));
-    box-shadow: 0 0 0 1px rgba(var(--rgb-gray), 0.1);
+    box-shadow: 0 0 0 1px color-mix(in srgb, var(--color-gray) 10%, transparent);
     display: flow-root;
     font-size: 0.9em;
     margin: var(--flow-space, 1.4em) 0;
@@ -97,7 +97,7 @@
   }
 
   .page__content .admonition.warning {
-    --admonition-rgb: 255, 145, 0;
+    --admonition-rgb: 255, 157, 0;
     --admonition-icon: url('data:image/svg+xml;charset=utf-8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 14h-2V9h2m0 9h-2v-2h2M1 21h22L12 2z"/></svg>');
   }
 
@@ -127,9 +127,9 @@
   .page__content figcaption {
     font-style: italic;
     font-size: 0.8em;
-    margin: var(--space-small) auto var(--space-medium);
+    margin: 0.5rem auto 1rem;
     max-width: 24rem;
-    color: rgb(var(--rgb-gray));
+    color: var(--color-gray);
   }
 }
 
@@ -155,9 +155,6 @@
     border-bottom: 1px solid var(--color-base-darkest);
   }
   .tabs-label {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
     color: var(--color-gray-light);
     cursor: pointer;
     font-size: 0.85rem;
@@ -170,10 +167,6 @@
     white-space: nowrap;
     text-overflow: ellipsis;
     overflow: hidden;
-  }
-  .tabs-label > p {
-    margin: 0 !important;
-    padding: 0 !important;
   }
   @media (min-width: 48rem) {
     .tabs-label {
@@ -285,15 +278,21 @@
     flex-direction: column;
     flex-wrap: nowrap;
     gap: 1em;
+    width: 100%;
+  }
+  .page__content .columns > * {
+    width: 100%;
+    max-width: 100%;
+    flex: 1 1 auto;
   }
   @media (min-width: 48rem) {
     .page__content .columns {
       flex-direction: row;
-      justify-content: stretch;
+      justify-content: space-between;
     }
-  }
-  .page__content .columns > * {
-    width: 100%;
+    .page__content .columns > * {
+      margin: 0;
+    }
   }
 }
 
@@ -325,25 +324,6 @@
     }
   }
 }
-
-
-/******* EXAMPLES *******/
-@layer components {
-  .page__content .example {
-    border-radius: 0 0.3rem 0.3rem 0;
-    border: 0;
-    box-shadow: 0 0 0 1px rgba(var(--rgb-gray), 0.1);
-    display: flow-root;
-    margin: var(--flow-space, 1.4em) 0;
-    padding: 0 1em;
-    page-break-inside: avoid;
-  }
-  .page__content .example > * {
-    margin-top: 1em;
-    margin-bottom: 1em;
-  }
-}
-
 
 /******* BUTTONS *******/
 @layer components {
@@ -422,6 +402,24 @@
   }
   .btn.btn--icon {
     padding: 0.3em;
+  }
+}
+
+/******* EXAMPLES *******/
+@layer components {
+  .page__content .example {
+
+    border-radius: 0 0.3rem 0.3rem 0;
+    border: 0;
+    box-shadow: 0 0 0 1px color-mix(in srgb, var(--color-gray) 10%, transparent);
+    display: flow-root;
+    margin: var(--flow-space, 1.4em) 0;
+    padding: 0 1em;
+    page-break-inside: avoid;
+  }
+  .page__content .example > * {
+    margin-top: 1em;
+    margin-bottom: 1em;
   }
 }
 
