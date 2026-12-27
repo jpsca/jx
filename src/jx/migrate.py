@@ -42,8 +42,10 @@ RX_OPEN_TAG = re.compile(rf"<(?P<tag>{re_tag_name})(?P<after>\s|\n|/|>)")
 # Matches closing component tags: </Card>, </ui:Button>
 RX_CLOSE_TAG = re.compile(rf"</(?P<tag>{re_tag_name})\s*>")
 
-# Raw block protection
-RX_RAW = re.compile(r"\{%-?\s*raw\s*-?%\}.+?\{%-?\s*endraw\s*-?%\}", re.DOTALL)
+# What is not code: raw blocks and comments
+re_raw = r"\{%[-+]?\s*raw\s*-?%\}.*?\{%[-+]?\s*endraw\s*[-+]?%\}"
+re_comment = r"\{#.*?#\}"
+RX_DECLARATION = re.compile(r"\{#-?\s*(?:def|import|css|js)\s")
 
 # Metadata declarations
 RX_META_HEADER = re.compile(r"^(\s*\{#.*?#\})+", re.DOTALL)
@@ -73,8 +75,16 @@ RX_CATALOG_RENDER_ASSETS = re.compile(
 
 # Jinja syntax with an exact equivalent in Jx. They are only looked for in
 # the code of `{{ }}` and `{% %}`, outside of its string literals.
-RX_CODE = re.compile(r"\{\{.*?\}\}|\{%.*?%\}", re.DOTALL)
-RX_STRING = re.compile(r"""("(?:[^"\\]|\\.)*"|'(?:[^'\\]|\\.)*')""")
+re_string = r""""(?:[^"\\]|\\.)*"|'(?:[^'\\]|\\.)*'"""
+re_code = (
+    rf"""\{{\{{(?:{re_string}|[^"'])*?\}}\}}|\{{%(?:{re_string}|[^"'])*?%\}}"""
+)
+RX_CODE = re.compile(re_code, re.DOTALL)
+RX_STRING = re.compile(re_string, re.DOTALL)
+# The code is matched too, so a `{#` in one of its strings is not a comment
+RX_BLOCK = re.compile(
+    rf"(?P<raw>{re_raw})|(?P<comment>{re_comment})|(?P<code>{re_code})", re.DOTALL
+)
 RX_FILTER_LEN = re.compile(r"(\|\s*)(?:length|count)\b")
 RX_FILTER_STR = re.compile(r"(\|\s*)string\b")
 re_operand = r"[A-Za-z_]\w*(?:\.\w+|\[[^\[\]]*\])*"
@@ -178,18 +188,31 @@ def jx_path(file_path: Path, folder: CatalogFolder) -> Path:
     return root / jx_relpath(rel, folder.prefix)
 
 
-def protect_raw_blocks(source: str) -> tuple[str, dict[str, str]]:
-    """Replace {% raw %}...{% endraw %} blocks with UUID placeholders."""
+def protect_blocks(source: str, *, code: bool = False) -> tuple[str, dict[str, str]]:
+    """Replace the raw blocks and the comments with UUID placeholders, and
+    `{{ }}` and `{% %}` too with `code`.
+
+    The declarations (`{#def#}`, `{#import#}`, `{#css#}`, and `{#js#}`) are
+    left as they are.
+    """
     placeholders: dict[str, str] = {}
+
     def replacer(m: re.Match) -> str:
-        uid = f"__RAW_{uuid.uuid4().hex}__"
-        placeholders[uid] = m.group(0)
+        block = m.group(0)
+        if m.group("code") and not code:
+            return block
+        if m.group("comment") and RX_DECLARATION.match(block):
+            return block
+        # no character of a name, so it is never read as part of a tag
+        uid = f"\x01{uuid.uuid4().hex}\x01"
+        placeholders[uid] = block
         return uid
-    return RX_RAW.sub(replacer, source), placeholders
+
+    return RX_BLOCK.sub(replacer, source), placeholders
 
 
-def restore_raw_blocks(source: str, placeholders: dict[str, str]) -> str:
-    """Restore raw blocks from placeholders."""
+def restore_blocks(source: str, placeholders: dict[str, str]) -> str:
+    """Restore the blocks from their placeholders."""
     for uid, original in placeholders.items():
         source = source.replace(uid, original)
     return source
@@ -512,9 +535,9 @@ def migrate_jinja_syntax(source: str) -> str:
     - `x is defined` -> `is_defined(x)`
     - `x is not defined` and `x is undefined` -> `not is_defined(x)`
     """
-    source, raw_placeholders = protect_raw_blocks(source)
+    source, placeholders = protect_blocks(source)
     source = RX_CODE.sub(lambda m: _migrate_code(m.group(0)), source)
-    return restore_raw_blocks(source, raw_placeholders)
+    return restore_blocks(source, placeholders)
 
 
 # ---------------------------------------------------------------------------
@@ -653,8 +676,8 @@ def generate_imports_and_rename(
     Returns (transformed_source, warnings)."""
     warnings: list[str] = []
 
-    # Protect raw blocks
-    source, raw_placeholders = protect_raw_blocks(source)
+    # A tag in a raw block, a comment, or a string is not a component
+    source, placeholders = protect_blocks(source, code=True)
 
     # Find existing imports to avoid duplicates
     existing_imports: dict[str, str] = {}  # import_path -> alias
@@ -748,8 +771,7 @@ def generate_imports_and_rename(
 
         source = source[:insert_pos] + import_block + source[insert_pos:]
 
-    # Restore raw blocks
-    source = restore_raw_blocks(source, raw_placeholders)
+    source = restore_blocks(source, placeholders)
 
     return source, warnings
 
@@ -776,6 +798,9 @@ def transform_file(
             component_info = info
             break
 
+    # The raw blocks and the comments stay as they are
+    source, placeholders = protect_blocks(source)
+
     # Phase 3a: Migrate slot definitions
     source = migrate_slot_definitions(source)
 
@@ -800,6 +825,8 @@ def transform_file(
 
     # Phase 3g: Jinja syntax that Jx writes in another way
     source = migrate_jinja_syntax(source)
+
+    source = restore_blocks(source, placeholders)
 
     return FileChanges(
         file_path=file_path,

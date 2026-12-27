@@ -1,7 +1,7 @@
 from jx.migrate import (
     kebab_case,
-    protect_raw_blocks,
-    restore_raw_blocks,
+    protect_blocks,
+    restore_blocks,
     to_pascal_case,
 )
 
@@ -37,31 +37,44 @@ class TestKebabCase:
         assert kebab_case("button") == "button"
 
 
-class TestRawBlockProtection:
+class TestBlockProtection:
     def test_protect_and_restore(self):
         source = "before {% raw %}<Card />{% endraw %} after"
-        protected, placeholders = protect_raw_blocks(source)
+        protected, placeholders = protect_blocks(source)
         assert "<Card />" not in protected
         assert len(placeholders) == 1
-        restored = restore_raw_blocks(protected, placeholders)
+        restored = restore_blocks(protected, placeholders)
         assert restored == source
 
     def test_multiple_raw_blocks(self):
         source = "{% raw %}A{% endraw %} middle {% raw %}B{% endraw %}"
-        protected, placeholders = protect_raw_blocks(source)
+        protected, placeholders = protect_blocks(source)
         assert len(placeholders) == 2
-        restored = restore_raw_blocks(protected, placeholders)
+        restored = restore_blocks(protected, placeholders)
         assert restored == source
 
     def test_no_raw_blocks(self):
         source = "<Card />"
-        protected, placeholders = protect_raw_blocks(source)
+        protected, placeholders = protect_blocks(source)
         assert protected == source
         assert len(placeholders) == 0
 
     def test_whitespace_variants(self):
         source = "{%- raw -%}<Card />{%- endraw -%}"
-        protected, placeholders = protect_raw_blocks(source)
+        protected, placeholders = protect_blocks(source)
         assert "<Card />" not in protected
-        restored = restore_raw_blocks(protected, placeholders)
+        restored = restore_blocks(protected, placeholders)
         assert restored == source
+
+    def test_comments_but_not_declarations(self):
+        source = '{#def a #}{#- css a.css #}{#import "b.jx" #}{# <Card> #}'
+        protected, placeholders = protect_blocks(source)
+        assert protected.startswith('{#def a #}{#- css a.css #}{#import "b.jx" #}')
+        assert list(placeholders.values()) == ["{# <Card> #}"]
+        assert restore_blocks(protected, placeholders) == source
+
+    def test_comment_opener_in_a_string(self):
+        source = '{{ "{#" }}<Card />{# end #}'
+        protected, placeholders = protect_blocks(source)
+        assert protected.startswith('{{ "{#" }}<Card />')
+        assert list(placeholders.values()) == ["{# end #}"]

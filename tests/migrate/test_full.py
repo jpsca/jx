@@ -1,3 +1,5 @@
+import pytest
+
 from jx.migrate import (
     CatalogFolder,
     transform_file,
@@ -95,3 +97,39 @@ class TestTransformFile:
         assert "<Alert " in t
         assert "ui:Alert" not in t
 
+
+def transform(tmp_components, registry, source):
+    path = tmp_components / "Page.jinja"
+    path.write_text(source)
+    return transform_file(path, registry, "/static/").transformed
+
+
+class TestRawBlocksAndComments:
+    @pytest.mark.parametrize(
+        "source",
+        [
+            "{% raw %}{{ content() }}{{ content('x') }}{% endraw %}",
+            "{% raw %}{#css a.css #}{{ catalog.render_assets() }}{% endraw %}",
+            "{# {{ content() }} {{ x | length }} #}",
+            "{# TODO: bring back <Card> #}",
+            '{{ "<Card>" }}',
+        ],
+    )
+    def test_left_alone(self, tmp_components, registry, source):
+        assert transform(tmp_components, registry, source) == source
+
+    @pytest.mark.parametrize("tag", ["endif", "else", "if x"])
+    def test_statement_in_a_comment_of_a_slot(self, tmp_components, registry, tag):
+        comment = f"{{# {{% {tag} %}} #}}"
+        source = f'{{% if _slot == "a" %}}A{comment}B{{% endif %}}'
+        expected = f"{{% fill a %}}A{comment}B{{% endfill %}}"
+        assert transform(tmp_components, registry, source) == expected
+
+    def test_raw_statements_in_comments_are_not_a_raw_block(self, tmp_components, registry):
+        source = "{# {% raw %} #}<Card/>{# {% endraw %} #}"
+        result = transform(tmp_components, registry, source)
+        assert result == '{#import "Card.jx" #}\n' + source
+
+    def test_closing_braces_in_a_string(self, tmp_components, registry):
+        source = '{{ "}}" ~ x | length }}'
+        assert transform(tmp_components, registry, source) == '{{ "}}" ~ x | len }}'
