@@ -112,12 +112,15 @@ begin
     begin
       if Src[i] in ['"', ''''] then
       begin
-        (* a string literal, triple-quoted or not, copied untouched *)
+        (* a string literal, copied untouched if it is triple-quoted *)
         Start := i;
         i := SkipPyString(Src, i);
         if i = 0 then
           CompileError(FileName, FileSrc, Base + Start - 1, 'Unclosed string');
-        Out.Add(Copy(Src, Start, i - Start));
+        if Copy(Src, Start, 3) = StringOfChar(Src[Start], 3) then
+          Out.Add(Copy(Src, Start, i - Start))
+        else
+          Out.Add(OneLineLiteral(Copy(Src, Start, i - Start)));
       end
       else if Src[i] in NameStartChars then
       begin

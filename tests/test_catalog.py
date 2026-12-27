@@ -441,6 +441,14 @@ def test_filter_added_after_a_failed_compile(tmp_path):
     assert catalog.render("a.jx") == "$3"
 
 
+def test_module_that_is_not_valid_python_is_stale(tmp_path):
+    """Older versions wrote the line breaks of a string as they were."""
+    write(tmp_path, {"a.jx": '{{ "a\nb" }}'})
+    (tmp_path / "a.py").write_text('x = "a\nb"\n')
+    os.utime(tmp_path / "a.py", (2e9, 2e9))  # newer than a.jx
+    assert Catalog(tmp_path, compiler=BIN).render("a.jx") == "a\nb"
+
+
 def test_module_from_another_version_is_stale(tmp_path):
     write(tmp_path, {"a.jx": "new"})
     # format 2 stored assets as (prefix, url) pairs

@@ -178,3 +178,36 @@ def test_the_filters_option_lists_the_filters_that_exist(tmp_path):
     assert "a.jx:1:21: No filter named `two`" in result.stderr
     assert run_jxc("--filters=one,two", tmp_path).returncode == 0
     assert run_jxc("--filters=", tmp_path).returncode == 1
+
+
+@pytest.mark.parametrize(
+    "source, expected",
+    [
+        ('{{ "a\nb" }}', "a\nb"),
+        ("{{ 'a\n\n  b' }}", "a\n\n  b"),
+        ('{{ "a\r\nb" }}', "a\nb"),
+        ('{% set x = "a\nb" %}{{ x }}', "a\nb"),
+        ('{% if "a\nb" == "a\\nb" %}yes{% endif %}', "yes"),
+        ('<Card title="a\n  b" />', "[a\n  b]"),
+        ('<Card title="a\n  b">c</Card>', "[a\n  b]"),
+        ('<Card title={{ "a\nb" }} />', "[a\nb]"),
+        ('<Card title="a\nb" attrs={{ {} }} />', "[a\nb]"),
+        # the backslashes mean the same as in one line
+        ('{{ "a\\\nb" }}', "ab"),
+        ('{{ "a\\\r\nb" }}', "ab"),
+        ('{{ "a\\\\\nb" }}', "a\\\nb"),
+        ('{{ "a\\n\nb" }}', "a\n\nb"),
+    ],
+)
+def test_line_breaks_in_strings(project, source, expected):
+    project.write({
+        "card.jx": "{# def title #}[{{ title }}]",
+        "a.jx": '{# import "card.jx" as Card #}' + source,
+    })
+    assert project.render("a.jx") == expected
+
+
+@pytest.mark.parametrize("quotes", ['"', "'", '"""'])
+def test_line_breaks_in_the_string_of_a_default(project, quotes):
+    project.write({"a.jx": f"{{# def x={quotes}a\nb{quotes} #}}{{{{ x }}}}"})
+    assert project.render("a.jx") == "a\nb"

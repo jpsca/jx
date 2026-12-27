@@ -875,7 +875,7 @@ begin
     Name := ReplaceChar(A.Name, '-', '_');
     case A.Kind of
       akFlag: Value := 'True';
-      akString: Value := A.Value;
+      akString: Value := OneLineLiteral(A.Value);
     else
       Value := Expr(A.Value, A.ValuePos, Scope);
     end;
@@ -900,7 +900,7 @@ begin
         Continue;
       case A.Kind of
         akFlag: Value := 'True';
-        akString: Value := A.Value;
+        akString: Value := OneLineLiteral(A.Value);
       else
         Value := Expr(A.Value, A.ValuePos, Scope);
       end;

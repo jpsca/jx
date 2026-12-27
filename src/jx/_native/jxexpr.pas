@@ -441,7 +441,7 @@ begin
       Fail(Start, 'Unclosed string');
     Inc(FPos);
     FTokKind := xkStr;
-    FTokVal := Copy(FSrc, Start, FPos - Start);
+    FTokVal := OneLineLiteral(Copy(FSrc, Start, FPos - Start));
     Exit;
   end;
   FTokKind := xkOp;

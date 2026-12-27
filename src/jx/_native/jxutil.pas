@@ -80,6 +80,8 @@ const
 (* Python string literal (single quoted) for S. Bytes pass through as UTF-8. *)
 function PyStr(const S: string): string;
 
+(* A string literal as written, with its line breaks as `\n` *)
+function OneLineLiteral(const S: string): string;
 (* True if S is a Python keyword and cannot be used as an identifier. *)
 function IsPyKeyword(const S: string): Boolean;
 (* True if S can be written as a Python name: `a_1`, not `1a`, `a-b`, `class`. *)
@@ -245,6 +247,40 @@ begin
         B.Add(S[i]);
       end;
     B.Add('''');
+    Result := B.Join;
+  finally
+    B.Free;
+  end;
+end;
+
+(* A string literal as written in a template, in one line: Python has no line
+  breaks inside of `"` or `'`. A `\` before one removes it, as in Python. *)
+function OneLineLiteral(const S: string): string;
+var
+  L: string;
+  i: Integer;
+  B: TBuf;
+begin
+  L := NormalizeNewlines(S);
+  if Pos(#10, L) = 0 then
+    Exit(L);
+  B := TBuf.Create;
+  try
+    i := 1;
+    while i <= Length(L) do
+    begin
+      if (L[i] = '\') and (i < Length(L)) then
+      begin
+        if L[i + 1] <> #10 then
+          B.Add(Copy(L, i, 2));
+        Inc(i);
+      end
+      else if L[i] = #10 then
+        B.Add('\n')
+      else
+        B.Add(L[i]);
+      Inc(i);
+    end;
     Result := B.Join;
   finally
     B.Free;
