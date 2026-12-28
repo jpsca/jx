@@ -31,6 +31,9 @@ jobs:
 
   tests:
     name: tests ${{ matrix.os }} ${{ matrix.python }}
+    # GitHub's hosted macOS arm64 pool frequently times out in the queue;
+    # skip macOS on automatic pushes/PRs and only run it on manual dispatch
+    if: matrix.os != 'macos-latest' || github.event_name == 'workflow_dispatch'
     strategy:
       matrix:
         # with the GIL and without it
