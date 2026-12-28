@@ -5,7 +5,7 @@
 {# import "theme/banner_archived.jx" #}
 {# def sidebar=False #}
 <!DOCTYPE html>
-<html lang="{{ site.lang }}" class="cs-dark">
+<html lang="{{ site.lang }}" class="dark">
 <head>
 <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
 <title>{% if page.title %}{{ page.title | striptags }} | {% endif %}{{ site.name | striptags }}</title>
