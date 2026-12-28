@@ -26,14 +26,12 @@ from hatchling.builders.hooks.plugin.interface import BuildHookInterface
 TARGETS = {
     ("linux", "x86_64"),
     ("linux", "aarch64"),
-    ("darwin", "x86_64"),
     ("darwin", "aarch64"),
     ("win64", "x86_64"),
 }
 
 # The oldest macOS jxc is built to run on, by CPU (fpc -WM)
 MACOS_MIN = {
-    "x86_64": "10.13",
     "aarch64": "11.0",
 }
 

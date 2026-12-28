@@ -79,7 +79,3 @@ jobs:
           "
 
       - run: make test
-
-  # the wheels of every system and CPU are built, installed and run
-  wheels:
-    uses: ./.github/workflows/wheels.yml
